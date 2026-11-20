@@ -4,8 +4,8 @@ import mockStore from 'test/mock-store';
 import React from 'react';
 import {ApolloProvider} from '@apollo/client';
 import {fireEvent, render} from '@testing-library/react';
-import {MemoryRouter} from 'react-router-dom';
 import {Provider} from 'react-redux';
+import {WorkspacePage} from 'test/mock-page-context';
 
 const MOCK_ROUTER = {
 	params: {
@@ -18,13 +18,13 @@ const MOCK_ROUTER = {
 describe('VisitorsListCard', () => {
 	it('shows an Accounts tab active by default and switches to the Known Individuals tab on click', () => {
 		const {getByTestId, getByText} = render(
-			<Provider store={mockStore()}>
-				<ApolloProvider client={client}>
-					<MemoryRouter>
+			<WorkspacePage>
+				<Provider store={mockStore()}>
+					<ApolloProvider client={client}>
 						<VisitorsListCard router={MOCK_ROUTER} />
-					</MemoryRouter>
-				</ApolloProvider>
-			</Provider>
+					</ApolloProvider>
+				</Provider>
+			</WorkspacePage>
 		);
 
 		expect(getByText(/^accounts$/i)).toBeInTheDocument();
