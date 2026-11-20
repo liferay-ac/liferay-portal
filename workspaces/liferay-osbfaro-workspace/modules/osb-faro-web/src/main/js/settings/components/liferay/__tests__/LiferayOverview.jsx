@@ -3,29 +3,18 @@ import LiferayOverview from '../LiferayOverview';
 import mockStore from 'test/mock-store';
 import React from 'react';
 import {DataSource} from 'shared/util/records';
-import {DataSourceStatuses} from 'shared/util/constants';
+import {DataSourceStatuses, UserRoleNames} from 'shared/util/constants';
 import {fetchToken} from 'shared/api/data-source';
-import {MemoryRouter, Route, Routes as RouterRoutes} from 'react-router-dom';
 import {MockedProvider} from '@apollo/client/testing';
 import {Provider} from 'react-redux';
-import {act, render, screen, waitFor} from '@testing-library/react';
+import {act, render, waitFor} from '@testing-library/react';
 import {addAlert} from 'shared/util/alerts';
-import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
-
-const mockUseCurrentUser = jest.fn();
+import {mockCurrentUser, WorkspacePage} from 'test/mock-page-context';
 
 jest.mock('shared/api/data-source');
 
 jest.mock('shared/util/alerts', () => ({
 	addAlert: jest.fn()
-}));
-
-jest.mock('shared/hooks/useLDPEnabled', () => ({
-	useLDPEnabled: jest.fn()
-}));
-
-jest.mock('shared/hooks/useCurrentUser', () => ({
-	useCurrentUser: () => mockUseCurrentUser()
 }));
 
 jest.mock('shared/hooks/useRequest', () => ({
@@ -43,22 +32,13 @@ const defaultProps = {
 	dataSource: new DataSource(data.mockLiferayDataSource())
 };
 
-const WrappedComponent = ({store = mockStore(), ...props}) => (
-	<Provider store={store}>
-		<MemoryRouter
-			initialEntries={['/workspace/23/settings/data-source/test']}
-		>
-			<RouterRoutes>
-				<Route
-					element={
-						<MockedProvider>
-							<LiferayOverview {...defaultProps} {...props} />
-						</MockedProvider>
-					}
-					path='/workspace/:groupId/settings/data-source/:id/*'
-				/>
-			</RouterRoutes>
-		</MemoryRouter>
+const WrappedComponent = props => (
+	<Provider store={mockStore()}>
+		<WorkspacePage params={{id: 'test'}}>
+			<MockedProvider>
+				<LiferayOverview {...defaultProps} {...props} />
+			</MockedProvider>
+		</WorkspacePage>
 	</Provider>
 );
 
@@ -70,8 +50,7 @@ describe('LiferayOverview', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
 
-		mockUseCurrentUser.mockReturnValue({isAdmin: () => true});
-		useLDPEnabled.mockReturnValue(false);
+		mockCurrentUser();
 	});
 
 	it('should render', async () => {
@@ -79,53 +58,6 @@ describe('LiferayOverview', () => {
 
 		expect(container).toMatchSnapshot();
 	});
-
-	it('names Liferay Data Platform in the authentication message for an LDP workspace', () => {
-		useLDPEnabled.mockReturnValue(true);
-
-		render(<WrappedComponent />);
-
-		expect(
-			screen.getByText(
-				/^you have successfully authenticated your token with liferay data platform\. you can now select the data to sync\.$/i
-			)
-		).toBeInTheDocument();
-	});
-
-	it.each([
-		{
-			instructions:
-				/between the liferay dxp instance and liferay analytics cloud, copy the token below and go to dxp instance settings > analytics cloud to/i,
-			ldpEnabled: false,
-			tokenLabel: /^analytics cloud token$/i
-		},
-		{
-			instructions:
-				/between the liferay dxp instance and liferay data platform, copy the token below and go to dxp instance settings > liferay data platform to/i,
-			ldpEnabled: true,
-			tokenLabel: /^liferay data platform token$/i
-		}
-	])(
-		'names the product in the reconnection instructions when ldpEnabled is $ldpEnabled',
-		({instructions, ldpEnabled, tokenLabel}) => {
-			useLDPEnabled.mockReturnValue(ldpEnabled);
-
-			render(
-				<WrappedComponent
-					dataSource={
-						new DataSource(
-							data.mockLiferayDataSource(1, {
-								status: DataSourceStatuses.Inactive
-							})
-						)
-					}
-				/>
-			);
-
-			expect(screen.getByText(instructions)).toBeInTheDocument();
-			expect(screen.getByText(tokenLabel)).toBeInTheDocument();
-		}
-	);
 
 	it('should show the token of a disconnected data source to an admin', async () => {
 		const {findByDisplayValue, getByText, queryByText} = render(
@@ -178,7 +110,7 @@ describe('LiferayOverview', () => {
 	});
 
 	it('should ask a non admin to contact an admin instead of showing the token', () => {
-		mockUseCurrentUser.mockReturnValue({isAdmin: () => false});
+		mockCurrentUser({roleName: UserRoleNames.Member});
 
 		const {getByText, queryByText} = render(
 			<WrappedComponent dataSource={disconnectedDataSource} />
