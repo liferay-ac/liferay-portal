@@ -5,14 +5,14 @@ import React from 'react';
 import {Alert} from 'shared/types';
 import {fireEvent, render, screen, waitFor} from '@testing-library/react';
 import {ILifecycleStage} from 'shared/api/lifecycle';
-import {MemoryRouter} from 'react-router-dom';
-import {addAlert} from 'shared/util/alerts';
 import {Provider} from 'react-redux';
-import {Routes, toRoute} from 'shared/util/router';
 import {useLifecycleAccountData} from 'lifecycle/hooks/useLifecycleAccountData';
 import {useRequest} from 'shared/hooks/useRequest';
 import {useUnsavedChangesPrompt} from 'shared/hooks/useUnsavedChangesPrompt';
 import {AccountDataStatus} from 'lifecycle/utils/types';
+import {WorkspacePage} from 'test/mock-page-context';
+import {mockCurrentUser} from 'test/mock-page-context';
+import {addAlert} from 'shared/util/alerts';
 
 jest.mock('shared/hooks/useRequest', () => ({
 	useRequest: jest.fn(),
@@ -22,19 +22,11 @@ jest.mock('lifecycle/hooks/useLifecycleAccountData', () => ({
 	useLifecycleAccountData: jest.fn(),
 }));
 
-jest.mock('shared/hooks/useCurrentUser', () => ({
-	useCurrentUser: () => ({isAdmin: () => true}),
-}));
+beforeEach(() => mockCurrentUser());
 
 jest.mock('shared/util/alerts', () => ({
-	addAlert: jest.fn(),
-}));
-
-const mockPush = jest.fn();
-
-jest.mock('react-router-dom', () => ({
-	...jest.requireActual('react-router-dom'),
-	useParams: () => ({channelId: '123', groupId: '23', lifecycleId: 'erc-9'}),
+	...jest.requireActual('shared/util/alerts'),
+	addAlert: jest.fn((alert) => alert),
 }));
 
 jest.mock('shared/hooks/useUnsavedChangesPrompt', () => ({
@@ -43,10 +35,6 @@ jest.mock('shared/hooks/useUnsavedChangesPrompt', () => ({
 
 jest.mock('shared/hooks/useTimeZone', () => ({
 	useTimeZone: () => ({timeZoneId: 'UTC'}),
-}));
-
-jest.mock('shared/hooks/useHistoryAdapter', () => ({
-	useHistoryAdapter: () => ({push: mockPush}),
 }));
 
 const mockedUseRequest = useRequest as jest.Mock;
@@ -94,19 +82,37 @@ const mockLifecycleRequest = (lifecycleRequest: object) =>
 const renderPage = () =>
 	render(
 		<Provider store={mockStore()}>
-			<MemoryRouter>
+			<WorkspacePage
+				channelId="123"
+				groupId="23"
+				params={{lifecycleId: 'erc-9'}}
+			>
 				<EditLifecycle />
-			</MemoryRouter>
+			</WorkspacePage>
 		</Provider>
 	);
 
-const lifecycleURL = toRoute(Routes.LIFECYCLE_DASHBOARD, {
-	channelId: '123',
-	groupId: '23',
-	lifecycleId: 'erc-9',
-});
+const lifecycleURL = '/lifecycle?lifecycleId=erc-9';
+
+const originalLocation = window.location;
+
+const navigate = Liferay.Util.navigate as jest.Mock;
 
 describe('EditLifecycle', () => {
+	beforeAll(() => {
+		Object.defineProperty(window, 'location', {
+			configurable: true,
+			value: {...originalLocation, replace: jest.fn()},
+		});
+	});
+
+	afterAll(() => {
+		Object.defineProperty(window, 'location', {
+			configurable: true,
+			value: originalLocation,
+		});
+	});
+
 	beforeEach(() => {
 		jest.clearAllMocks();
 
@@ -364,7 +370,10 @@ describe('EditLifecycle', () => {
 			screen.getByRole('group', {name: /configuration summary/i})
 		);
 
-		expect(mockedPrompt).toHaveBeenLastCalledWith(false, expect.anything());
+		expect(mockedPrompt).toHaveBeenLastCalledWith(
+			false,
+			expect.any(String)
+		);
 	});
 
 	it('warns about unsaved changes after editing a stage', () => {
@@ -378,7 +387,7 @@ describe('EditLifecycle', () => {
 			target: {value: 'Changed'},
 		});
 
-		expect(mockedPrompt).toHaveBeenLastCalledWith(true, expect.anything());
+		expect(mockedPrompt).toHaveBeenLastCalledWith(true, expect.any(String));
 	});
 
 	it('warns about unsaved changes after reordering the stages', () => {
@@ -394,7 +403,7 @@ describe('EditLifecycle', () => {
 		fireEvent.keyDown(handle, {key: 'ArrowDown'});
 		fireEvent.keyDown(handle, {key: 'Enter'});
 
-		expect(mockedPrompt).toHaveBeenLastCalledWith(true, expect.anything());
+		expect(mockedPrompt).toHaveBeenLastCalledWith(true, expect.any(String));
 	});
 
 	it('blocks Save when the last stage is removed', () => {
@@ -429,7 +438,7 @@ describe('EditLifecycle', () => {
 			)
 		);
 
-		expect(mockPush).not.toHaveBeenCalled();
+		expect(navigate).not.toHaveBeenCalled();
 	});
 
 	it('tells the user to reload when someone else changed the lifecycle', async () => {
@@ -450,7 +459,7 @@ describe('EditLifecycle', () => {
 			)
 		);
 
-		expect(mockPush).not.toHaveBeenCalled();
+		expect(navigate).not.toHaveBeenCalled();
 	});
 
 	it('renders a loading state while the lifecycle is loading', () => {
@@ -472,10 +481,7 @@ describe('EditLifecycle', () => {
 		).toBeInTheDocument();
 		expect(
 			screen.getByRole('link', {name: /go to lifecycles/i})
-		).toHaveAttribute(
-			'href',
-			toRoute(Routes.LIFECYCLE, {channelId: '123', groupId: '23'})
-		);
+		).toHaveAttribute('href', '/lifecycles');
 	});
 
 	it('saves the loaded version by its id, alerts success, and navigates to the dashboard', async () => {
@@ -512,7 +518,7 @@ describe('EditLifecycle', () => {
 		expect(payload.stages[0]).not.toHaveProperty('stageType');
 
 		await waitFor(() =>
-			expect(mockPush).toHaveBeenCalledWith(lifecycleURL)
+			expect(navigate).toHaveBeenCalledWith(lifecycleURL)
 		);
 
 		expect(API.lifecycle.fetchLifecyclesPage).toHaveBeenCalledWith(
