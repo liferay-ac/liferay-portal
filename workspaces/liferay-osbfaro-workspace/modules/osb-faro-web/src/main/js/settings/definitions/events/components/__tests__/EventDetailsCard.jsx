@@ -2,7 +2,7 @@ import * as data from 'test/data';
 import EventDetailsCard from '../EventDetailsCard';
 import mockStore from 'test/mock-store';
 import React from 'react';
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import {Provider} from 'react-redux';
 import {range} from 'lodash';
 import {MemoryRouter} from 'react-router';
@@ -63,8 +63,6 @@ describe('EventDetailsCard', () => {
 });
 
 describe('EventDetailsCard product naming', () => {
-	afterEach(cleanup);
-
 	it('shows the Liferay Data Platform text for an LDP workspace', () => {
 		useLDPEnabled.mockReturnValue(true);
 
