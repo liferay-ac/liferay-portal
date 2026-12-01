@@ -32,6 +32,7 @@ const IntervalSelector: React.FC<IntervalSelectorIProps> = ({
 	return (
 		<ClayButton.Group
 			{...omitDefinedProps(otherProps, IntervalSelector.propTypes)}
+			aria-label={Liferay.Language.get('interval')}
 			className={classes}
 		>
 			{[day, week, month].map((interval) => (

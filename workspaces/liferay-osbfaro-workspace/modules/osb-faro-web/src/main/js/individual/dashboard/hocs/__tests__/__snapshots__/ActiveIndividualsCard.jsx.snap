@@ -24,6 +24,7 @@ exports[`ActiveIndividualsCard should render 1`] = `
         class="d-flex"
       >
         <div
+          aria-label="Interval"
           class="interval-selector-root mr-3 btn-group"
           role="group"
         >

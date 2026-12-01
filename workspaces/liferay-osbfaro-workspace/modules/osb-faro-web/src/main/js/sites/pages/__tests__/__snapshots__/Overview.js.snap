@@ -37,6 +37,7 @@ exports[`Sites Dashboard Overview render 1`] = `
             >
               <div
                 aria-hidden="true"
+                aria-label="Interval"
                 class="interval-selector-root mr-3 btn-group"
                 data-aria-hidden="true"
                 role="group"
