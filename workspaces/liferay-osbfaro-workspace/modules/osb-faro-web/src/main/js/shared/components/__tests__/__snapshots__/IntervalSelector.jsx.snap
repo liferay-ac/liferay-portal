@@ -3,6 +3,7 @@
 exports[`IntervalSelector should render 1`] = `
 <div>
   <div
+    aria-label="Interval"
     class="interval-selector-root btn-group"
     role="group"
   >
