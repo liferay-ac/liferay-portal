@@ -23,6 +23,7 @@ export interface IInputListProps {
 	disabled?: boolean;
 	errorAttr?: IErrorProps;
 	errorMessage?: string;
+	id?: string;
 	inputValue: string;
 	items: string[];
 	keyCodesToSplit?: typeof KEYS;
@@ -42,6 +43,7 @@ const InputList: FC<IInputListProps> = ({
 		icon: {display: Display.Error, size: 'sm'},
 	},
 	errorMessage = Liferay.Language.get('error'),
+	id,
 	inputValue = '',
 	items = [],
 	keyCodesToSplit = KEYS,
@@ -204,6 +206,7 @@ const InputList: FC<IInputListProps> = ({
 				<input
 					className="form-control-inset"
 					disabled={disabled}
+					id={id}
 					onBlur={handleBlur}
 					onChange={handleInputChange}
 					onFocus={handleFocus}

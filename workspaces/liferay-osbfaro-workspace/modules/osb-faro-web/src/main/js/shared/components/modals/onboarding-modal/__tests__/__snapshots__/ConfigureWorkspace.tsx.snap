@@ -197,6 +197,7 @@ exports[`ConfigureWorkspace renders 1`] = `
                     </span>
                     <input
                       class="form-control-inset"
+                      id="emailAddressDomains"
                       placeholder=""
                       type="text"
                       value=""
