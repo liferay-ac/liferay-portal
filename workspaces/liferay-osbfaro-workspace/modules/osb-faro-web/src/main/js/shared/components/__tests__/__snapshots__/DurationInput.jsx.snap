@@ -3,6 +3,7 @@
 exports[`DurationInput should render 1`] = `
 <div>
   <input
+    aria-label="Duration"
     autocomplete="off"
     class="input-root form-control number-input"
     data-testid="duration-input"
