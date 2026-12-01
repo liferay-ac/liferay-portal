@@ -394,6 +394,7 @@ exports[`CustomEventList should render alert notification 1`] = `
           View Block List
         </a>
         <button
+          aria-label="Close"
           class="close"
         >
           <svg

@@ -70,7 +70,11 @@ const Alert: React.FC<IAlertProps> = ({
 			{children}
 
 			{onClose && (
-				<button className="close" onClick={() => onClose(id!)}>
+				<button
+					aria-label={Liferay.Language.get('close')}
+					className="close"
+					onClick={() => onClose(id!)}
+				>
 					<ClayIcon className="icon-root" symbol="times" />
 				</button>
 			)}
