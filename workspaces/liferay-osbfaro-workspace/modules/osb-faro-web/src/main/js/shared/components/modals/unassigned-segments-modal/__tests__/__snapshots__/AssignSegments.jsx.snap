@@ -41,6 +41,7 @@ exports[`AssignSegments should render 1`] = `
               >
                 <tr>
                   <th
+                    aria-sort="ascending"
                     class="table-head-title"
                   >
                     <button

@@ -216,6 +216,7 @@ exports[`SuppressedUsers should render 1`] = `
                           </button>
                         </th>
                         <th
+                          aria-sort="descending"
                           class="table-head-title"
                         >
                           <button
@@ -249,6 +250,7 @@ exports[`SuppressedUsers should render 1`] = `
                     </thead>
                     <tbody>
                       <tr
+                        aria-disabled="true"
                         class="disabled"
                       >
                         <td

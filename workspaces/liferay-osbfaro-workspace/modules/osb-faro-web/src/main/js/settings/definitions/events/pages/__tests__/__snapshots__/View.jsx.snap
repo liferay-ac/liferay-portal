@@ -196,6 +196,7 @@ exports[`Event View page should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               checked=""
                               class="custom-control-input"
                               type="checkbox"
