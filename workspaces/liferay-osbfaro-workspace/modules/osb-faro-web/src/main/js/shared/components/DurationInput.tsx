@@ -6,12 +6,14 @@ import {isNumber} from 'lodash';
 const DURATION_MASK = [/\d/, /\d/, ':', /[0-6]/, /\d/, ':', /[0-6]/, /\d/];
 
 interface IDurationInputProps {
+	invalid?: boolean;
 	onBlur?: (event: React.FocusEvent<HTMLInputElement>) => void;
 	onChange: (milliseconds: number | string) => void;
 	value: string | number;
 }
 
 const DurationInput: React.FC<IDurationInputProps> = ({
+	invalid = false,
 	onBlur,
 	onChange,
 	value = '',
@@ -22,6 +24,8 @@ const DurationInput: React.FC<IDurationInputProps> = ({
 
 	return (
 		<MaskedInput
+			aria-invalid={invalid || undefined}
+			aria-label={Liferay.Language.get('duration')}
 			autoComplete="off"
 			className="number-input"
 			data-testid="duration-input"

@@ -21,6 +21,7 @@ exports[`DurationInput should render 1`] = `
         class="form-group-item form-group-item-shrink"
       >
         <input
+          aria-label="Duration"
           autocomplete="off"
           class="input-root form-control number-input"
           data-testid="duration-input"
@@ -59,6 +60,7 @@ exports[`DurationInput should render with data 1`] = `
         class="form-group-item form-group-item-shrink"
       >
         <input
+          aria-label="Duration"
           autocomplete="off"
           class="input-root form-control number-input"
           data-testid="duration-input"
