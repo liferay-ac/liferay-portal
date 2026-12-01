@@ -337,6 +337,7 @@ exports[`MarketoCampaignOverview should render an error when the count requests 
                 class="search-toolbar-root"
               >
                 <nav
+                  aria-label="Management Toolbar"
                   class="navbar navbar-root management-bar management-bar-light navbar-expand"
                 >
                   <div
@@ -935,6 +936,7 @@ exports[`MarketoCampaignOverview should render the connected data source with th
                 class="search-toolbar-root"
               >
                 <nav
+                  aria-label="Management Toolbar"
                   class="navbar navbar-root management-bar management-bar-light navbar-expand"
                 >
                   <div
@@ -1649,6 +1651,7 @@ exports[`MarketoCampaignOverview should render the reconnect view when the data 
                 class="search-toolbar-root"
               >
                 <nav
+                  aria-label="Management Toolbar"
                   class="navbar navbar-root management-bar management-bar-light navbar-expand"
                 >
                   <div
