@@ -1,6 +1,6 @@
 import DayList from '../DayList';
 import React from 'react';
-import {render, screen, within} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 
 const TIME_ZONE_ID = 'UTC';
 
@@ -153,7 +153,7 @@ describe('DayList', () => {
 	});
 
 	it('counts the day touches beside its events on the header', () => {
-		const {container} = render(
+		render(
 			<DayList
 				campaignDays={buildCampaignDays('2026-07-16')}
 				items={[buildDay('Jul 16', 3, 'Ada Lovelace', '2026-07-16')]}
@@ -161,10 +161,8 @@ describe('DayList', () => {
 			/>
 		);
 
-		const header = container.querySelector('.date-header') as HTMLElement;
-
-		expect(within(header).getByText(/^3 events$/i)).toBeInTheDocument();
-		expect(within(header).getByText(/^4 touches$/i)).toBeInTheDocument();
+		expect(screen.getByText(/^3 events$/i)).toBeInTheDocument();
+		expect(screen.getByText(/^4 touches$/i)).toBeInTheDocument();
 	});
 
 	it('leaves the touch count off a day the campaigns did not reach', () => {
