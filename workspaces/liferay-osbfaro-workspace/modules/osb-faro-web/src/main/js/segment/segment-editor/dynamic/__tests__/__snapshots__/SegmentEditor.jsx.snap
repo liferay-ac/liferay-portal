@@ -88,12 +88,13 @@ exports[`SegmentEditor should render 1`] = `
         class="base-edit-page-body"
       >
         <aside
+          aria-label="Conditions Library"
           class="base-edit-page-sidebar bg-white base-edit-page-sidebar-left border-right"
         />
         <div
           class="criteria-builder-section-main"
         >
-          <div
+          <main
             class="base-edit-page-main py-4 position-relative container-fluid container-fluid-max-xl"
           >
             <div
@@ -410,7 +411,7 @@ exports[`SegmentEditor should render 1`] = `
                 </div>
               </div>
             </div>
-          </div>
+          </main>
         </div>
       </div>
     </form>
