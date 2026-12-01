@@ -220,6 +220,7 @@ exports[`Workspace Settting should render 1`] = `
                           class=""
                         >
                           <select
+                            aria-label="Country"
                             class="form-control select-root"
                             disabled=""
                             id="timeZoneId"

@@ -67,6 +67,7 @@ const TimeZonePicker: React.FC<ITimeZonePicker> = ({
 		<Form.Group autoFit className="time-zone-picker-root">
 			<Form.GroupItem className="col-3 p-0">
 				<select
+					aria-label={Liferay.Language.get('country')}
 					className="form-control select-root"
 					disabled={disabled || loading}
 					onBlur={handleSelectCountry}
