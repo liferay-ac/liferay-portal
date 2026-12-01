@@ -5,6 +5,7 @@ import React, {useState} from 'react';
 import {get, noop} from 'lodash';
 import DataValue from 'shared/components/DataValue';
 import {StopClickPropagation} from './cell-components';
+import {sub} from 'shared/util/lang';
 
 export type Column = {
 	accessor: string;
@@ -17,6 +18,18 @@ export type Column = {
 	label?: React.ReactNode;
 	sortable?: boolean;
 	title?: boolean;
+};
+
+const getCheckboxLabel = (
+	columns: Column[],
+	data?: {[key: string]: any}
+): string => {
+	const titleColumn = columns.find(({title}) => title);
+	const titleValue = titleColumn && get(data, titleColumn.accessor);
+
+	return typeof titleValue === 'string' || typeof titleValue === 'number'
+		? (sub(Liferay.Language.get('select-x'), [titleValue]) as string)
+		: Liferay.Language.get('select');
 };
 
 interface IRowProps {
@@ -126,10 +139,15 @@ const Row: React.FC<IRowProps> = ({
 	});
 
 	return (
-		<tr className={classes} onClick={handleCheckboxChange}>
+		<tr
+			aria-disabled={disabled || undefined}
+			className={classes}
+			onClick={handleCheckboxChange}
+		>
 			{showCheckbox && (
 				<Cell>
 					<Checkbox
+						aria-label={getCheckboxLabel(columns, data)}
 						checked={selected}
 						disabled={disabled}
 						onChange={handleCheckboxChange}

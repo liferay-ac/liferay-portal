@@ -27,6 +27,7 @@ exports[`RequestList should render 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select All"
                     class="custom-control-input"
                     data-testid="select-all-checkbox"
                     type="checkbox"
@@ -261,6 +262,7 @@ exports[`RequestList should render 1`] = `
                 </a>
               </th>
               <th
+                aria-sort="descending"
                 class="table-head-title text-nowrap"
               >
                 <a
@@ -330,6 +332,7 @@ exports[`RequestList should render 1`] = `
           </thead>
           <tbody>
             <tr
+              aria-disabled="true"
               class="clickable disabled"
             >
               <td>
@@ -338,6 +341,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 1"
                       class="custom-control-input"
                       disabled=""
                       type="checkbox"
@@ -385,6 +389,7 @@ exports[`RequestList should render 1`] = `
               </td>
             </tr>
             <tr
+              aria-disabled="true"
               class="clickable disabled"
             >
               <td>
@@ -393,6 +398,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 2"
                       class="custom-control-input"
                       disabled=""
                       type="checkbox"
@@ -440,6 +446,7 @@ exports[`RequestList should render 1`] = `
               </td>
             </tr>
             <tr
+              aria-disabled="true"
               class="clickable disabled"
             >
               <td>
@@ -448,6 +455,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 3"
                       class="custom-control-input"
                       disabled=""
                       type="checkbox"
@@ -507,6 +515,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 4"
                       class="custom-control-input"
                       type="checkbox"
                       value="false"
@@ -562,6 +571,7 @@ exports[`RequestList should render 1`] = `
               </td>
             </tr>
             <tr
+              aria-disabled="true"
               class="clickable disabled"
             >
               <td>
@@ -570,6 +580,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 5"
                       class="custom-control-input"
                       disabled=""
                       type="checkbox"
@@ -617,6 +628,7 @@ exports[`RequestList should render 1`] = `
               </td>
             </tr>
             <tr
+              aria-disabled="true"
               class="clickable disabled"
             >
               <td>
@@ -625,6 +637,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 6"
                       class="custom-control-input"
                       disabled=""
                       type="checkbox"
@@ -680,6 +693,7 @@ exports[`RequestList should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select 7"
                       class="custom-control-input"
                       type="checkbox"
                       value="false"

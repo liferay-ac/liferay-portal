@@ -113,6 +113,7 @@ exports[`UserRequest should render 1`] = `
         <thead>
           <tr>
             <th
+              aria-sort="ascending"
               class="table-head-title"
             >
               <a

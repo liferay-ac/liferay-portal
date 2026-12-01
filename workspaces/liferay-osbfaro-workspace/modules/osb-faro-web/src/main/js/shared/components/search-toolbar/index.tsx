@@ -291,6 +291,9 @@ const SearchToolbar: React.FC<ISearchToolbarProps> = ({
 						{showCheckbox && (
 							<Nav.Item>
 								<Checkbox
+									aria-label={Liferay.Language.get(
+										'select-all'
+									)}
 									checked={selectEntirePage}
 									data-testid="select-all-checkbox"
 									disabled={disabled || loading || !total}

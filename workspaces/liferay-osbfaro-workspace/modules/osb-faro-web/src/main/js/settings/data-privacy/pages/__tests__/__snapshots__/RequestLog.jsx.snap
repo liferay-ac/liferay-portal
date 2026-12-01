@@ -317,6 +317,7 @@ exports[`RequestLog should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select All"
                               class="custom-control-input"
                               data-testid="select-all-checkbox"
                               disabled=""

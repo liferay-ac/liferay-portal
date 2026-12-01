@@ -126,6 +126,7 @@ exports[`IndividualDetails should render 1`] = `
               <thead>
                 <tr>
                   <th
+                    aria-sort="ascending"
                     class="table-head-title table-cell-expand"
                   >
                     <button

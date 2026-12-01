@@ -180,6 +180,7 @@ exports[`Suppressed User List should render 1`] = `
                   </a>
                 </th>
                 <th
+                  aria-sort="descending"
                   class="table-head-title"
                 >
                   <a
@@ -213,6 +214,7 @@ exports[`Suppressed User List should render 1`] = `
             </thead>
             <tbody>
               <tr
+                aria-disabled="true"
                 class="disabled"
               >
                 <td

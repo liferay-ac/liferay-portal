@@ -27,6 +27,7 @@ exports[`BlockListCard should render 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select All"
                     class="custom-control-input"
                     data-testid="select-all-checkbox"
                     type="checkbox"
@@ -91,6 +92,7 @@ exports[`BlockListCard should render 1`] = `
             <tr>
               <th />
               <th
+                aria-sort="ascending"
                 class="table-head-title table-cell-expand-small"
               >
                 <a
@@ -176,6 +178,7 @@ exports[`BlockListCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       class="custom-control-input"
                       type="checkbox"
                       value="false"
@@ -265,6 +268,7 @@ exports[`BlockListCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       class="custom-control-input"
                       type="checkbox"
                       value="false"
