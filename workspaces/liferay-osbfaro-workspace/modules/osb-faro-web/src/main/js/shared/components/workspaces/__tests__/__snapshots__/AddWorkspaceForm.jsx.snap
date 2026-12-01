@@ -158,6 +158,7 @@ exports[`AddWorkspaceForm should render 1`] = `
                 class="form-group-item col-3 p-0"
               >
                 <select
+                  aria-label="Country"
                   class="form-control select-root"
                   disabled=""
                 >
