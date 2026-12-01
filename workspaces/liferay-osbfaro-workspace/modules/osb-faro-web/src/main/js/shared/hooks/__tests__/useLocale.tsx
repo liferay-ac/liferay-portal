@@ -1,7 +1,7 @@
 import {DEFAULT_LOCALE} from 'shared/util/locale';
 import {LanguageIds} from 'shared/util/constants';
 import {mockCurrentUser, WorkspacePage} from 'test/mock-page-context';
-import {renderHook} from '@testing-library/react';
+import {renderHook} from 'test/render';
 import {useLocale} from 'shared/hooks/useLocale';
 
 describe('useLocale', () => {

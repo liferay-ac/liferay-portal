@@ -1,16 +1,11 @@
 import * as API from 'shared/api';
-import mockStore from 'test/mock-store';
-import React from 'react';
 import {fromJS} from 'immutable';
-import {Provider} from 'react-redux';
-import {renderHook, waitFor} from '@testing-library/react';
+import {renderHook, waitFor} from 'test/render';
 import {useDefaultChannelId} from 'shared/hooks/useDefaultChannelId';
 
-const renderUseDefaultChannelId = (store = mockStore(fromJS({}))) =>
+const renderUseDefaultChannelId = () =>
 	renderHook(() => useDefaultChannelId({groupId: '23'}), {
-		wrapper: ({children}) => (
-			<Provider store={store}>{children}</Provider>
-		),
+		storeData: fromJS({}),
 	});
 
 describe('useDefaultChannelId', () => {

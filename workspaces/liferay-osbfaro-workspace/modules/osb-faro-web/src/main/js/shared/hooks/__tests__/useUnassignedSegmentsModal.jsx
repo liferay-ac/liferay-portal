@@ -1,14 +1,10 @@
 import * as API from 'shared/api';
-import mockStore from 'test/mock-store';
 import React from 'react';
 import {
 	ActionType,
 	UnassignedSegmentsContext,
 } from 'shared/context/unassignedSegments';
-import {ChannelContext} from 'shared/context/channel';
-import {mockChannelContext} from 'test/mock-channel-context';
-import {Provider} from 'react-redux';
-import {renderHook, waitFor} from '@testing-library/react';
+import {renderHook, waitFor} from 'test/render';
 import {useUnassignedSegmentsModal} from 'shared/hooks/useUnassignedSegmentsModal';
 
 jest.mock(
@@ -22,18 +18,14 @@ const SEGMENTS = [{id: '1', name: 'Unassigned Segment'}];
 const renderUseUnassignedSegmentsModal = (unassignedSegmentsDispatch) =>
 	renderHook(() => useUnassignedSegmentsModal({groupId: '23'}), {
 		wrapper: ({children}) => (
-			<Provider store={mockStore()}>
-				<ChannelContext.Provider value={mockChannelContext()}>
-					<UnassignedSegmentsContext.Provider
-						value={{
-							unassignedSegments: [],
-							unassignedSegmentsDispatch,
-						}}
-					>
-						{children}
-					</UnassignedSegmentsContext.Provider>
-				</ChannelContext.Provider>
-			</Provider>
+			<UnassignedSegmentsContext.Provider
+				value={{
+					unassignedSegments: [],
+					unassignedSegmentsDispatch,
+				}}
+			>
+				{children}
+			</UnassignedSegmentsContext.Provider>
 		),
 	});
 

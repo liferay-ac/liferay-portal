@@ -1,9 +1,8 @@
 import CampaignTouchesByDayQuery, {
 	CAMPAIGNS_PER_PAGE,
 } from 'shared/queries/CampaignTouchesByDayQuery';
-import React from 'react';
-import {act, renderHook, waitFor} from '@testing-library/react';
-import {MockedProvider} from '@apollo/client/testing';
+import {act, renderHook, waitFor} from 'test/render';
+import {MockedResponse} from '@apollo/client/testing';
 import {SessionEntityTypes} from 'shared/util/constants';
 import {useCampaignTouchesByDay} from '../useCampaignTouchesByDay';
 
@@ -39,41 +38,46 @@ const buildRequest = (variables: Record<string, unknown>, days: unknown[]) => ({
 	result: {data: {campaignTouchesByDay: days}},
 });
 
-const renderCampaignTouches = (mocks: unknown[] = [], skip = false) =>
+const renderCampaignTouches = ({
+	mocks = [],
+	skip = false,
+}: {
+	mocks?: MockedResponse[];
+	skip?: boolean;
+} = {}) =>
 	renderHook(() => useCampaignTouchesByDay(VARIABLES, {skip}), {
-		wrapper: ({children}) => (
-			<MockedProvider addTypename={false} mocks={mocks as never}>
-				{children as never}
-			</MockedProvider>
-		),
+		addTypename: false,
+		apolloMocks: mocks,
 	});
 
 describe('useCampaignTouchesByDay', () => {
 	it('holds nothing while the caller skips it', () => {
-		const {result} = renderCampaignTouches([], true);
+		const {result} = renderCampaignTouches({skip: true});
 
 		expect(result.current.days).toEqual({});
 	});
 
 	it('keys each answered day by its day, holding the day totals', async () => {
-		const {result} = renderCampaignTouches([
-			buildRequest(
-				{
-					...VARIABLES,
-					date: null,
-					page: 0,
-					size: CAMPAIGNS_PER_PAGE,
-				},
-				[
+		const {result} = renderCampaignTouches({
+			mocks: [
+				buildRequest(
 					{
-						campaignsCount: 9,
-						date: '2026-07-16',
-						items: [buildTouch('c1')],
-						touchesCount: 12,
+						...VARIABLES,
+						date: null,
+						page: 0,
+						size: CAMPAIGNS_PER_PAGE,
 					},
-				]
-			),
-		]);
+					[
+						{
+							campaignsCount: 9,
+							date: '2026-07-16',
+							items: [buildTouch('c1')],
+							touchesCount: 12,
+						},
+					]
+				),
+			],
+		});
 
 		await waitFor(() =>
 			expect(result.current.days['2026-07-16']).toBeDefined()
@@ -87,40 +91,42 @@ describe('useCampaignTouchesByDay', () => {
 	});
 
 	it('replaces a single day when its own pager moves', async () => {
-		const {result} = renderCampaignTouches([
-			buildRequest(
-				{
-					...VARIABLES,
-					date: null,
-					page: 0,
-					size: CAMPAIGNS_PER_PAGE,
-				},
-				[
+		const {result} = renderCampaignTouches({
+			mocks: [
+				buildRequest(
 					{
-						campaignsCount: 9,
-						date: '2026-07-16',
-						items: [buildTouch('c1')],
-						touchesCount: 12,
+						...VARIABLES,
+						date: null,
+						page: 0,
+						size: CAMPAIGNS_PER_PAGE,
 					},
-				]
-			),
-			buildRequest(
-				{
-					...VARIABLES,
-					date: '2026-07-16',
-					page: 1,
-					size: CAMPAIGNS_PER_PAGE,
-				},
-				[
+					[
+						{
+							campaignsCount: 9,
+							date: '2026-07-16',
+							items: [buildTouch('c1')],
+							touchesCount: 12,
+						},
+					]
+				),
+				buildRequest(
 					{
-						campaignsCount: 9,
+						...VARIABLES,
 						date: '2026-07-16',
-						items: [buildTouch('c9')],
-						touchesCount: 12,
+						page: 1,
+						size: CAMPAIGNS_PER_PAGE,
 					},
-				]
-			),
-		]);
+					[
+						{
+							campaignsCount: 9,
+							date: '2026-07-16',
+							items: [buildTouch('c9')],
+							touchesCount: 12,
+						},
+					]
+				),
+			],
+		});
 
 		await waitFor(() =>
 			expect(result.current.days['2026-07-16']).toBeDefined()
