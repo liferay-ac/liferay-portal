@@ -16,11 +16,11 @@ describe('IntervalSelector', () => {
 			<IntervalSelector activeInterval='W' onChange={jest.fn()} />
 		);
 
-		expect(getByRole('button', {name: /^w$/i})).toHaveAttribute(
+		expect(getByRole('button', {name: /^week$/i})).toHaveAttribute(
 			'aria-pressed',
 			'true'
 		);
-		expect(getByRole('button', {name: /^d$/i})).toHaveAttribute(
+		expect(getByRole('button', {name: /^day$/i})).toHaveAttribute(
 			'aria-pressed',
 			'false'
 		);
