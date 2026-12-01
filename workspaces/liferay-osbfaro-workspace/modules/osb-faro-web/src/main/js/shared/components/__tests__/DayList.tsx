@@ -1,6 +1,6 @@
 import DayList from '../DayList';
 import React from 'react';
-import {cleanup, render, screen} from '@testing-library/react';
+import {cleanup, render, screen, within} from '@testing-library/react';
 
 const TIME_ZONE_ID = 'UTC';
 
@@ -162,11 +162,10 @@ describe('DayList', () => {
 			/>
 		);
 
-		const counts = Array.from(
-			container.querySelectorAll('.date-header .event-count-pill')
-		);
+		const header = container.querySelector('.date-header') as HTMLElement;
 
-		expect(counts.map((count) => count.textContent)).toEqual(['3', '4']);
+		expect(within(header).getByText(/^3 events$/i)).toBeInTheDocument();
+		expect(within(header).getByText(/^4 touches$/i)).toBeInTheDocument();
 	});
 
 	it('leaves the touch count off a day the campaigns did not reach', () => {
