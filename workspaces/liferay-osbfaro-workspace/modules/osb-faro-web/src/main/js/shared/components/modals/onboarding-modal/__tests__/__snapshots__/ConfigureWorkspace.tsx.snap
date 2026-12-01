@@ -55,6 +55,7 @@ exports[`ConfigureWorkspace renders 1`] = `
         <div>
           <span
             class="text-6 font-weight-semi-bold"
+            id="friendly-url-label"
           >
             Set a Friendly Workspace URL
           </span>
@@ -99,6 +100,7 @@ exports[`ConfigureWorkspace renders 1`] = `
               class="input-group-item input-group-append"
             >
               <input
+                aria-labelledby="friendly-url-label"
                 class="input-root form-control"
                 data-testid="friendly-url-input"
                 id="friendlyURL"
