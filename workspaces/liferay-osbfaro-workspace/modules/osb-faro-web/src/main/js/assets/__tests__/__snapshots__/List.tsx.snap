@@ -240,7 +240,7 @@ exports[`List rendering should match the snapshot 1`] = `
         class="c-slideout c-slideout-fixed c-slideout-push c-slideout-end"
         style="top: 0px;"
       >
-        <div
+        <aside
           aria-labelledby="clay-id-92"
           class="sidebar base-page-sidebar sidebar-light"
           id="clay-id-91"
@@ -464,7 +464,7 @@ exports[`List rendering should match the snapshot 1`] = `
               </div>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   </div>

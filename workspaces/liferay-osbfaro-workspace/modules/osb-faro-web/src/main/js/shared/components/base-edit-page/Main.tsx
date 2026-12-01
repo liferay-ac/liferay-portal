@@ -13,6 +13,7 @@ interface IMainProps {
 const Main: React.FC<IMainProps> = ({children, className}) => (
 	<ClayLayout.ContainerFluid
 		className={getCN('base-edit-page-main py-4', className)}
+		containerElement="main"
 		size="xl"
 	>
 		{children}

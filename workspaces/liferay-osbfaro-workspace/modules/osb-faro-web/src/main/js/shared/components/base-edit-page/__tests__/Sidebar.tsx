@@ -59,7 +59,9 @@ describe('BaseEditPage.Sidebar', () => {
 			expect(trigger).toHaveAttribute('title', `Open ${LABEL}`);
 			expect(trigger).toHaveAttribute('data-tooltip-align', 'bottom');
 			expect(trigger).not.toHaveTextContent(`Open ${LABEL}`);
-			expect(screen.queryByRole('complementary')).not.toBeInTheDocument();
+			expect(
+				screen.getByRole('complementary', {name: LABEL})
+			).toHaveAttribute('inert');
 		});
 
 		it('opens the sidebar as a labelled side panel', async () => {
