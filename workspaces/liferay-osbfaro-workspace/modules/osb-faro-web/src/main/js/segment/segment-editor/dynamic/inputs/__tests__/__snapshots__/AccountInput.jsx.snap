@@ -50,12 +50,11 @@ exports[`AccountInput should render 1`] = `
             <input
               aria-autocomplete="list"
               aria-controls="clay-id-3"
-              aria-labelledby="clay-autocomplete-label-1"
               autocomplete="off"
               autocorrect="off"
               class="form-control input-group-inset input-group-inset-after"
               data-testid="attribute-value-string-input"
-              id="clay-autocomplete-1"
+              id=":r0:"
               role="combobox"
               spellcheck="false"
               type="text"
