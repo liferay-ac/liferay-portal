@@ -39,6 +39,8 @@ interface IDateInputProps extends React.HTMLAttributes<HTMLInputElement> {
 export type OverlayAlignment = 'bottomLeft' | 'rightCenter';
 
 const DateInput: React.FC<IDateInputProps> = ({
+	'aria-label': ariaLabel,
+	'aria-labelledby': ariaLabelledby,
 	'aria-required': ariaRequired,
 	className,
 	displayFormat,
@@ -119,6 +121,8 @@ const DateInput: React.FC<IDateInputProps> = ({
 					<Input.Group>
 						<Input.GroupItem>
 							<MaskedInput
+								aria-label={ariaLabel}
+								aria-labelledby={ariaLabelledby}
 								aria-required={ariaRequired}
 								autoComplete="off"
 								data-testid="date-input"

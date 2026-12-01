@@ -35,6 +35,7 @@ export default class TimeSelector extends React.Component {
 				<ClayIcon className='icon-root' symbol='time' />
 
 				<Input
+					aria-label={Liferay.Language.get('time')}
 					className='w-auto'
 					onChange={this.handleChange}
 					type='time'
