@@ -30,9 +30,10 @@ const FeatureFlags = () => {
 				{FEATURE_FLAGS.map(({key}) => (
 					<ClayPanel displayType="secondary" key={key}>
 						<ClayPanel.Header className="align-items-center d-flex justify-content-between">
-							<span>{key}</span>
+							<span id={`feature-flag-${key}`}>{key}</span>
 
 							<ToggleSwitch
+								aria-labelledby={`feature-flag-${key}`}
 								checked={isFeatureFlagEnabled(key)}
 								name={key}
 								onChange={handleToggle(key)}
