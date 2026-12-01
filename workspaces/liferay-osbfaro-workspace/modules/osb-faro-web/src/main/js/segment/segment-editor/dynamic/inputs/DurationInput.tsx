@@ -60,6 +60,7 @@ export default class SegmentDurationInput extends React.Component<ISegmentDurati
 						shrink
 					>
 						<DurationInput
+							invalid={showError}
 							onBlur={this.handleBlur}
 							onChange={this.handleChange}
 							value={value}

@@ -175,7 +175,11 @@ const ConfigureWorkspaceWithEmailAddressDomains: React.FC<
 
 							<Form.Group>
 								<div>
-									<Text size={6} weight="semi-bold">
+									<Text
+										id="friendly-url-label"
+										size={6}
+										weight="semi-bold"
+									>
 										{Liferay.Language.get(
 											'set-a-friendly-workspace-url'
 										)}
@@ -206,6 +210,7 @@ const ConfigureWorkspaceWithEmailAddressDomains: React.FC<
 								</div>
 
 								<Form.Input
+									aria-labelledby="friendly-url-label"
 									data-testid="friendly-url-input"
 									disabled={
 										disabled ||

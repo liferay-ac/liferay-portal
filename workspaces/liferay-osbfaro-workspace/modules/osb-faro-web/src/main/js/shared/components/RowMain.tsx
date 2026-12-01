@@ -24,6 +24,7 @@ const RowMain: FC<{
 		</div>
 	) : (
 		<div
+			aria-expanded={!!expanded}
 			className="row-main clickable d-flex align-items-start"
 			onClick={onToggle}
 			onKeyPress={onToggle}

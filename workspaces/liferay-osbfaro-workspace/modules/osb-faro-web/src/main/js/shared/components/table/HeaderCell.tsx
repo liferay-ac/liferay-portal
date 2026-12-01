@@ -60,6 +60,11 @@ const ButtonSort = ({
 	</div>
 );
 
+const ARIA_SORT = {
+	[OrderByDirections.Ascending]: 'ascending',
+	[OrderByDirections.Descending]: 'descending',
+} as const;
+
 const HeaderCell: React.FC<IHeaderCellProps> = ({
 	children,
 	className,
@@ -69,7 +74,10 @@ const HeaderCell: React.FC<IHeaderCellProps> = ({
 	sortOrder,
 	sortable = true,
 }) => (
-	<th className={getCN('table-head-title', className)}>
+	<th
+		aria-sort={sortable && sortOrder ? ARIA_SORT[sortOrder] : undefined}
+		className={getCN('table-head-title', className)}
+	>
 		{sortable ? (
 			headerLink ? (
 				<ClayLink

@@ -6,6 +6,7 @@ exports[`UserList should render 1`] = `
     class="search-toolbar-root"
   >
     <nav
+      aria-label="Management Toolbar"
       class="navbar navbar-root management-bar management-bar-light navbar-expand"
     >
       <div
@@ -24,6 +25,7 @@ exports[`UserList should render 1`] = `
             >
               <label>
                 <input
+                  aria-label="Select All"
                   class="custom-control-input"
                   data-testid="select-all-checkbox"
                   type="checkbox"
@@ -150,6 +152,7 @@ exports[`UserList should render 1`] = `
           <tr>
             <th />
             <th
+              aria-sort="ascending"
               class="table-head-title table-cell-expand"
             >
               <a
@@ -291,6 +294,7 @@ exports[`UserList should render 1`] = `
         </thead>
         <tbody>
           <tr
+            aria-disabled="true"
             class="clickable disabled"
           >
             <td>
@@ -299,6 +303,7 @@ exports[`UserList should render 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select Test Test"
                     class="custom-control-input"
                     disabled=""
                     type="checkbox"

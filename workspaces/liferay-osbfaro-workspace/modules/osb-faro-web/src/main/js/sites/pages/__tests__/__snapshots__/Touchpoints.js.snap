@@ -21,6 +21,7 @@ exports[`Sites Dashboard Touchpoints Page render 1`] = `
               class="search-toolbar-root"
             >
               <nav
+                aria-label="Management Toolbar"
                 class="navbar navbar-root management-bar management-bar-light navbar-expand"
               >
                 <div

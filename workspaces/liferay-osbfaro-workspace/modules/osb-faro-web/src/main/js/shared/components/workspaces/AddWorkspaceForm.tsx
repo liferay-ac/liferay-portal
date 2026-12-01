@@ -278,7 +278,11 @@ const AddWorkspaceForm: React.FC<IAddWorkspaceFormProps> = ({
 
 								<Sheet.Section>
 									<div>
-										<Text size={3} weight="semi-bold">
+										<Text
+											id="friendly-url-label"
+											size={3}
+											weight="semi-bold"
+										>
 											{Liferay.Language.get(
 												'set-a-friendly-workspace-url'
 											)}
@@ -309,6 +313,7 @@ const AddWorkspaceForm: React.FC<IAddWorkspaceFormProps> = ({
 									</div>
 
 									<Form.Input
+										aria-labelledby="friendly-url-label"
 										data-testid="friendly-url-input"
 										disabled={
 											disabled ||

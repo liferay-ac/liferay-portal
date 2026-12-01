@@ -65,6 +65,7 @@ const OverlaySidebar: React.FC<ISidebarProps> = ({
 
 			<SidePanel
 				aria-label={label}
+				as="aside"
 				className={getCN('base-edit-page-sidebar-panel', className)}
 				closeOnEscape
 				containerRef={containerRef}
@@ -111,10 +112,11 @@ const Sidebar: React.FC<ISidebarProps> = (props) => {
 		return <OverlaySidebar {...props} />;
 	}
 
-	const {children, className, position = 'left'} = props;
+	const {children, className, label, position = 'left'} = props;
 
 	return (
 		<aside
+			aria-label={label}
 			className={getCN(
 				'base-edit-page-sidebar bg-white',
 				`base-edit-page-sidebar-${position}`,

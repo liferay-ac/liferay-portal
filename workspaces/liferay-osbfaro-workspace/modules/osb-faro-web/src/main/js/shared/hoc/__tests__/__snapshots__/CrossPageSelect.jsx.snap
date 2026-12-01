@@ -6,6 +6,7 @@ exports[`CrossPageSelect should render the selected list when the user presses t
     class="search-toolbar-root"
   >
     <nav
+      aria-label="Management Toolbar"
       class="navbar navbar-root items-selected management-bar management-bar-primary navbar-expand"
     >
       <div
@@ -24,6 +25,7 @@ exports[`CrossPageSelect should render the selected list when the user presses t
             >
               <label>
                 <input
+                  aria-label="Select All"
                   class="custom-control-input"
                   data-testid="select-all-checkbox"
                   type="checkbox"
@@ -117,6 +119,7 @@ exports[`CrossPageSelect should render the selected list when the user presses t
           <tr>
             <th />
             <th
+              aria-sort="ascending"
               class="table-head-title"
             >
               <a
@@ -157,6 +160,7 @@ exports[`CrossPageSelect should render the selected list when the user presses t
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="true"
@@ -272,6 +276,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
     class="search-toolbar-root"
   >
     <nav
+      aria-label="Management Toolbar"
       class="navbar navbar-root management-bar management-bar-light navbar-expand"
     >
       <div
@@ -290,6 +295,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
             >
               <label>
                 <input
+                  aria-label="Select All"
                   class="custom-control-input"
                   data-testid="select-all-checkbox"
                   type="checkbox"
@@ -354,6 +360,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
           <tr>
             <th />
             <th
+              aria-sort="ascending"
               class="table-head-title"
             >
               <a
@@ -394,6 +401,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="false"
@@ -417,6 +425,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="false"
@@ -440,6 +449,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="false"
@@ -463,6 +473,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="false"
@@ -486,6 +497,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="false"
@@ -509,6 +521,7 @@ exports[`CrossPageSelect should render the server data list by default 1`] = `
               >
                 <label>
                   <input
+                    aria-label="Select"
                     class="custom-control-input"
                     type="checkbox"
                     value="false"

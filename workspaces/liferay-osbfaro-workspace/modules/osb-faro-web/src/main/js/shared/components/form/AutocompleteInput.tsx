@@ -35,7 +35,7 @@ const FormAutocompleteInput: React.FC<
 				</Label>
 			)}
 
-			<AutocompleteInput {...otherProps} />
+			<AutocompleteInput {...otherProps} id={name} />
 
 			<HelpBlock name={name} />
 		</div>

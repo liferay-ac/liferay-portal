@@ -1,6 +1,6 @@
 import ClayAutocomplete from '@clayui/autocomplete';
 import getCN from 'classnames';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useId, useState} from 'react';
 import {DocumentNode, useQuery} from '@apollo/client';
 
 import {NetworkState} from 'shared/util/constants';
@@ -24,7 +24,10 @@ type GraphqlQuery = {
 };
 
 interface IAutocompleteProps
-	extends Pick<React.AriaAttributes, 'aria-invalid'> {
+	extends Pick<
+		React.AriaAttributes,
+		'aria-invalid' | 'aria-label' | 'aria-labelledby'
+	> {
 	className?: string;
 
 	/**
@@ -36,6 +39,8 @@ interface IAutocompleteProps
 	dataSourceKey?: string;
 	disabled?: boolean;
 	graphqlQuery?: GraphqlQuery;
+
+	id?: string;
 	pageSize?: number;
 	paginatedDataSourceFn?: PaginatedDataSourceFn;
 	placeholder?: string;
@@ -120,8 +125,11 @@ interface IBaseAutocompleteProps
 	extends Pick<
 		IAutocompleteProps,
 		| 'aria-invalid'
+		| 'aria-label'
+		| 'aria-labelledby'
 		| 'className'
 		| 'disabled'
+		| 'id'
 		| 'onBlur'
 		| 'onChange'
 		| 'placeholder'
@@ -134,8 +142,11 @@ interface IBaseAutocompleteProps
 
 const BaseAutocomplete: React.FC<IBaseAutocompleteProps> = ({
 	'aria-invalid': ariaInvalid,
+	'aria-label': ariaLabel,
+	'aria-labelledby': ariaLabelledby,
 	className,
 	disabled = false,
+	id,
 	items,
 	loadingState,
 	onBlur,
@@ -143,33 +154,38 @@ const BaseAutocomplete: React.FC<IBaseAutocompleteProps> = ({
 	onLoadMore,
 	placeholder,
 	value,
-}) => (
-	<ClayAutocomplete
-		allowsCustomValue
-		aria-invalid={ariaInvalid}
-		aria-labelledby="clay-autocomplete-label-1"
-		className={getCN('select-input-root', className)}
-		data-testid="attribute-value-string-input"
-		disabled={disabled}
-		id="clay-autocomplete-1"
-		items={items}
-		loadingState={loadingState}
-		menuTrigger="focus"
-		messages={{
-			loading: Liferay.Language.get('loading'),
-			notFound: Liferay.Language.get('no-results-were-found'),
-		}}
-		onBlur={onBlur}
-		onChange={onChange}
-		onLoadMore={onLoadMore}
-		placeholder={placeholder}
-		value={value}
-	>
-		{(item) => (
-			<ClayAutocomplete.Item key={item}>{item}</ClayAutocomplete.Item>
-		)}
-	</ClayAutocomplete>
-);
+}) => {
+	const generatedId = useId();
+
+	return (
+		<ClayAutocomplete
+			allowsCustomValue
+			aria-invalid={ariaInvalid}
+			aria-label={ariaLabel}
+			aria-labelledby={ariaLabelledby}
+			className={getCN('select-input-root', className)}
+			data-testid="attribute-value-string-input"
+			disabled={disabled}
+			id={id ?? generatedId}
+			items={items}
+			loadingState={loadingState}
+			menuTrigger="focus"
+			messages={{
+				loading: Liferay.Language.get('loading'),
+				notFound: Liferay.Language.get('no-results-were-found'),
+			}}
+			onBlur={onBlur}
+			onChange={onChange}
+			onLoadMore={onLoadMore}
+			placeholder={placeholder}
+			value={value}
+		>
+			{(item) => (
+				<ClayAutocomplete.Item key={item}>{item}</ClayAutocomplete.Item>
+			)}
+		</ClayAutocomplete>
+	);
+};
 
 const AutocompleteInput: React.FC<IAutocompleteProps> = ({
 	graphqlQuery,

@@ -302,6 +302,7 @@ exports[`SuppressedUsers should render 1`] = `
                   class="search-toolbar-root"
                 >
                   <nav
+                    aria-label="Management Toolbar"
                     class="navbar navbar-root management-bar management-bar-light navbar-expand"
                   >
                     <div
@@ -470,6 +471,7 @@ exports[`SuppressedUsers should render 1`] = `
                             </a>
                           </th>
                           <th
+                            aria-sort="descending"
                             class="table-head-title"
                           >
                             <a
@@ -503,6 +505,7 @@ exports[`SuppressedUsers should render 1`] = `
                       </thead>
                       <tbody>
                         <tr
+                          aria-disabled="true"
                           class="disabled"
                         >
                           <td

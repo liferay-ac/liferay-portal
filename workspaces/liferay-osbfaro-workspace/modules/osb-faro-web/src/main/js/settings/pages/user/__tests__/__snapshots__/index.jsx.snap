@@ -368,9 +368,16 @@ exports[`UserRoutes should render 1`] = `
                 </div>
               </nav>
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root center loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
         </div>

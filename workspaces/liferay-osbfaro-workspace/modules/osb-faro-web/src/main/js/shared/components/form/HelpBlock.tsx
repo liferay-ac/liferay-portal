@@ -2,6 +2,8 @@ import getCN from 'classnames';
 import React from 'react';
 import {ErrorMessage} from 'formik';
 
+export const helpBlockId = (name: string) => `${name}-help`;
+
 const HelpBlock: React.FC<React.ComponentProps<typeof ErrorMessage>> = ({
 	className,
 	...otherProps
@@ -11,7 +13,11 @@ const HelpBlock: React.FC<React.ComponentProps<typeof ErrorMessage>> = ({
 	return (
 		<ErrorMessage
 			{...otherProps}
-			render={(message) => <div className={classes}>{message}</div>}
+			render={(message) => (
+				<div className={classes} id={helpBlockId(otherProps.name)}>
+					{message}
+				</div>
+			)}
 		/>
 	);
 };

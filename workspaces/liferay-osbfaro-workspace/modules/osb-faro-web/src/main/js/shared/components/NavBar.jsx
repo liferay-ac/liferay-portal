@@ -98,7 +98,14 @@ class NavBar extends React.Component {
 		});
 
 		return (
-			<nav className={classes}>
+			<nav
+				aria-label={
+					managementBar
+						? Liferay.Language.get('management-toolbar')
+						: undefined
+				}
+				className={classes}
+			>
 				<div className={containerClasses}>{children}</div>
 			</nav>
 		);

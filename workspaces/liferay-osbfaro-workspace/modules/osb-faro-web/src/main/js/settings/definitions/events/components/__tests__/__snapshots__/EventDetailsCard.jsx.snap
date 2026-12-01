@@ -113,6 +113,7 @@ exports[`EventDetailsCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       checked=""
                       class="custom-control-input"
                       type="checkbox"
@@ -187,6 +188,7 @@ exports[`EventDetailsCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       checked=""
                       class="custom-control-input"
                       type="checkbox"
@@ -261,6 +263,7 @@ exports[`EventDetailsCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       checked=""
                       class="custom-control-input"
                       type="checkbox"
@@ -335,6 +338,7 @@ exports[`EventDetailsCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       checked=""
                       class="custom-control-input"
                       type="checkbox"
@@ -409,6 +413,7 @@ exports[`EventDetailsCard should render 1`] = `
                 >
                   <label>
                     <input
+                      aria-label="Select"
                       checked=""
                       class="custom-control-input"
                       type="checkbox"

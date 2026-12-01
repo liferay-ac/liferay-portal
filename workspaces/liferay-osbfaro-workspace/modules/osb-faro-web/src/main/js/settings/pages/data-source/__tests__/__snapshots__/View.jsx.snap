@@ -1244,6 +1244,7 @@ exports[`View should render a Liferay data-source page 1`] = `
                   class="search-toolbar-root"
                 >
                   <nav
+                    aria-label="Management Toolbar"
                     class="navbar navbar-root management-bar management-bar-light navbar-expand"
                   >
                     <div
@@ -2221,6 +2222,7 @@ exports[`View should render a Salesforce data-source page 1`] = `
                   class="search-toolbar-root"
                 >
                   <nav
+                    aria-label="Management Toolbar"
                     class="navbar navbar-root management-bar management-bar-light navbar-expand"
                   >
                     <div

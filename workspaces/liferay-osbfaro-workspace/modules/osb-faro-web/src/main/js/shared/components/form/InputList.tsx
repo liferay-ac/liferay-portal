@@ -175,6 +175,7 @@ const FormInputList: React.FC<IInputListProps> = ({
 			<div className="input-group">
 				{renderInput({
 					contentAfter,
+					id: name,
 					inputValue: inputValue || '',
 					inset,
 					items,

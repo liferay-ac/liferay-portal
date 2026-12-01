@@ -103,6 +103,7 @@ const Sidebar: React.FC<ISidebarProps> & {
 			)}
 
 			<SidePanel
+				as="aside"
 				className={getCN('base-page-sidebar', className)}
 				containerRef={containerRef}
 				direction={direction}

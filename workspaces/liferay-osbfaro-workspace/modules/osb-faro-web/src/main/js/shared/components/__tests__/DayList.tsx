@@ -154,7 +154,7 @@ describe('DayList', () => {
 	});
 
 	it('counts the day touches beside its events on the header', () => {
-		const {container} = render(
+		render(
 			<DayList
 				campaignDays={buildCampaignDays('2026-07-16')}
 				items={[buildDay('Jul 16', 3, 'Ada Lovelace', '2026-07-16')]}
@@ -162,11 +162,8 @@ describe('DayList', () => {
 			/>
 		);
 
-		const counts = Array.from(
-			container.querySelectorAll('.date-header .event-count-pill')
-		);
-
-		expect(counts.map((count) => count.textContent)).toEqual(['3', '4']);
+		expect(screen.getByText(/^3 events$/i)).toBeInTheDocument();
+		expect(screen.getByText(/^4 touches$/i)).toBeInTheDocument();
 	});
 
 	it('leaves the touch count off a day the campaigns did not reach', () => {

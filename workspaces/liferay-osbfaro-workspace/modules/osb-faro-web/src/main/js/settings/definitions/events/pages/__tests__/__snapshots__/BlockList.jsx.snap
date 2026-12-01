@@ -322,6 +322,7 @@ exports[`BlockList should render 1`] = `
                 class="search-toolbar-root"
               >
                 <nav
+                  aria-label="Management Toolbar"
                   class="navbar navbar-root management-bar management-bar-light navbar-expand"
                 >
                   <div
@@ -340,6 +341,7 @@ exports[`BlockList should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select All"
                               class="custom-control-input"
                               data-testid="select-all-checkbox"
                               disabled=""
@@ -393,9 +395,16 @@ exports[`BlockList should render 1`] = `
                 </nav>
               </div>
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root spacer loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
         </div>
