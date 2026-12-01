@@ -308,6 +308,7 @@ exports[`AddWorkspaceForm should render 1`] = `
                       >
                         <input
                           class="form-control-inset"
+                          id="emailAddressDomains"
                           placeholder=""
                           type="text"
                           value=""
@@ -378,6 +379,7 @@ exports[`AddWorkspaceForm should render 1`] = `
                   >
                     <input
                       class="form-control-inset"
+                      id="incidentReportEmailAddresses"
                       placeholder=""
                       type="text"
                       value=""
