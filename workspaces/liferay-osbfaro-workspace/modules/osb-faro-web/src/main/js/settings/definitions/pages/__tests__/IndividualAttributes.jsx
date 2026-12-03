@@ -3,7 +3,7 @@ import * as data from 'test/data';
 import IndividualAttributes from '../IndividualAttributes';
 import mockStore from 'test/mock-store';
 import React from 'react';
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import {Provider} from 'react-redux';
 import {MemoryRouter} from 'react-router';
 import {waitForLoadingToBeRemoved} from 'test/helpers';
@@ -49,8 +49,6 @@ describe('IndividualAttributes', () => {
 	afterAll(() => {
 		global.Date = OriginalDate;
 	});
-
-	afterEach(cleanup);
 
 	it('should render', async () => {
 		const {container} = render(<DefaultComponent />);
@@ -106,8 +104,6 @@ describe('IndividualAttributes', () => {
 });
 
 describe('IndividualAttributes product naming', () => {
-	afterEach(cleanup);
-
 	it('shows the Liferay Data Platform description for an LDP workspace', async () => {
 		useLDPEnabled.mockReturnValue(true);
 

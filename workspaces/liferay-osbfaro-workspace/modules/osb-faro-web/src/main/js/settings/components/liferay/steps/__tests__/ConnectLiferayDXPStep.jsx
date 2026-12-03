@@ -1,5 +1,5 @@
 import React from 'react';
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import {ConnectLiferayDXPStep} from '../ConnectLiferayDXPStep';
 import {MemoryRouter} from 'react-router-dom';
 import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
@@ -41,8 +41,6 @@ const renderStep = () =>
 	);
 
 describe('ConnectLiferayDXPStep', () => {
-	afterEach(cleanup);
-
 	beforeEach(() => {
 		useLDPEnabled.mockReturnValue(false);
 	});

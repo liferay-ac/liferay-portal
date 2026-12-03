@@ -1,6 +1,6 @@
 import ConnectLiferayDXP from '../ConnectLiferayDXP';
 import React from 'react';
-import {cleanup, render, screen} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
 
 jest.mock('settings/components/base-page/WizardPage', () => ({
@@ -19,8 +19,6 @@ jest.mock('shared/hooks/useLDPEnabled', () => ({
 }));
 
 describe('ConnectLiferayDXP', () => {
-	afterEach(cleanup);
-
 	beforeEach(() => {
 		useLDPEnabled.mockReturnValue(false);
 	});

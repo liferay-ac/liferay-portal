@@ -1,6 +1,6 @@
 import mockStore from 'test/mock-store';
 import React from 'react';
-import {cleanup, render, screen} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import {Provider} from 'react-redux';
 import {MemoryRouter} from 'react-router';
 import {TrackedBehaviors} from '../TrackedBehaviors';
@@ -18,8 +18,6 @@ jest.mock('react-router-dom', () => ({
 }));
 
 describe('TrackedBehaviorsList', () => {
-	afterEach(cleanup);
-
 	it('should render', () => {
 		const {container} = render(
 			<Provider store={mockStore()}>
@@ -34,8 +32,6 @@ describe('TrackedBehaviorsList', () => {
 });
 
 describe('TrackedBehaviors product naming', () => {
-	afterEach(cleanup);
-
 	it('shows the Liferay Data Platform text for an LDP workspace', () => {
 		useLDPEnabled.mockReturnValue(true);
 

@@ -1,6 +1,6 @@
 import InviteUsersModal from '../InviteUsersModal';
 import React from 'react';
-import {cleanup, fireEvent, screen} from '@testing-library/react';
+import {fireEvent, screen} from '@testing-library/react';
 import {noop} from 'lodash';
 import {renderModal} from 'test/render-modal';
 import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
@@ -10,8 +10,6 @@ jest.mock('shared/hooks/useLDPEnabled', () => ({
 }));
 
 describe('InviteUsersModal', () => {
-	afterEach(cleanup);
-
 	beforeEach(() => {
 		useLDPEnabled.mockReturnValue(false);
 	});

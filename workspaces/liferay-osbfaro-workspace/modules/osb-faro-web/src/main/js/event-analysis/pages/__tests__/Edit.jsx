@@ -4,13 +4,7 @@ import EventAnalysisEdit from '../Edit';
 import mockStore from 'test/mock-store';
 import React from 'react';
 import {ApolloProvider} from '@apollo/client';
-import {
-	cleanup,
-	fireEvent,
-	render,
-	screen,
-	within,
-} from '@testing-library/react';
+import {fireEvent, render, screen, within} from '@testing-library/react';
 import {DISPLAY_NAME} from 'shared/util/pagination';
 import {DndProvider} from 'react-dnd';
 import {EventTypes} from 'event-analysis/utils/types';
@@ -108,8 +102,6 @@ const WrappedComponent = () => (
 );
 
 describe('Event Analysis Edit', () => {
-	afterEach(cleanup);
-
 	it('should render', async () => {
 		const {container} = render(<WrappedComponent />);
 

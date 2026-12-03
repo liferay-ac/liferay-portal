@@ -1,6 +1,6 @@
 import React from 'react';
 import UnableDeletePropertyModal from '../UnableDeletePropertyModal';
-import {cleanup, fireEvent, screen} from '@testing-library/react';
+import {fireEvent, screen} from '@testing-library/react';
 import {renderModal} from 'test/render-modal';
 import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
 
@@ -9,8 +9,6 @@ jest.mock('shared/hooks/useLDPEnabled', () => ({
 }));
 
 describe('UnableDeletePropertyModal', () => {
-	afterEach(cleanup);
-
 	beforeEach(() => {
 		useLDPEnabled.mockReturnValue(false);
 	});

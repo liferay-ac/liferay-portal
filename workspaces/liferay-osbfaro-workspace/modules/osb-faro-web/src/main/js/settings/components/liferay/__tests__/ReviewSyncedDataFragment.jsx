@@ -1,5 +1,5 @@
 import React from 'react';
-import {cleanup, render, screen} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 import {ReviewSyncedDataFragment} from '../ReviewSyncedDataFragment';
 import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
 
@@ -8,8 +8,6 @@ jest.mock('shared/hooks/useLDPEnabled', () => ({
 }));
 
 describe('ReviewSyncedDataFragment', () => {
-	afterEach(cleanup);
-
 	beforeEach(() => {
 		useLDPEnabled.mockReturnValue(false);
 	});
