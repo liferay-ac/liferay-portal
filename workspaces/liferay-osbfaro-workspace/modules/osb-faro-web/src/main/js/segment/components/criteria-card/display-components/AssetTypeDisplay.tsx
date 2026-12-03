@@ -1,5 +1,6 @@
 import * as API from 'shared/api';
 import React from 'react';
+import {RangeKeyTimeRanges} from 'shared/util/constants';
 import {useParams} from 'react-router-dom';
 import {useRequest} from 'shared/hooks/useRequest';
 
@@ -21,7 +22,7 @@ const AssetTypeDisplay: React.FC<IAssetTypeDisplayProps> = ({
 			groupId: string;
 			page: number;
 			pageSize: number;
-			rangeKey: null;
+			rangeKey: number;
 		},
 		{items: Array<{id: string; name: string}>}
 	>({
@@ -31,7 +32,7 @@ const AssetTypeDisplay: React.FC<IAssetTypeDisplayProps> = ({
 			groupId,
 			page: 1,
 			pageSize: 100,
-			rangeKey: null,
+			rangeKey: Number(RangeKeyTimeRanges.AllTime),
 		},
 	});
 
