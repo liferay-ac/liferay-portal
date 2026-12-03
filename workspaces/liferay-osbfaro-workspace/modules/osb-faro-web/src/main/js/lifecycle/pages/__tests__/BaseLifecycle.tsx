@@ -55,7 +55,27 @@ jest.mock('lifecycle/components/FilterPicker', () => {
 
 jest.mock('lifecycle/components/OverviewSection', () => ({
 	__esModule: true,
-	default: () => <div data-testid="overview-section" />,
+	default: ({
+		error,
+		metrics,
+		onEditMetric,
+	}: {
+		error?: boolean;
+		metrics?: {id: string}[];
+		onEditMetric?: (cardNumber: number) => void;
+	}) => (
+		<div
+			data-error={String(!!error)}
+			data-metric-ids={metrics?.map(({id}) => id).join(',') ?? ''}
+			data-testid="overview-section"
+		>
+			{onEditMetric && (
+				<button onClick={() => onEditMetric(2)} type="button">
+					{'Edit Metric Card 2'}
+				</button>
+			)}
+		</div>
+	),
 }));
 
 jest.mock('lifecycle/components/LifecycleChart', () => {
@@ -126,6 +146,7 @@ const useRequestImpl =
 			defaultAccountLifecycle?: boolean;
 			id: string;
 			name?: string;
+			overviewMetrics?: {id: string}[];
 			processedDate?: number | null;
 		} | null;
 		lifecycleError?: boolean;
@@ -214,6 +235,7 @@ describe('BaseLifecycle', () => {
 				Promise.resolve([{defaultAccountLifecycle: true, id: '1'}])
 			),
 			fetchLifecyclesPage: jest.fn(),
+			fetchOverviewMetricValues: jest.fn(),
 			setDefaultLifecycle: jest.fn(() => Promise.resolve()),
 		};
 
@@ -1158,5 +1180,107 @@ describe('BaseLifecycle', () => {
 			.map(([{variables}]) => variables.lifecycleId);
 
 		expect(new Set(lifecycleIds)).toEqual(new Set(['erc-8']));
+	});
+
+	describe('overview metrics', () => {
+		const OVERVIEW_METRICS = [
+			{id: 'total-accounts'},
+			{id: 'mock-at-risk-accounts'},
+			{id: 'stalled-accounts'},
+		];
+
+		const overviewRequestImpl =
+			({error = false}: {error?: boolean} = {}) =>
+			(options: {dataSourceFn?: unknown; skipRequest?: boolean}) =>
+				options.dataSourceFn === API.lifecycle.fetchOverviewMetricValues
+					? {data: null, error, loading: false}
+					: useRequestImpl({
+							lifecycle: {
+								id: '1',
+								overviewMetrics: OVERVIEW_METRICS,
+							},
+							totalCount: 5,
+						})(options);
+
+		it('passes the lifecycle metrics and requests their values with the filters', () => {
+			mockedUseRequest.mockImplementation(overviewRequestImpl());
+
+			renderPage();
+
+			expect(screen.getByTestId('overview-section')).toHaveAttribute(
+				'data-metric-ids',
+				'total-accounts,mock-at-risk-accounts,stalled-accounts'
+			);
+
+			fireEvent.click(screen.getByTestId('filter-countryFilter'));
+
+			const overviewRequests = mockedUseRequest.mock.calls.filter(
+				([{dataSourceFn}]) =>
+					dataSourceFn === API.lifecycle.fetchOverviewMetricValues
+			);
+
+			expect(overviewRequests[overviewRequests.length - 1][0]).toEqual(
+				expect.objectContaining({
+					skipRequest: false,
+					variables: expect.objectContaining({
+						country: 'picked',
+						groupId: '23',
+						lifecycleId: '1',
+					}),
+				})
+			);
+		});
+
+		it('skips the values request when the lifecycle has no metrics', () => {
+			renderPage();
+
+			const overviewRequests = mockedUseRequest.mock.calls.filter(
+				([{dataSourceFn}]) =>
+					dataSourceFn === API.lifecycle.fetchOverviewMetricValues
+			);
+
+			expect(overviewRequests.length).toBeGreaterThan(0);
+			expect(
+				overviewRequests.every(([{skipRequest}]) => skipRequest)
+			).toBe(true);
+		});
+
+		it('passes a failed values request on to the cards', () => {
+			mockedUseRequest.mockImplementation(
+				overviewRequestImpl({error: true})
+			);
+
+			renderPage();
+
+			expect(screen.getByTestId('overview-section')).toHaveAttribute(
+				'data-error',
+				'true'
+			);
+		});
+
+		it('opens the overview metrics editor on the card to edit', () => {
+			mockedUseRequest.mockImplementation(overviewRequestImpl());
+
+			renderPage();
+
+			fireEvent.click(
+				screen.getByRole('button', {name: /edit metric card 2/i})
+			);
+
+			expect(navigate).toHaveBeenCalledWith(
+				'/edit-lifecycle?card=2&lifecycleId=erc-1&view=overview-metrics'
+			);
+		});
+
+		it('offers no Edit Metric action to users who cannot edit the lifecycle', () => {
+			mockCurrentUser({roleName: UserRoleNames.Member});
+			mockedUseRequest.mockImplementation(overviewRequestImpl());
+
+			renderPage();
+
+			expect(
+				screen.queryByRole('button', {name: /edit metric card/i})
+			).toBeNull();
+		});
 	});
 });

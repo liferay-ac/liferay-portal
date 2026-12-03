@@ -219,4 +219,23 @@ describe('MetricCard', () => {
 
 		expect(onEdit).toHaveBeenCalledTimes(1);
 	});
+
+	it('should render the error message instead of the value and the trend', () => {
+		const {queryByTestId} = render(
+			<MetricCard
+				{...defaultProps}
+				errorMessage="Something went wrong"
+				trend={{
+					percentage: 10,
+					trendClassification: TrendClassification.Positive,
+				}}
+			/>
+		);
+
+		expect(screen.getByText('Something went wrong')).toBeInTheDocument();
+		expect(screen.getByText('Test title')).toBeInTheDocument();
+		expect(screen.queryByText('42')).toBeNull();
+		expect(screen.queryByText('10%')).toBeNull();
+		expect(queryByTestId('metric-card-trend')).toBeNull();
+	});
 });
