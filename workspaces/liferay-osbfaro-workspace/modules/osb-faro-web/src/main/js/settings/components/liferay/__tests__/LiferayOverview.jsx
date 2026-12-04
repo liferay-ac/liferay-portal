@@ -14,7 +14,7 @@ import {mockCurrentUser, WorkspacePage} from 'test/mock-page-context';
 jest.mock('shared/api/data-source');
 
 jest.mock('shared/util/alerts', () => ({
-	addAlert: jest.fn()
+	addAlert: jest.fn(),
 }));
 
 jest.mock('shared/hooks/useRequest', () => ({
@@ -22,17 +22,17 @@ jest.mock('shared/hooks/useRequest', () => ({
 		data: {
 			channelsCount: 5,
 			groupsCount: 10,
-			individualsCount: 100
+			individualsCount: 100,
 		},
-		loading: false
-	})
+		loading: false,
+	}),
 }));
 
 const defaultProps = {
-	dataSource: new DataSource(data.mockLiferayDataSource())
+	dataSource: new DataSource(data.mockLiferayDataSource()),
 };
 
-const WrappedComponent = props => (
+const WrappedComponent = (props) => (
 	<Provider store={mockStore()}>
 		<WorkspacePage params={{id: 'test'}}>
 			<MockedProvider>
@@ -67,7 +67,9 @@ describe('LiferayOverview', () => {
 		await findByDisplayValue('Test Token');
 
 		expect(fetchToken).toHaveBeenCalledWith('23', 'test');
-		expect(getByText(/you can reconnect to resume syncing/i)).toBeInTheDocument();
+		expect(
+			getByText(/you can reconnect to resume syncing/i)
+		).toBeInTheDocument();
 		expect(queryByText(/contact a workspace administrator/i)).toBeNull();
 	});
 
@@ -85,7 +87,7 @@ describe('LiferayOverview', () => {
 				expect.objectContaining({
 					message: expect.stringMatching(
 						/there was an error processing your request/i
-					)
+					),
 				})
 			)
 		);
