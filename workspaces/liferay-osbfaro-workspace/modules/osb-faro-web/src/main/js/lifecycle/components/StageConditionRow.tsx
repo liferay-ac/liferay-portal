@@ -38,6 +38,7 @@ interface IStageConditionRowProps {
 	index: number;
 	onChange: (patch: Partial<IStageCondition>) => void;
 	onRemove?: () => void;
+	valueOptions?: string[];
 }
 
 const StageConditionRow: React.FC<IStageConditionRowProps> = ({
@@ -46,6 +47,7 @@ const StageConditionRow: React.FC<IStageConditionRowProps> = ({
 	index,
 	onChange,
 	onRemove,
+	valueOptions,
 }) => {
 	const [dateExpanded, setDateExpanded] = useState(false);
 
@@ -156,6 +158,32 @@ const StageConditionRow: React.FC<IStageConditionRowProps> = ({
 	};
 
 	const renderValueInput = () => {
+		if (valueOptions) {
+			return (
+				<Picker
+					aria-label={conditionLabel(
+						Liferay.Language.get('value'),
+						index
+					)}
+					as={PickerTriggerButton}
+					items={valueOptions.map((option) => ({
+						label: option,
+						value: option,
+					}))}
+					label={
+						condition.conditionValue ||
+						selectPlaceholder(Liferay.Language.get('value'))
+					}
+					onSelectionChange={(key) =>
+						onChange({conditionValue: String(key)})
+					}
+					selectedKey={condition.conditionValue ?? undefined}
+				>
+					{(item) => <Option key={item.value}>{item.label}</Option>}
+				</Picker>
+			);
+		}
+
 		const resolvedType = conditionOperatorType(condition);
 
 		if (resolvedType === OperatorType.Date) {

@@ -28,3 +28,40 @@ export interface ILifecycleStage {
 	percentage: number;
 	position: number;
 }
+
+export enum OverviewMetricSource {
+	Custom = 'custom',
+	Suggested = 'suggested',
+}
+
+export type OverviewMetricKey =
+	| 'new-accounts'
+	| 'stalled-accounts'
+	| 'total-accounts';
+
+export interface IOverviewMetricLifecycle {
+	id: string;
+	name: string;
+}
+
+export interface IOverviewMetricDefinition {
+	author?: {id: string; name: string};
+	createDate?: string;
+	description: string;
+	filterMetadata?: string;
+	filterString?: string;
+	id: string;
+	key?: OverviewMetricKey;
+	lifecycles: IOverviewMetricLifecycle[];
+	modifiedDate?: string;
+	name: string;
+	source: OverviewMetricSource;
+}
+
+export interface IOverviewMetricDraft {
+	description: string;
+	filterMetadata?: string;
+	filterString?: string;
+	id?: string;
+	name: string;
+}
