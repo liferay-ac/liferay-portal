@@ -337,6 +337,10 @@ public class UserFaroController extends BaseFaroController {
 
 			validateGroup(faroUser.getGroupId(), groupId);
 
+			if (faroUser.getLiveUserId() == getUserId()) {
+				throw new FaroException("Invalid user id: " + id);
+			}
+
 			Role role = _roleLocalService.getRole(faroUser.getRoleId());
 
 			validateRoleName(role.getName());
@@ -345,7 +349,7 @@ public class UserFaroController extends BaseFaroController {
 
 	protected void validateGroup(long groupId1, long groupId2) {
 		if (groupId1 != groupId2) {
-			new FaroException("You do not have the required permissions");
+			throw new FaroException("You do not have the required permissions");
 		}
 	}
 
