@@ -15,6 +15,7 @@ import {
 import {getEventId} from '../../utils/activity-keys';
 import {Option, Picker} from '@clayui/core';
 import {OrderedMap} from 'immutable';
+import {RangeKeyTimeRanges} from 'shared/util/constants';
 import {useLDPEnabled} from 'shared/hooks/useLDPEnabled';
 import {useModal} from '@clayui/modal';
 import {useRequest} from 'shared/hooks/useRequest';
@@ -271,7 +272,7 @@ const SelectPageAssetInput: React.FC<ISelectPageAssetInputProps> = ({
 			groupId: string;
 			page: number;
 			pageSize: number;
-			rangeKey: null;
+			rangeKey: number;
 		},
 		{items: AssetSummaryType[]}
 	>({
@@ -282,7 +283,7 @@ const SelectPageAssetInput: React.FC<ISelectPageAssetInputProps> = ({
 			groupId,
 			page: 1,
 			pageSize: 100,
-			rangeKey: null,
+			rangeKey: Number(RangeKeyTimeRanges.AllTime),
 		},
 	});
 
