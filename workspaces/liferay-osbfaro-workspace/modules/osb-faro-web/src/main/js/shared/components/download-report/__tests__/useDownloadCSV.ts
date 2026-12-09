@@ -3,6 +3,7 @@ jest.unmock('react-dom');
 import {CSVType, useDownloadCSV} from '../utils';
 import {RangeKeyTimeRanges} from 'shared/util/constants';
 import {renderHook} from '@testing-library/react';
+import {useParams} from 'react-router-dom';
 
 jest.mock('react-router-dom', () => ({
 	...jest.requireActual('react-router-dom'),
@@ -34,7 +35,7 @@ describe('useDownloadCSV', () => {
 		});
 
 		expect(url).toBe(
-			'/o/faro/main/456/reports/export/csv/individual?channelId=123&rangeKey=30&assetTitle=my asset title'
+			'/o/faro/main/456/reports/export/csv/individual?channelId=123&rangeKey=30&assetTitle=my%20asset%20title'
 		);
 	});
 
@@ -71,7 +72,7 @@ describe('useDownloadCSV', () => {
 		});
 
 		expect(url).toBe(
-			'/o/faro/main/456/reports/export/csv/individual?channelId=123&rangeKey=30&assetId=12345&assetTitle=my asset title&assetType=blog&individualId=67890&segmentId=segment123'
+			'/o/faro/main/456/reports/export/csv/individual?channelId=123&rangeKey=30&assetId=12345&assetTitle=my%20asset%20title&assetType=blog&individualId=67890&segmentId=segment123'
 		);
 	});
 
@@ -138,6 +139,36 @@ describe('useDownloadCSV', () => {
 		);
 	});
 
+	it('should encode the asset title and the query', () => {
+		(useParams as jest.Mock).mockReturnValueOnce({
+			channelId: '123',
+			groupId: '456',
+			title: 'TOP | DSトーク！ | A&B #1',
+		});
+
+		(window as {location: unknown}).location = new URL(
+			'https://ldp.liferay.com/workspace/liferay.com/420253908131944590/?query=a%26b'
+		);
+
+		const {result} = renderHook(() =>
+			useDownloadCSV({type: CSVType.Individual})
+		);
+
+		const url = result.current({
+			rangeEnd: '',
+			rangeKey: RangeKeyTimeRanges.Last30Days,
+			rangeStart: '',
+		});
+
+		const searchParams = new URL(url, 'http://localhost').searchParams;
+
+		expect(searchParams.get('assetTitle')).toBe(
+			'TOP | DSトーク！ | A&B #1'
+		);
+		expect(searchParams.get('query')).toBe('a&b');
+		expect(url).not.toContain('|');
+	});
+
 	it('should include order by fields if field and sortOrder are present', () => {
 		(window as {location: unknown}).location = new URL(
 			'https://ldp.liferay.com/workspace/liferay.com/420253908131944590/?field=name&page=1&sortOrder=DESC'
@@ -154,7 +185,7 @@ describe('useDownloadCSV', () => {
 		});
 
 		expect(url).toBe(
-			'/o/faro/main/456/reports/export/csv/individual?channelId=123&rangeKey=30&assetTitle=my asset title&orderByFields=%5B%7B%22fieldName%22%3A%22givenName%22%2C%22orderBy%22%3A%22desc%22%2C%22system%22%3Afalse%7D%2C%7B%22fieldName%22%3A%22familyName%22%2C%22orderBy%22%3A%22desc%22%2C%22system%22%3Afalse%7D%5D'
+			'/o/faro/main/456/reports/export/csv/individual?channelId=123&rangeKey=30&assetTitle=my%20asset%20title&orderByFields=%5B%7B%22fieldName%22%3A%22givenName%22%2C%22orderBy%22%3A%22desc%22%2C%22system%22%3Afalse%7D%2C%7B%22fieldName%22%3A%22familyName%22%2C%22orderBy%22%3A%22desc%22%2C%22system%22%3Afalse%7D%5D'
 		);
 	});
 });
