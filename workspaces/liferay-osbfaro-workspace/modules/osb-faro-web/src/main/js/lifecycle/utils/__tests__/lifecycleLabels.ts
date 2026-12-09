@@ -1,4 +1,9 @@
-import {getMaxTimeInStageLabel, getStageCountLabel} from '../lifecycleLabels';
+import {
+	getMaxTimeInStageLabel,
+	getOverviewMetricDescription,
+	getOverviewMetricName,
+	getStageCountLabel,
+} from '../lifecycleLabels';
 
 describe('getStageCountLabel', () => {
 	it('reads a single stage in the singular', () => {
@@ -25,5 +30,54 @@ describe('getMaxTimeInStageLabel', () => {
 
 	it('reads a stage without a maximum as disabled', () => {
 		expect(getMaxTimeInStageLabel(null)).toMatch(/^disabled$/i);
+	});
+});
+
+describe('overview metric text', () => {
+	it.each([
+		[
+			'new-accounts',
+			'New Accounts',
+			/entered this lifecycle in the last 90 days/i,
+		],
+		['stalled-accounts', 'Stalled Accounts', /max time in stage/i],
+		[
+			'total-accounts',
+			'Total Accounts',
+			/displays all accounts in this lifecycle in the last 90 days/i,
+		],
+	] as const)(
+		'localizes the suggested metric %s',
+		(key, name, description) => {
+			const metric = {description: 'ignored', key, name: 'ignored'};
+
+			expect(getOverviewMetricName(metric)).toBe(name);
+			expect(getOverviewMetricDescription(metric)).toMatch(description);
+		}
+	);
+
+	it('returns the own text of a custom metric', () => {
+		const metric = {
+			description: 'Inactive for 30 days.',
+			name: 'Inactive Accounts',
+		};
+
+		expect(getOverviewMetricName(metric)).toBe('Inactive Accounts');
+		expect(getOverviewMetricDescription(metric)).toBe(
+			'Inactive for 30 days.'
+		);
+	});
+
+	it('returns the own text when the key is unknown', () => {
+		const metric = {
+			description: 'Accounts that left.',
+			key: 'churned-accounts' as never,
+			name: 'Churned Accounts',
+		};
+
+		expect(getOverviewMetricName(metric)).toBe('Churned Accounts');
+		expect(getOverviewMetricDescription(metric)).toBe(
+			'Accounts that left.'
+		);
 	});
 });
