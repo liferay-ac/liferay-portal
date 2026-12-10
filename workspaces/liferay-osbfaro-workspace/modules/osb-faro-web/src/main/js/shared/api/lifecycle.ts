@@ -1,11 +1,5 @@
 import sendRequest from 'shared/util/request';
 import {buildSortString, NAME} from 'shared/util/pagination';
-import {ENABLE_LIFECYCLE_METRICS_MOCK_DATA} from 'shared/util/feature-flags';
-import {
-	getMockLifecycleOverviewMetrics,
-	getMockOverviewMetricValues,
-	saveMockLifecycleOverviewMetrics,
-} from 'lifecycle/utils/lifecycleMetricsMock';
 import {IOverviewMetricValue, OverviewMetricSlots} from 'lifecycle/utils/types';
 import {OrderByDirections} from 'shared/util/constants';
 
@@ -116,24 +110,14 @@ export const fetchLifecyclesPage = ({
 		path: `contacts/${groupId}/account-lifecycle`,
 	});
 
-export const fetchLifecycle = async ({
+export const fetchLifecycle = ({
 	groupId,
 	lifecycleId,
-}: IFetchLifecycle): Promise<ILifecycleDetail> => {
-	const lifecycle: ILifecycleDetail = await sendRequest({
+}: IFetchLifecycle): Promise<ILifecycleDetail> =>
+	sendRequest({
 		method: 'GET',
 		path: `contacts/${groupId}/account-lifecycle/${lifecycleId}`,
 	});
-
-	if (!ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return lifecycle;
-	}
-
-	return {
-		...lifecycle,
-		overviewMetrics: getMockLifecycleOverviewMetrics(lifecycle.id),
-	};
-};
 
 export const fetchChannelLifecycles = async ({
 	channelId,
@@ -189,32 +173,19 @@ export async function createLifecycle({
 	segmentId,
 	stages,
 }: ICreateLifecycle): Promise<ILifecycleDetail> {
-	const lifecycle: ILifecycleDetail = await sendRequest({
+	return sendRequest({
 		data: {
 			accountLifecycle: {
 				accountLifecycleStages: stages,
 				description,
 				name,
-				...(!ENABLE_LIFECYCLE_METRICS_MOCK_DATA &&
-					overviewMetricIds && {overviewMetricIds}),
+				...(overviewMetricIds && {overviewMetricIds}),
 				...(segmentId && {segmentId}),
 			},
 		},
 		method: 'POST',
 		path: `contacts/${groupId}/account-lifecycle?channelId=${channelId}`,
 	});
-
-	if (!ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return lifecycle;
-	}
-
-	return {
-		...lifecycle,
-		overviewMetrics: saveMockLifecycleOverviewMetrics(
-			{id: lifecycle.id, name},
-			overviewMetricIds
-		),
-	};
 }
 
 interface IUpdateLifecycle {
@@ -254,13 +225,6 @@ export async function updateLifecycleOverviewMetrics({
 	lifecycleId,
 	overviewMetricIds,
 }: IUpdateLifecycleOverviewMetrics): Promise<OverviewMetricSlots> {
-	if (ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return saveMockLifecycleOverviewMetrics(
-			{id: lifecycleId},
-			overviewMetricIds
-		);
-	}
-
 	return sendRequest({
 		data: {overviewMetricIds},
 		method: 'PUT',
@@ -314,10 +278,6 @@ export async function fetchOverviewMetricValues({
 	industry,
 	lifecycleId,
 }: IFetchOverviewMetrics): Promise<OverviewMetricSlots<IOverviewMetricValue>> {
-	if (ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return getMockOverviewMetricValues(lifecycleId);
-	}
-
 	return sendRequest({
 		data: {
 			...(country && {country}),

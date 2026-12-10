@@ -1,7 +1,5 @@
-import * as mock from 'shared/api/overview-metrics-mock';
 import sendRequest from 'shared/util/request';
 import {buildSortString, NAME} from 'shared/util/pagination';
-import {ENABLE_LIFECYCLE_METRICS_MOCK_DATA} from 'shared/util/feature-flags';
 import {getOverviewMetricName} from 'lifecycle/utils/lifecycleLabels';
 import {OrderByDirections} from 'shared/util/constants';
 import ValidationError from 'shared/util/ValidationError';
@@ -116,7 +114,7 @@ const filterSuggestedMetrics = (
 	};
 };
 
-export const fetchOverviewMetricsPage = ({
+export const fetchOverviewMetricsPage = async ({
 	channelId,
 	groupId,
 	page,
@@ -124,73 +122,53 @@ export const fetchOverviewMetricsPage = ({
 	search = '',
 	source,
 }: IFetchOverviewMetricsPage): Promise<IOverviewMetricsPage> => {
-	const request: Promise<IOverviewMetricsPage> =
-		ENABLE_LIFECYCLE_METRICS_MOCK_DATA
-			? mock.fetchPage({page, pageSize, search, source})
-			: sendRequest({
-					data: {
-						channelId,
-						page,
-						pageSize,
-						...(search.trim() && {search: search.trim()}),
-						sort: buildSortString({
-							field: NAME,
-							sortOrder: OrderByDirections.Ascending,
-						}),
-						...(source && {source}),
-					},
-					method: 'GET',
-					path: getPath(groupId),
-				});
+	const metricsPage: IOverviewMetricsPage = await sendRequest({
+		data: {
+			channelId,
+			page,
+			pageSize,
+			...(search.trim() && {search: search.trim()}),
+			sort: buildSortString({
+				field: NAME,
+				sortOrder: OrderByDirections.Ascending,
+			}),
+			...(source && {source}),
+		},
+		method: 'GET',
+		path: getPath(groupId),
+	});
 
-	return request.then((metricsPage) =>
-		filterSuggestedMetrics(metricsPage, search)
-	);
+	return filterSuggestedMetrics(metricsPage, search);
 };
 
 export const createOverviewMetric = (
 	groupId: string,
 	channelId: string,
 	draft: IOverviewMetricDraft
-): Promise<IOverviewMetricDefinition> => {
-	if (ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return mock.create(draft);
-	}
-
-	return sendRequest({
+): Promise<IOverviewMetricDefinition> =>
+	sendRequest({
 		data: {accountLifecycleMetric: buildPayload(draft)},
 		method: 'POST',
 		path: `${getPath(groupId)}?channelId=${channelId}`,
 	}).catch(toNameError);
-};
 
 export const updateOverviewMetric = (
 	groupId: string,
 	draft: IOverviewMetricDraft & {id: string}
-): Promise<IOverviewMetricDefinition> => {
-	if (ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return mock.update(draft);
-	}
-
-	return sendRequest({
+): Promise<IOverviewMetricDefinition> =>
+	sendRequest({
 		data: {accountLifecycleMetric: buildPayload(draft)},
 		method: 'PUT',
 		path: `${getPath(groupId)}/${draft.id}`,
 	}).catch(toNameError);
-};
 
 export const deleteOverviewMetric = ({
 	groupId,
 	metricId,
 	replacementMetricId,
-}: IDeleteOverviewMetric): Promise<unknown> => {
-	if (ENABLE_LIFECYCLE_METRICS_MOCK_DATA) {
-		return mock.remove(metricId, replacementMetricId);
-	}
-
-	return sendRequest({
+}: IDeleteOverviewMetric): Promise<unknown> =>
+	sendRequest({
 		data: {replacementMetricId},
 		method: 'DELETE',
 		path: `${getPath(groupId)}/${metricId}`,
 	});
-};
