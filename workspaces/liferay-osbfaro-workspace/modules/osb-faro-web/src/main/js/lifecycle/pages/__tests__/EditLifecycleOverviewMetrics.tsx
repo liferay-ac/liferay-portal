@@ -1,14 +1,7 @@
 import * as API from 'shared/api';
 import EditLifecycleOverviewMetrics from '../EditLifecycleOverviewMetrics';
 import React from 'react';
-import {
-	act,
-	fireEvent,
-	render,
-	screen,
-	waitFor,
-	within,
-} from 'test/render';
+import {act, fireEvent, render, screen, waitFor, within} from 'test/render';
 import {addAlert} from 'shared/util/alerts';
 import {
 	getDefaultOverviewMetrics,
@@ -62,7 +55,7 @@ jest.mock('lifecycle/components/MetricDefinitionForm', () => {
 
 		return (
 			<>
-				<label htmlFor="name">Name</label>
+				<label htmlFor="name">{'Name'}</label>
 				<input
 					id="name"
 					onChange={(event) =>
@@ -75,7 +68,7 @@ jest.mock('lifecycle/components/MetricDefinitionForm', () => {
 					<p>{'The name field is required.'}</p>
 				)}
 
-				<label htmlFor="description">Description</label>
+				<label htmlFor="description">{'Description'}</label>
 				<input
 					id="description"
 					onChange={(event) =>
@@ -127,7 +120,9 @@ jest.mock('lifecycle/components/SelectMetricModal', () => ({
 		return (
 			<div aria-label="Select a Metric" role="dialog">
 				<button
-					onClick={() => onMetricDeleted('custom-1', getDefaults()[0])}
+					onClick={() =>
+						onMetricDeleted('custom-1', getDefaults()[0])
+					}
 					type="button"
 				>
 					{'Delete Enterprise Accounts'}
@@ -294,7 +289,7 @@ describe('EditLifecycleOverviewMetrics', () => {
 
 		expect(screen.getByText(/^info:$/i)).toBeInTheDocument();
 		expect(
-			screen.getByText(/criteria.can.t.be.changed/i)
+			screen.getByText(/criteria cannot be changed/i)
 		).toBeInTheDocument();
 		expect(screen.getByText(/^suggested$/i)).toBeInTheDocument();
 		expect(screen.getByText(/^name$/i)).toBeInTheDocument();
@@ -425,9 +420,7 @@ describe('EditLifecycleOverviewMetrics', () => {
 
 			expect(mockedSave).not.toHaveBeenCalled();
 			expect(errorAlert).toHaveTextContent(/review.3.errors/i);
-			expect(within(errorAlert).getAllByRole('listitem')).toHaveLength(
-				3
-			);
+			expect(within(errorAlert).getAllByRole('listitem')).toHaveLength(3);
 			expect(errorAlert).toHaveTextContent(
 				/metric.name.field.is.required/i
 			);

@@ -101,7 +101,8 @@ export const useOverviewMetricsEditor = (initial?: IOpenOptions) => {
 
 		const invalidIndex = errors.findIndex(
 			(metricErrors, index) =>
-				hasOverviewMetricErrors(metricErrors) || !session.complete[index]
+				hasOverviewMetricErrors(metricErrors) ||
+				!session.complete[index]
 		);
 
 		if (invalidIndex !== -1) {

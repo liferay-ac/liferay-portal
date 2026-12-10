@@ -172,8 +172,12 @@ const OverviewMetricsEditor: React.FC<IOverviewMetricsEditorProps> = ({
 											failed ? (
 												<ErrorIcon />
 											) : (
-												getOverviewMetricSlotName(metric) ||
-												Liferay.Language.get('new-metric')
+												getOverviewMetricSlotName(
+													metric
+												) ||
+												Liferay.Language.get(
+													'new-metric'
+												)
 											)
 										}
 										name={getCardLabel(index)}
@@ -219,7 +223,7 @@ const OverviewMetricsEditor: React.FC<IOverviewMetricsEditorProps> = ({
 					<LifecycleErrorAlert
 						alertCount={editor.alertCount}
 						messages={editor.alertMessages}
-						onClose={editor.dismissAlert}
+						onClose={() => editor.dismissAlert()}
 					/>
 
 					{suggested && (
@@ -228,7 +232,7 @@ const OverviewMetricsEditor: React.FC<IOverviewMetricsEditorProps> = ({
 							title={`${Liferay.Language.get('info')}:`}
 						>
 							{Liferay.Language.get(
-								'this-is-a-suggested-metric-defined-by-liferay,-so-its-criteria-cant-be-changed.-to-use-different-criteria,-change-the-metric-and-create-a-new-one'
+								'this-is-a-suggested-metric-defined-by-liferay,-so-its-criteria-cannot-be-changed.-to-use-different-criteria,-change-the-metric-and-create-a-new-one'
 							)}
 						</ClayAlert>
 					)}
@@ -289,7 +293,7 @@ const OverviewMetricsEditor: React.FC<IOverviewMetricsEditorProps> = ({
 								onCompletenessChange={(complete) =>
 									editor.setComplete(complete)
 								}
-								onFieldBlur={editor.blurField}
+								onFieldBlur={(id) => editor.blurField(id)}
 							/>
 						</>
 					)}

@@ -1,13 +1,7 @@
 import {IOverviewMetricDefinition} from 'shared/api/overview-metrics';
 import OverviewSection from '../OverviewSection';
 import React from 'react';
-import {
-	cleanup,
-	fireEvent,
-	render,
-	screen,
-	within,
-} from 'test/render';
+import {cleanup, fireEvent, render, screen, within} from 'test/render';
 import {
 	IOverviewMetricValue,
 	OverviewMetricSlots,
@@ -100,7 +94,9 @@ describe('OverviewSection', () => {
 		expect(
 			within(card).queryByRole('button', {name: /signs.of.churn.risk/i})
 		).toBeNull();
-		expect(card.querySelector('.lexicon-icon-question-circle-full')).toBeNull();
+		expect(
+			card.querySelector('.lexicon-icon-question-circle-full')
+		).toBeNull();
 	});
 
 	it('should show the value and the 3 month trend of a suggested metric', () => {

@@ -1,12 +1,6 @@
 import LifecycleSettingsForm from '../LifecycleSettingsForm';
 import React from 'react';
-import {
-	fireEvent,
-	render,
-	screen,
-	waitFor,
-	within,
-} from 'test/render';
+import {fireEvent, render, screen, waitFor, within} from 'test/render';
 import {resetBodyWidth, setBodyWidth} from 'test/body-width';
 import {useLifecycleSettingsForm} from 'lifecycle/hooks/useLifecycleSettingsForm';
 import {useRequest} from 'shared/hooks/useRequest';
@@ -49,7 +43,7 @@ jest.mock('lifecycle/components/MetricDefinitionForm', () => {
 
 		return (
 			<>
-				<label htmlFor="name">Name</label>
+				<label htmlFor="name">{'Name'}</label>
 				<input
 					id="name"
 					onChange={(event) =>
@@ -58,7 +52,7 @@ jest.mock('lifecycle/components/MetricDefinitionForm', () => {
 					value={metric.name}
 				/>
 
-				<label htmlFor="description">Description</label>
+				<label htmlFor="description">{'Description'}</label>
 				<input
 					id="description"
 					onChange={(event) =>
