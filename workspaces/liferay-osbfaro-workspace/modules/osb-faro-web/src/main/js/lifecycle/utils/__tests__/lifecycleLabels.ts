@@ -38,13 +38,13 @@ describe('overview metric text', () => {
 		[
 			'new-accounts',
 			'New Accounts',
-			/entered this lifecycle in the last 90 days/i,
+			/entered this lifecycle within the selected timeframe/i,
 		],
 		['stalled-accounts', 'Stalled Accounts', /max time in stage/i],
 		[
 			'total-accounts',
 			'Total Accounts',
-			/displays all accounts in this lifecycle in the last 90 days/i,
+			/all accounts in this lifecycle within the selected timeframe/i,
 		],
 	] as const)(
 		'localizes the suggested metric %s',

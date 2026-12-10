@@ -42,7 +42,6 @@ const renderForm = (
 				metric={metric}
 				onChange={onChange}
 				onCompletenessChange={onCompletenessChange}
-				stages={['Prospect', 'Customer']}
 				{...props}
 			/>
 		</WorkspacePage>
@@ -58,6 +57,22 @@ describe('MetricDefinitionForm', () => {
 
 	afterEach(() => {
 		fetchMock.mockReset();
+	});
+
+	it('renders the name action beside the name', () => {
+		render(
+			<WorkspacePage>
+				<MetricDefinitionForm
+					metric={createMetricDraft()}
+					nameAction={<button>{'Change Metric'}</button>}
+					onChange={jest.fn()}
+				/>
+			</WorkspacePage>
+		);
+
+		expect(
+			screen.getByRole('button', {name: /change metric/i})
+		).toBeTruthy();
 	});
 
 	it('reports an incomplete metric', () => {
@@ -263,11 +278,77 @@ describe('MetricDefinitionForm', () => {
 		expect(screen.queryByText(/Current Lifecycle/)).toBeNull();
 
 		fireEvent.click(
-			screen.getByRole('button', {name: /save as a new metric/i})
+			screen.getByRole('button', {name: /save as new metric/i})
 		);
 
 		expect(onChange).toHaveBeenCalledWith(
 			expect.objectContaining({id: undefined, name: 'Enterprise (1)'})
 		);
+	});
+
+	it('joins the other lifecycles with "and" and lets the warning be dismissed', () => {
+		renderForm(
+			{
+				...createMetricDraft(),
+				id: 'custom-1',
+				lifecycles: [
+					{externalReferenceCode: 'a-erc', id: 'a', name: 'Account'},
+					{externalReferenceCode: 'p-erc', id: 'p', name: 'Partner'},
+				],
+				name: 'Enterprise',
+			},
+			{lifecycleExternalReferenceCode: 'current-erc'}
+		);
+
+		expect(screen.getByText(/warning:/i)).toBeTruthy();
+		expect(
+			screen.getByText(/also used in Account and Partner\./)
+		).toBeTruthy();
+
+		fireEvent.click(screen.getByRole('button', {name: /close/i}));
+
+		expect(screen.queryByText(/also used in/)).toBeNull();
+	});
+
+	it('numbers the copy after the names already taken', async () => {
+		fetchMock.mockImplementation(() =>
+			Promise.resolve(
+				emptyPage([
+					{
+						description: 'Copy',
+						id: 'custom-2',
+						lifecycles: [],
+						name: 'Enterprise (1)',
+						source: OverviewMetricSource.Custom,
+					},
+				])
+			)
+		);
+
+		const {onChange} = renderForm(
+			{
+				...createMetricDraft(),
+				id: 'custom-1',
+				lifecycles: [
+					{externalReferenceCode: 'p-erc', id: 'p', name: 'Partner'},
+				],
+				name: 'Enterprise',
+			},
+			{lifecycleExternalReferenceCode: 'current-erc'}
+		);
+
+		await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+
+		await screen.findByRole('button', {name: /save as new metric/i});
+
+		await waitFor(() => {
+			fireEvent.click(
+				screen.getByRole('button', {name: /save as new metric/i})
+			);
+
+			expect(onChange).toHaveBeenCalledWith(
+				expect.objectContaining({name: 'Enterprise (2)'})
+			);
+		});
 	});
 });

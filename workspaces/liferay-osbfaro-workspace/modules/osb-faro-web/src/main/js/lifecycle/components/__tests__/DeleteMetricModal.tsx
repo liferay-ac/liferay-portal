@@ -103,26 +103,48 @@ describe('DeleteMetricModal', () => {
 	it('preselects the first option and leaves out the deleted metric', async () => {
 		renderModal();
 
-		const select = (await screen.findByLabelText(
-			/replacement metric/i
-		)) as HTMLSelectElement;
+		const trigger = await screen.findByLabelText(/replacement metric/i);
 
-		expect(select.value).toBe('suggested-new');
+		expect(trigger.textContent).toMatch(/new accounts/i);
 
-		expect(
-			screen.queryByRole('option', {name: /^enterprise accounts$/i})
-		).toBeNull();
-		expect(
-			screen.getByRole('option', {name: /^inactive accounts$/i})
-		).toBeTruthy();
+		fireEvent.click(trigger);
+
+		expect(await screen.findByText(/^inactive accounts$/i)).toBeTruthy();
+		expect(screen.queryByText(/^enterprise accounts$/i)).toBeNull();
+	});
+
+	it('groups the options and filters them with the search', async () => {
+		renderModal();
+
+		fireEvent.click(await screen.findByLabelText(/replacement metric/i));
+
+		expect(await screen.findByText(/^suggested$/i)).toBeTruthy();
+		expect(screen.getByText(/^custom metrics$/i)).toBeTruthy();
+
+		fireEvent.change(screen.getByPlaceholderText(/^search$/i), {
+			target: {value: 'inactive'},
+		});
+
+		expect(screen.getByText(/^inactive accounts$/i)).toBeTruthy();
+
+		// Only the trigger still shows it; the menu item is filtered out.
+
+		expect(screen.getAllByText(/^new accounts$/i)).toHaveLength(1);
+		expect(screen.queryByText(/^suggested$/i)).toBeNull();
+
+		fireEvent.change(screen.getByPlaceholderText(/^search$/i), {
+			target: {value: 'zzz'},
+		});
+
+		expect(screen.getByText(/^no results were found$/i)).toBeTruthy();
 	});
 
 	it('deletes with the chosen replacement and reports it', async () => {
 		const {onClose, onDeleted} = renderModal();
 
-		const select = await screen.findByLabelText(/replacement metric/i);
+		fireEvent.click(await screen.findByLabelText(/replacement metric/i));
 
-		fireEvent.change(select, {target: {value: 'custom-2'}});
+		fireEvent.click(await screen.findByText(/^inactive accounts$/i));
 
 		fireEvent.click(screen.getByRole('button', {name: /^delete$/i}));
 

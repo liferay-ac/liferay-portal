@@ -8,6 +8,10 @@ import {WorkspacePage} from 'test/mock-page-context';
 
 jest.mock('shared/api');
 
+jest.mock('shared/hooks/useTimeZone', () => ({
+	useTimeZone: () => ({timeZoneId: 'UTC'}),
+}));
+
 jest.mock('shared/util/alerts', () => ({
 	addAlert: jest.fn(),
 }));
@@ -118,7 +122,11 @@ describe('SelectMetricModal', () => {
 		fireEvent.click(screen.getByRole('tab', {name: /custom metrics/i}));
 
 		expect(await screen.findByText(/^enterprise accounts$/i)).toBeTruthy();
-		expect(screen.getByText(/2026.* by Anneta Smith/)).toBeTruthy();
+		expect(
+			screen.getByText(
+				/[A-Z][a-z]{2} \d{1,2}, 2026, \d{2}:\d{2} [ap]\.m\. by Anneta Smith/
+			)
+		).toBeTruthy();
 		expect(fetchMock).toHaveBeenLastCalledWith(
 			expect.objectContaining({source: OverviewMetricSource.Custom})
 		);
@@ -133,12 +141,9 @@ describe('SelectMetricModal', () => {
 
 		await screen.findByText(/^enterprise accounts$/i);
 
-		fireEvent.change(
-			screen.getByPlaceholderText(/search by name or author/i),
-			{
-				target: {value: 'anneta'},
-			}
-		);
+		fireEvent.change(screen.getByPlaceholderText(/^search$/i), {
+			target: {value: 'anneta'},
+		});
 
 		await waitFor(() =>
 			expect(fetchMock).toHaveBeenLastCalledWith(
@@ -160,17 +165,26 @@ describe('SelectMetricModal', () => {
 		).toBeTruthy();
 	});
 
-	it('selects a metric with the mouse', async () => {
-		const {onSelect} = renderModal();
+	it('selects a metric and closes with a click on its row', async () => {
+		const {onClose, onSelect} = renderModal();
 
 		fireEvent.click(await screen.findByText(/^new accounts$/i));
-		fireEvent.click(screen.getByRole('button', {name: /^select$/i}));
 
 		expect(onSelect).toHaveBeenCalledWith(SUGGESTED[1]);
+		await waitFor(() => expect(onClose).toHaveBeenCalled());
+	});
+
+	it('has no footer', async () => {
+		renderModal();
+
+		await screen.findByText(/^total accounts$/i);
+
+		expect(screen.queryByRole('button', {name: /^select$/i})).toBeNull();
+		expect(screen.queryByRole('button', {name: /^cancel$/i})).toBeNull();
 	});
 
 	it('selects a metric with the keyboard', async () => {
-		const {onSelect} = renderModal();
+		const {onClose, onSelect} = renderModal();
 
 		await screen.findByText(/^total accounts$/i);
 
@@ -181,9 +195,9 @@ describe('SelectMetricModal', () => {
 		expect(document.activeElement).toBe(options[1]);
 
 		fireEvent.keyDown(options[1], {key: 'Enter'});
-		fireEvent.click(screen.getByRole('button', {name: /^select$/i}));
 
 		expect(onSelect).toHaveBeenCalledWith(SUGGESTED[1]);
+		await waitFor(() => expect(onClose).toHaveBeenCalled());
 	});
 
 	it('offers Delete only on custom metrics', async () => {
@@ -206,24 +220,10 @@ describe('SelectMetricModal', () => {
 		expect(screen.getByLabelText(/replacement metric/i)).toBeTruthy();
 	});
 
-	it('keeps the chosen metric when the tab changes', async () => {
-		const {onSelect} = renderModal();
-
-		fireEvent.click(await screen.findByText(/^new accounts$/i));
-
-		fireEvent.click(screen.getByRole('tab', {name: /custom metrics/i}));
-
-		await screen.findByText(/^enterprise accounts$/i);
-
-		fireEvent.click(screen.getByRole('button', {name: /^select$/i}));
-
-		expect(onSelect).toHaveBeenCalledWith(SUGGESTED[1]);
-	});
-
-	it('selects the replacement and moves the Current tag after a delete', async () => {
+	it('closes after a delete and reports the replacement', async () => {
 		const onMetricDeleted = jest.fn();
 
-		const {onSelect} = renderModal({
+		const {onClose, onSelect} = renderModal({
 			currentMetricId: 'custom-1',
 			onMetricDeleted,
 		});
@@ -248,13 +248,8 @@ describe('SelectMetricModal', () => {
 			)
 		);
 
-		fireEvent.click(screen.getByRole('tab', {name: /suggested/i}));
-
-		expect(await screen.findByText(/^current$/i)).toBeTruthy();
-
-		fireEvent.click(screen.getByRole('button', {name: /^select$/i}));
-
-		expect(onSelect).toHaveBeenCalledWith(SUGGESTED[0]);
+		await waitFor(() => expect(onClose).toHaveBeenCalled());
+		expect(onSelect).not.toHaveBeenCalled();
 	});
 
 	it('starts again at page 1 when the tab changes', async () => {

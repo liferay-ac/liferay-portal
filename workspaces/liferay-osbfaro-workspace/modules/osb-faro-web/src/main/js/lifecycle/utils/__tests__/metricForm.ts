@@ -1,8 +1,8 @@
 import {
 	createMetricDraft,
 	criteriaFromMetric,
+	getMetricErrors,
 	getOtherLifecycles,
-	hasStageCondition,
 	isMetricComplete,
 	saveAsNewMetric,
 	withCriteria,
@@ -10,7 +10,6 @@ import {
 import {
 	LIFECYCLE_METRIC_DESCRIPTION_MAX_LENGTH,
 	LIFECYCLE_METRIC_NAME_MAX_LENGTH,
-	LIFECYCLE_STAGE_FIELD_NAME,
 } from 'lifecycle/utils/constants';
 import {MatchLogic} from 'lifecycle/utils/stageConfiguration';
 
@@ -32,6 +31,39 @@ const buildMetric = (overrides = {}) => ({
 });
 
 describe('metricForm', () => {
+	describe('getMetricErrors', () => {
+		it('reports every missing required field of a new draft', () => {
+			expect(getMetricErrors(createMetricDraft())).toEqual({
+				criteria: true,
+				description: true,
+				name: true,
+			});
+		});
+
+		it('reports nothing for a complete metric', () => {
+			expect(getMetricErrors(buildMetric())).toEqual({});
+		});
+
+		it('treats blank text as missing', () => {
+			expect(
+				getMetricErrors(buildMetric({description: '  ', name: ' '}))
+			).toEqual({description: true, name: true});
+		});
+
+		it('reports a half-filled criterion', () => {
+			expect(
+				getMetricErrors(
+					withCriteria(buildMetric(), {
+						conditions: [
+							{...completeCondition, conditionValue: null},
+						],
+						matchLogic: MatchLogic.All,
+					})
+				)
+			).toEqual({criteria: true});
+		});
+	});
+
 	describe('isMetricComplete', () => {
 		it('is incomplete for a new draft', () => {
 			expect(isMetricComplete(createMetricDraft())).toBe(false);
@@ -124,29 +156,6 @@ describe('metricForm', () => {
 		});
 	});
 
-	describe('hasStageCondition', () => {
-		it('detects a criterion on the lifecycle stage', () => {
-			expect(
-				hasStageCondition({
-					conditions: [
-						{
-							...completeCondition,
-							field: LIFECYCLE_STAGE_FIELD_NAME,
-						},
-					],
-					matchLogic: MatchLogic.All,
-				})
-			).toBe(true);
-
-			expect(
-				hasStageCondition({
-					conditions: [completeCondition],
-					matchLogic: MatchLogic.All,
-				})
-			).toBe(false);
-		});
-	});
-
 	describe('saveAsNewMetric', () => {
 		it('detaches the metric and suffixes the name', () => {
 			const result = saveAsNewMetric({
@@ -161,6 +170,15 @@ describe('metricForm', () => {
 			expect(result.id).toBeUndefined();
 			expect(result.lifecycles).toBeUndefined();
 			expect(result.name).toBe('Enterprise (1)');
+		});
+
+		it('picks the lowest copy number that is still free', () => {
+			const result = saveAsNewMetric(
+				{...createMetricDraft(), name: 'Enterprise'},
+				['Enterprise', 'enterprise (1)', 'Enterprise (3)']
+			);
+
+			expect(result.name).toBe('Enterprise (2)');
 		});
 
 		it('keeps the name within the limit', () => {
