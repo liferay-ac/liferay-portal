@@ -158,12 +158,7 @@ public class ContactsEngineClientImpl
 		AccountLifecycleMetricDefinition accountLifecycleMetricDefinition,
 		String channelId, long userId) {
 
-		Author author = getAuthor(userId);
-
-		if (author != null) {
-			accountLifecycleMetricDefinition.setAuthorId(author.getId());
-			accountLifecycleMetricDefinition.setAuthorName(author.getName());
-		}
+		_setAuthor(accountLifecycleMetricDefinition, userId);
 
 		Map<String, Object> uriVariables = getUriVariables(faroProject);
 
@@ -4001,6 +3996,23 @@ public class ContactsEngineClientImpl
 	}
 
 	@Override
+	public AccountLifecycleMetricDefinition
+		updateAccountLifecycleMetricDefinition(
+			FaroProject faroProject,
+			AccountLifecycleMetricDefinition accountLifecycleMetricDefinition,
+			long userId) {
+
+		_setAuthor(accountLifecycleMetricDefinition, userId);
+
+		return put(
+			faroProject, Rels.ACCOUNT_LIFECYCLE_METRIC,
+			accountLifecycleMetricDefinition,
+			AccountLifecycleMetricDefinition.class,
+			getUriVariables(
+				faroProject, accountLifecycleMetricDefinition.getId()));
+	}
+
+	@Override
 	public AccountLifecycle updateAccountLifecycleStageRule(
 		FaroProject faroProject, String filterMetadata, String filterString,
 		String id, String name, String stageId) {
@@ -4310,6 +4322,20 @@ public class ContactsEngineClientImpl
 
 		accountLifecycle.setAuthorId(author.getId());
 		accountLifecycle.setAuthorName(author.getName());
+	}
+
+	private void _setAuthor(
+		AccountLifecycleMetricDefinition accountLifecycleMetricDefinition,
+		long userId) {
+
+		Author author = getAuthor(userId);
+
+		if (author == null) {
+			return;
+		}
+
+		accountLifecycleMetricDefinition.setAuthorId(author.getId());
+		accountLifecycleMetricDefinition.setAuthorName(author.getName());
 	}
 
 	private static final String _FARO_TEMP_FIELD = "faro_temp_field";
