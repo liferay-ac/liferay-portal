@@ -37,7 +37,11 @@ import {useLifecycleActions} from 'lifecycle/hooks/useLifecycleActions';
 import {useRequest} from 'shared/hooks/useRequest';
 import {useSegmentFilter} from 'shared/hooks/useSegmentFilter';
 import {noop} from 'lodash';
-import {AccountDataStatus} from 'lifecycle/utils/types';
+import {AccountDataStatus, OverviewMetricSlots} from 'lifecycle/utils/types';
+import {
+	OverviewMetricCardNumber,
+	toEditOverviewMetricsURL,
+} from 'lifecycle/utils/lifecycleRoutes';
 import {usePageConfig} from 'shared/context/pageConfig';
 import {setUriQueryValues} from 'shared/util/url';
 
@@ -54,13 +58,22 @@ const ProcessingLifecycleEmptyState = () => (
 	</div>
 );
 
-const LifecycleOverview = () => {
+interface ILifecycleOverviewProps {
+	metrics?: OverviewMetricSlots;
+	onEditMetric?: (card: OverviewMetricCardNumber) => void;
+}
+
+const LifecycleOverview = ({
+	metrics,
+	onEditMetric,
+}: ILifecycleOverviewProps) => {
 	const {groupId} = usePageConfig();
 
 	const {filters, lifecycleId} = useLifecycle();
 
-	const {data: overviewData, loading: overviewLoading} = useRequest({
-		dataSourceFn: API.lifecycle.fetchOverviewMetrics,
+	const {data, error, loading} = useRequest({
+		dataSourceFn: API.lifecycle.fetchOverviewMetricValues,
+		skipRequest: !metrics,
 		variables: {
 			country: filters.countryFilter,
 			groupId: groupId!,
@@ -69,7 +82,15 @@ const LifecycleOverview = () => {
 		},
 	});
 
-	return <OverviewSection loading={overviewLoading} metrics={overviewData} />;
+	return (
+		<OverviewSection
+			error={!!error}
+			loading={loading}
+			metrics={metrics}
+			onEditMetric={onEditMetric}
+			values={data}
+		/>
+	);
 };
 
 interface ILifecycleStagesSectionProps {
@@ -259,6 +280,15 @@ const BaseLifecycle = () => {
 
 	const title = lifecycle?.name ?? '';
 
+	const editMetric = (card: OverviewMetricCardNumber) =>
+		Liferay.Util.navigate(
+			toEditOverviewMetricsURL({
+				card,
+				editLifecycleURL,
+				lifecycleId: lifecycleId!,
+			})
+		);
+
 	if (
 		accountDataStatus === AccountDataStatus.Loading ||
 		(lifecycleId ? lifecycleLoading : defaultLifecyclesLoading)
@@ -413,7 +443,12 @@ const BaseLifecycle = () => {
 						<ProcessingLifecycleEmptyState />
 					) : (
 						<>
-							<LifecycleOverview />
+							<LifecycleOverview
+								metrics={lifecycle.overviewMetrics}
+								onEditMetric={
+									authorized ? editMetric : undefined
+								}
+							/>
 
 							<LifecycleStagesSection
 								description={lifecycle.description}

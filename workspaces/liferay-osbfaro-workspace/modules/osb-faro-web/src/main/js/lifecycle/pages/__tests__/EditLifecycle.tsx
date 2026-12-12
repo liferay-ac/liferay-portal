@@ -557,4 +557,26 @@ describe('EditLifecycle', () => {
 		expect(screen.getByText(/enter a unique name/i)).toBeInTheDocument();
 		expect(API.lifecycle.updateLifecycle).not.toHaveBeenCalled();
 	});
+
+	it('opens the overview metrics page on its first card from Update Metrics', () => {
+		renderPage();
+
+		fireEvent.click(screen.getByRole('button', {name: /update metrics/i}));
+
+		const url = new URL(navigate.mock.calls[0][0], 'http://localhost');
+
+		expect(url.pathname).toBe('/edit-lifecycle');
+		expect(Object.fromEntries(url.searchParams)).toEqual({
+			card: '1',
+			lifecycleId: 'erc-9',
+			origin: 'edit-lifecycle',
+			view: 'overview-metrics',
+		});
+		expect(
+			screen.queryByRole('heading', {
+				level: 1,
+				name: /overview metrics/i,
+			})
+		).toBeNull();
+	});
 });

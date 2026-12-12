@@ -1,6 +1,7 @@
 import {
 	createStageCondition,
 	createStageKey,
+	ICriteria,
 	IStageCondition,
 	IStageConfig,
 	MatchLogic,
@@ -10,6 +11,7 @@ import {
 	LIFECYCLE_STAGE_DEFAULT_MAX_DAYS,
 } from 'lifecycle/utils/constants';
 import {ILifecycleStage} from 'shared/api/lifecycle';
+import {OverviewMetricSlots} from 'lifecycle/utils/types';
 import {
 	Operator,
 	OperatorType,
@@ -37,6 +39,7 @@ export interface ICreateLifecyclePayload {
 	description: string;
 	groupId: string;
 	name: string;
+	overviewMetricIds?: OverviewMetricSlots<string>;
 	segmentId?: string;
 	stages: IStagePayload[];
 }
@@ -117,7 +120,7 @@ const buildConditionFilter = (condition: IStageCondition): string => {
 	return expression ? `(${expression})` : '';
 };
 
-export const buildStageFilter = (stage: IStageConfig): string => {
+export const buildStageFilter = (stage: ICriteria): string => {
 	const expressions = stage.conditions
 		.map(buildConditionFilter)
 		.filter(Boolean);
@@ -131,7 +134,7 @@ export const buildStageFilter = (stage: IStageConfig): string => {
 	return `(${expressions.join(separator)})`;
 };
 
-export const buildStageFilterMetadata = (stage: IStageConfig): string =>
+export const buildStageFilterMetadata = (stage: ICriteria): string =>
 	JSON.stringify({
 		conditions: stage.conditions.map((condition) => ({
 			conditionValue: condition.conditionValue,
@@ -171,6 +174,7 @@ export const buildCreateLifecyclePayload = ({
 	description,
 	groupId,
 	name,
+	overviewMetricIds,
 	segmentId,
 	stageConfigs,
 }: {
@@ -178,6 +182,7 @@ export const buildCreateLifecyclePayload = ({
 	description: string;
 	groupId: string;
 	name: string;
+	overviewMetricIds?: OverviewMetricSlots<string>;
 	segmentId?: string;
 	stageConfigs: IStageConfig[];
 }): ICreateLifecyclePayload => ({
@@ -185,6 +190,7 @@ export const buildCreateLifecyclePayload = ({
 	description,
 	groupId,
 	name,
+	...(overviewMetricIds && {overviewMetricIds}),
 	...(segmentId && {segmentId}),
 	stages: buildStagePayloads(stageConfigs, name),
 });
@@ -261,18 +267,19 @@ const conditionsFromMetadata = (
 const matchLogicFromMetadata = (metadata: IStageFilterMetadata): MatchLogic =>
 	metadata.matchLogic === MatchLogic.Any ? MatchLogic.Any : MatchLogic.All;
 
-export const stageRuleFromStage = (
-	stage: ILifecycleStage
-): {conditions: IStageCondition[]; matchLogic: MatchLogic} => {
-	const metadata = parseFilterMetadata(
-		stage.accountLifecycleStageRule?.filterMetadata
-	);
+export const criteriaFromRule = (
+	rule?: {filterMetadata?: string | null} | null
+): ICriteria => {
+	const metadata = parseFilterMetadata(rule?.filterMetadata);
 
 	return {
 		conditions: conditionsFromMetadata(metadata),
 		matchLogic: matchLogicFromMetadata(metadata),
 	};
 };
+
+export const stageRuleFromStage = (stage: ILifecycleStage): ICriteria =>
+	criteriaFromRule(stage.accountLifecycleStageRule);
 
 const stageConfigFromStage = (stage: ILifecycleStage): IStageConfig => ({
 	...stageRuleFromStage(stage),

@@ -1,5 +1,6 @@
 import sendRequest from 'shared/util/request';
 import {buildSortString, NAME} from 'shared/util/pagination';
+import {IOverviewMetricValue, OverviewMetricSlots} from 'lifecycle/utils/types';
 import {OrderByDirections} from 'shared/util/constants';
 
 export interface ILifecycle {
@@ -10,6 +11,7 @@ export interface ILifecycle {
 	id: string;
 	modifiedDate?: number | null;
 	name?: string;
+	overviewMetrics?: OverviewMetricSlots;
 	processedDate?: number | null;
 	segmentId?: string;
 }
@@ -157,6 +159,7 @@ interface ICreateLifecycle {
 	description: string;
 	groupId: string;
 	name: string;
+	overviewMetricIds?: OverviewMetricSlots<string>;
 	segmentId?: string;
 	stages: ILifecycleStagePayload[];
 }
@@ -166,6 +169,7 @@ export async function createLifecycle({
 	description,
 	groupId,
 	name,
+	overviewMetricIds,
 	segmentId,
 	stages,
 }: ICreateLifecycle): Promise<ILifecycleDetail> {
@@ -175,6 +179,7 @@ export async function createLifecycle({
 				accountLifecycleStages: stages,
 				description,
 				name,
+				...(overviewMetricIds && {overviewMetricIds}),
 				...(segmentId && {segmentId}),
 			},
 		},
@@ -208,6 +213,22 @@ export async function updateLifecycle({
 		},
 		method: 'PUT',
 		path: `contacts/${groupId}/account-lifecycle/${lifecycleId}`,
+	});
+}
+
+interface IUpdateLifecycleOverviewMetrics extends IFetchLifecycle {
+	overviewMetricIds: OverviewMetricSlots<string>;
+}
+
+export async function updateLifecycleOverviewMetrics({
+	groupId,
+	lifecycleId,
+	overviewMetricIds,
+}: IUpdateLifecycleOverviewMetrics): Promise<OverviewMetricSlots> {
+	return sendRequest({
+		data: {overviewMetricIds},
+		method: 'PUT',
+		path: `contacts/${groupId}/account-lifecycle/${lifecycleId}/overview-metrics`,
 	});
 }
 
@@ -251,12 +272,12 @@ interface IFetchOverviewMetrics {
 	lifecycleId: string;
 }
 
-export async function fetchOverviewMetrics({
+export async function fetchOverviewMetricValues({
 	country,
 	groupId,
 	industry,
 	lifecycleId,
-}: IFetchOverviewMetrics) {
+}: IFetchOverviewMetrics): Promise<OverviewMetricSlots<IOverviewMetricValue>> {
 	return sendRequest({
 		data: {
 			...(country && {country}),
