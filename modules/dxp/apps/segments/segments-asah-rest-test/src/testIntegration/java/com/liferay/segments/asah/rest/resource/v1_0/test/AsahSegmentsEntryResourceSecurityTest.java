@@ -5,8 +5,12 @@
 
 package com.liferay.segments.asah.rest.resource.v1_0.test;
 
+import com.liferay.analytics.settings.rest.manager.AnalyticsSettingsManager;
 import com.liferay.analytics.settings.security.constants.AnalyticsSecurityConstants;
 import com.liferay.arquillian.extension.junit.bridge.junit.Arquillian;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONUtil;
 import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
@@ -20,7 +24,13 @@ import com.liferay.portal.kernel.test.util.RandomTestUtil;
 import com.liferay.portal.kernel.test.util.ServiceContextTestUtil;
 import com.liferay.portal.kernel.test.util.TestPropsValues;
 import com.liferay.portal.kernel.test.util.UserTestUtil;
+import com.liferay.portal.kernel.util.Base64;
+import com.liferay.portal.kernel.util.ContentTypes;
+import com.liferay.portal.kernel.util.HashMapBuilder;
+import com.liferay.portal.kernel.util.Http;
 import com.liferay.portal.kernel.util.LocaleUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.search.test.util.IdempotentRetryAssert;
 import com.liferay.portal.test.log.LogCapture;
 import com.liferay.portal.test.log.LogEntry;
 import com.liferay.portal.test.log.LoggerTestUtil;
@@ -33,8 +43,18 @@ import com.liferay.segments.model.SegmentsEntry;
 import com.liferay.segments.service.SegmentsEntryLocalService;
 import com.liferay.segments.service.SegmentsEntryRelLocalService;
 
+import java.net.HttpURLConnection;
+
+import java.nio.charset.StandardCharsets;
+
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.PublicKey;
+import java.security.Signature;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.Assert;
 import org.junit.Before;
@@ -76,6 +96,101 @@ public class AsahSegmentsEntryResourceSecurityTest {
 		_testPostAsahSegmentsEntryWithAnalyticsAdministratorUser();
 		_testPostAsahSegmentsEntryWithUnauthorizedUser();
 		_testPostAsahSegmentsEntryWithUnknownMembershipUserId();
+	}
+
+	@Test
+	public void testPostAsahSegmentsEntryWithAnalyticsCloudSignature()
+		throws Exception {
+
+		KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("DSA");
+
+		keyPairGenerator.initialize(1024);
+
+		KeyPair keyPair = keyPairGenerator.generateKeyPair();
+
+		_analyticsSettingsManager.updateCompanyConfiguration(
+			_company.getCompanyId(),
+			HashMapBuilder.<String, Object>put(
+				"hostsAllowed", "[]"
+			).put(
+				"liferayAnalyticsDataSourceId", RandomTestUtil.randomString()
+			).put(
+				"publicKey",
+				() -> {
+					PublicKey publicKey = keyPair.getPublic();
+
+					return Base64.encode(publicKey.getEncoded());
+				}
+			).put(
+				"token", RandomTestUtil.randomString()
+			).build());
+
+		IdempotentRetryAssert.retryAssert(
+			5, TimeUnit.SECONDS, 1, TimeUnit.SECONDS,
+			() -> {
+				Assert.assertNotNull(
+					_userLocalService.fetchUserByScreenName(
+						_company.getCompanyId(),
+						AnalyticsSecurityConstants.
+							SCREEN_NAME_ANALYTICS_ADMIN));
+
+				return null;
+			});
+
+		try {
+			Signature signature = Signature.getInstance("DSA");
+
+			signature.initSign(keyPair.getPrivate());
+
+			String path = "/o/segments-asah/v1.0/asah-segments-entry";
+			String timestamp = String.valueOf(System.currentTimeMillis());
+
+			String content =
+				path + "Liferay-Analytics-Cloud-Security-Timestamp" + timestamp;
+
+			signature.update(content.getBytes(StandardCharsets.UTF_8));
+
+			Http.Options options = new Http.Options();
+
+			options.addHeader("Content-Type", ContentTypes.APPLICATION_JSON);
+			options.addHeader(
+				"Liferay-Analytics-Cloud-Security-Signature",
+				Base64.encode(signature.sign()));
+			options.addHeader(
+				"Liferay-Analytics-Cloud-Security-Timestamp", timestamp);
+
+			String segmentsEntryKey = RandomTestUtil.randomString();
+
+			options.setBody(
+				JSONUtil.put(
+					"id", segmentsEntryKey
+				).put(
+					"memberships", JSONFactoryUtil.createJSONArray()
+				).put(
+					"name", segmentsEntryKey
+				).toString(),
+				ContentTypes.APPLICATION_JSON, StringPool.UTF8);
+
+			options.setLocation(
+				"http://localhost:" + PortalUtil.getPortalServerPort(false) +
+					path);
+			options.setPost(true);
+
+			_http.URLtoString(options);
+
+			Http.Response response = options.getResponse();
+
+			Assert.assertEquals(
+				HttpURLConnection.HTTP_FORBIDDEN, response.getResponseCode());
+
+			Assert.assertNull(
+				_segmentsEntryLocalService.fetchSegmentsEntry(
+					_company.getGroupId(), segmentsEntryKey));
+		}
+		finally {
+			_analyticsSettingsManager.deleteCompanyConfiguration(
+				_company.getCompanyId());
+		}
 	}
 
 	private SegmentsEntry _postAsahSegmentsEntry(
@@ -200,12 +315,18 @@ public class AsahSegmentsEntryResourceSecurityTest {
 	private User _analyticsAdministratorUser;
 
 	@Inject
+	private AnalyticsSettingsManager _analyticsSettingsManager;
+
+	@Inject
 	private AsahSegmentsEntryResource _asahSegmentsEntryResource;
 
 	private Company _company;
 
 	@Inject
 	private CompanyLocalService _companyLocalService;
+
+	@Inject
+	private Http _http;
 
 	@Inject
 	private RoleLocalService _roleLocalService;
