@@ -9,8 +9,12 @@ import com.liferay.oauth2.provider.model.OAuth2Application;
 import com.liferay.oauth2.provider.rest.spi.bearer.token.provider.BearerTokenProvider;
 import com.liferay.oauth2.provider.scope.liferay.constants.OAuth2ProviderScopeLiferayConstants;
 import com.liferay.osb.faro.constants.FaroUserConstants;
+import com.liferay.osb.faro.model.FaroChannel;
 import com.liferay.osb.faro.model.FaroUser;
+import com.liferay.osb.faro.service.FaroChannelLocalServiceUtil;
+import com.liferay.osb.faro.service.FaroProjectLocalServiceUtil;
 import com.liferay.osb.faro.service.FaroUserLocalServiceUtil;
+import com.liferay.osb.faro.util.FaroPermissionChecker;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.RoleConstants;
@@ -110,6 +114,148 @@ public class SecurityFilterTest {
 				Response.Status.UNAUTHORIZED);
 			_assertNotAborted(_filter(HttpServletRequest.BASIC_AUTH));
 			_assertNotAborted(_filterWithOAuth2(RandomTestUtil.randomString()));
+		}
+	}
+
+	@Test
+	public void testFilterWithFaroChannels() throws Exception {
+		Mockito.when(
+			_permissionChecker.isOmniadmin()
+		).thenReturn(
+			false
+		);
+
+		long groupId = RandomTestUtil.randomLong();
+
+		long userId = RandomTestUtil.randomLong();
+
+		Mockito.when(
+			_user.getUserId()
+		).thenReturn(
+			userId
+		);
+
+		FaroChannel allowedFaroChannel = Mockito.mock(FaroChannel.class);
+		String allowedChannelId = String.valueOf(RandomTestUtil.randomLong());
+		FaroChannel deniedFaroChannel = Mockito.mock(FaroChannel.class);
+		String deniedChannelId = String.valueOf(RandomTestUtil.randomLong());
+
+		try (MockedStatic<FaroChannelLocalServiceUtil>
+				faroChannelLocalServiceUtilMockedStatic = Mockito.mockStatic(
+					FaroChannelLocalServiceUtil.class);
+			MockedStatic<FaroPermissionChecker>
+				faroPermissionCheckerMockedStatic = Mockito.mockStatic(
+					FaroPermissionChecker.class);
+			MockedStatic<FaroProjectLocalServiceUtil>
+				faroProjectLocalServiceUtilMockedStatic = Mockito.mockStatic(
+					FaroProjectLocalServiceUtil.class);
+			MockedStatic<FaroUserLocalServiceUtil>
+				faroUserLocalServiceUtilMockedStatic = Mockito.mockStatic(
+					FaroUserLocalServiceUtil.class);
+			MockedStatic<GroupLocalServiceUtil>
+				groupLocalServiceUtilMockedStatic = Mockito.mockStatic(
+					GroupLocalServiceUtil.class);
+			MockedStatic<PermissionThreadLocal>
+				permissionThreadLocalMockedStatic = Mockito.mockStatic(
+					PermissionThreadLocal.class);
+			MockedStatic<PortalUtil> portalUtilMockedStatic =
+				Mockito.mockStatic(PortalUtil.class);
+			MockedStatic<RoleLocalServiceUtil>
+				roleLocalServiceUtilMockedStatic = Mockito.mockStatic(
+					RoleLocalServiceUtil.class)) {
+
+			faroChannelLocalServiceUtilMockedStatic.when(
+				() -> FaroChannelLocalServiceUtil.fetchFaroChannel(
+					allowedChannelId, groupId)
+			).thenReturn(
+				allowedFaroChannel
+			);
+
+			faroChannelLocalServiceUtilMockedStatic.when(
+				() -> FaroChannelLocalServiceUtil.fetchFaroChannel(
+					deniedChannelId, groupId)
+			).thenReturn(
+				deniedFaroChannel
+			);
+
+			faroPermissionCheckerMockedStatic.when(
+				() -> FaroPermissionChecker.hasFaroChannelAccessPermission(
+					allowedFaroChannel)
+			).thenReturn(
+				true
+			);
+
+			FaroUser faroUser = Mockito.mock(FaroUser.class);
+
+			long roleId = RandomTestUtil.randomLong();
+
+			Mockito.when(
+				faroUser.getRoleId()
+			).thenReturn(
+				roleId
+			);
+
+			Mockito.when(
+				faroUser.getStatus()
+			).thenReturn(
+				FaroUserConstants.STATUS_APPROVED
+			);
+
+			faroUserLocalServiceUtilMockedStatic.when(
+				() -> FaroUserLocalServiceUtil.fetchFaroUser(groupId, userId)
+			).thenReturn(
+				faroUser
+			);
+
+			permissionThreadLocalMockedStatic.when(
+				PermissionThreadLocal::getPermissionChecker
+			).thenReturn(
+				_permissionChecker
+			);
+
+			Role role = Mockito.mock(Role.class);
+
+			Mockito.when(
+				role.getName()
+			).thenReturn(
+				RoleConstants.SITE_MEMBER
+			);
+
+			roleLocalServiceUtilMockedStatic.when(
+				() -> RoleLocalServiceUtil.fetchRole(roleId)
+			).thenReturn(
+				role
+			);
+
+			_assertNotAborted(
+				_filterWithFaroChannels(null, null, groupId, null));
+			_assertNotAborted(
+				_filterWithFaroChannels(
+					new String[] {allowedChannelId},
+					new String[] {"[\"" + allowedChannelId + "\"]"}, groupId,
+					null));
+			_assertAborted(
+				_filterWithFaroChannels(
+					new String[] {String.valueOf(RandomTestUtil.randomLong())},
+					null, groupId, null),
+				Response.Status.NOT_FOUND);
+			_assertAborted(
+				_filterWithFaroChannels(
+					new String[] {deniedChannelId}, null, groupId, null),
+				Response.Status.FORBIDDEN);
+			_assertAborted(
+				_filterWithFaroChannels(
+					null, new String[] {"[\"" + deniedChannelId + "\"]"},
+					groupId, null),
+				Response.Status.FORBIDDEN);
+			_assertAborted(
+				_filterWithFaroChannels(null, null, groupId, deniedChannelId),
+				Response.Status.FORBIDDEN);
+			_assertAborted(
+				_filterWithFaroChannels(
+					null, new String[] {RandomTestUtil.randomString()}, groupId,
+					null),
+				Response.Status.BAD_REQUEST);
 		}
 	}
 
@@ -257,6 +403,53 @@ public class SecurityFilterTest {
 
 		ContainerRequestContext containerRequestContext = Mockito.mock(
 			ContainerRequestContext.class);
+
+		_securityFilter.filter(containerRequestContext);
+
+		return containerRequestContext;
+	}
+
+	private ContainerRequestContext _filterWithFaroChannels(
+		String[] channelIdParameterValues, String[] channelIdsParameterValues,
+		long groupId, String pathChannelId) {
+
+		MultivaluedHashMap<String, String> pathParameters =
+			new MultivaluedHashMap<>();
+
+		if (pathChannelId != null) {
+			pathParameters.putSingle("channelId", pathChannelId);
+		}
+
+		pathParameters.putSingle("groupId", String.valueOf(groupId));
+
+		UriInfo uriInfo = Mockito.mock(UriInfo.class);
+
+		Mockito.when(
+			uriInfo.getPathParameters()
+		).thenReturn(
+			pathParameters
+		);
+
+		ContainerRequestContext containerRequestContext = Mockito.mock(
+			ContainerRequestContext.class);
+
+		Mockito.when(
+			containerRequestContext.getUriInfo()
+		).thenReturn(
+			uriInfo
+		);
+
+		Mockito.when(
+			_httpServletRequest.getParameterValues("channelId")
+		).thenReturn(
+			channelIdParameterValues
+		);
+
+		Mockito.when(
+			_httpServletRequest.getParameterValues("channelIds")
+		).thenReturn(
+			channelIdsParameterValues
+		);
 
 		_securityFilter.filter(containerRequestContext);
 
