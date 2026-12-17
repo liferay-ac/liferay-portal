@@ -10,12 +10,16 @@ import com.liferay.oauth2.provider.rest.spi.bearer.token.provider.BearerTokenPro
 import com.liferay.oauth2.provider.scope.liferay.constants.OAuth2ProviderScopeLiferayConstants;
 import com.liferay.osb.faro.constants.FaroUserConstants;
 import com.liferay.osb.faro.engine.client.model.ErrorResponse;
+import com.liferay.osb.faro.model.FaroChannel;
 import com.liferay.osb.faro.model.FaroProject;
 import com.liferay.osb.faro.model.FaroUser;
+import com.liferay.osb.faro.service.FaroChannelLocalServiceUtil;
 import com.liferay.osb.faro.service.FaroProjectLocalServiceUtil;
 import com.liferay.osb.faro.service.FaroUserLocalServiceUtil;
+import com.liferay.osb.faro.util.FaroPermissionChecker;
 import com.liferay.osb.faro.web.internal.annotations.TokenAuthentication;
 import com.liferay.osb.faro.web.internal.annotations.Unauthenticated;
+import com.liferay.osb.faro.web.internal.util.JSONUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -53,7 +57,11 @@ import jakarta.ws.rs.core.UriInfo;
 
 import java.lang.reflect.Method;
 
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * @author Matthew Kong
@@ -127,6 +135,8 @@ public class SecurityFilter implements ContainerRequestFilter {
 		if ((rolesAllowed != null) &&
 			_hasPermission(groupId, rolesAllowed.value(), user.getUserId())) {
 
+			_checkFaroChannelAccessPermission(containerRequestContext, groupId);
+
 			return;
 		}
 
@@ -134,6 +144,91 @@ public class SecurityFilter implements ContainerRequestFilter {
 			_getResponse(
 				Response.Status.FORBIDDEN,
 				"You do not have the required permissions"));
+	}
+
+	private void _checkFaroChannelAccessPermission(
+		ContainerRequestContext containerRequestContext, long groupId) {
+
+		try {
+			for (String channelId :
+					_getChannelIds(containerRequestContext.getUriInfo())) {
+
+				FaroChannel faroChannel =
+					FaroChannelLocalServiceUtil.fetchFaroChannel(
+						channelId, groupId);
+
+				if (faroChannel == null) {
+					containerRequestContext.abortWith(
+						_getResponse(
+							Response.Status.NOT_FOUND,
+							"No property was found with channel ID " +
+								channelId));
+
+					return;
+				}
+
+				if (!FaroPermissionChecker.hasFaroChannelAccessPermission(
+						faroChannel)) {
+
+					containerRequestContext.abortWith(
+						_getResponse(
+							Response.Status.FORBIDDEN,
+							"Unable to access the property with channel ID " +
+								channelId));
+
+					return;
+				}
+			}
+		}
+		catch (Exception exception) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(exception);
+			}
+
+			containerRequestContext.abortWith(
+				_getResponse(
+					Response.Status.BAD_REQUEST, "Invalid channel IDs"));
+		}
+	}
+
+	private Set<String> _getChannelIds(UriInfo uriInfo) throws Exception {
+		Set<String> channelIds = new HashSet<>();
+
+		MultivaluedMap<String, String> pathParameters =
+			uriInfo.getPathParameters();
+
+		List<String> pathChannelIds = pathParameters.get("channelId");
+
+		if (pathChannelIds != null) {
+			channelIds.addAll(pathChannelIds);
+		}
+
+		String[] channelIdParameterValues =
+			_httpServletRequest.getParameterValues("channelId");
+
+		if (channelIdParameterValues != null) {
+			Collections.addAll(channelIds, channelIdParameterValues);
+		}
+
+		String[] channelIdsParameterValues =
+			_httpServletRequest.getParameterValues("channelIds");
+
+		if (channelIdsParameterValues != null) {
+			for (String channelIdsParameterValue : channelIdsParameterValues) {
+				if (Validator.isNull(channelIdsParameterValue)) {
+					continue;
+				}
+
+				Collections.addAll(
+					channelIds,
+					JSONUtil.readValue(
+						channelIdsParameterValue, String[].class));
+			}
+		}
+
+		channelIds.removeIf(Validator::isNull);
+
+		return channelIds;
 	}
 
 	private long _getGroupId(UriInfo uriInfo) {
