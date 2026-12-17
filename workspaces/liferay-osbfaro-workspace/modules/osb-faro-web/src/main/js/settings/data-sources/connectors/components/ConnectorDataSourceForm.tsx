@@ -2,6 +2,7 @@ import AuthSchemePicker from './AuthSchemePicker';
 import ClayButton from '@clayui/button';
 import ClayIcon from 'shared/components/Icon';
 import ClayLoadingIndicator from '@clayui/loading-indicator';
+import ConnectedDataSource from './ConnectedDataSource';
 import ConnectorInputField from './ConnectorInputField';
 import DataSourceConnectionIntro from './DataSourceConnectionIntro';
 import ErrorAlert from './ErrorAlert';
@@ -22,6 +23,8 @@ import {useFormikContext} from 'formik';
 interface IConnectorDataSourceFormProps {
 	authSchemes: ConnectorAuthScheme[];
 	children?: React.ReactNode;
+	connectorName: string;
+	createdDataSourceId?: string;
 	dataSourceInputs?: GetDataSourceInputsResponse;
 	errorMessage?: string;
 	isConnected: boolean;
@@ -34,6 +37,8 @@ export const ConnectorDataSourceForm: React.FC<
 > = ({
 	authSchemes,
 	children,
+	connectorName,
+	createdDataSourceId,
 	dataSourceInputs,
 	errorMessage,
 	isConnected,
@@ -88,6 +93,7 @@ export const ConnectorDataSourceForm: React.FC<
 						/>
 
 						<Form.Input
+							disabled={!!createdDataSourceId}
 							label={Liferay.Language.get('data-source-name')}
 							name="name"
 							required
@@ -119,14 +125,21 @@ export const ConnectorDataSourceForm: React.FC<
 
 					{alertMessage && <ErrorAlert message={alertMessage} />}
 
-					{inputs.map((input) => (
-						<ConnectorInputField
-							authSchemeKey={authScheme.key}
-							disabled={isConnected}
-							input={input}
-							key={`${authScheme.key}.${input.key}`}
+					{createdDataSourceId ? (
+						<ConnectedDataSource
+							connectorName={connectorName}
+							dataSourceId={createdDataSourceId}
 						/>
-					))}
+					) : (
+						inputs.map((input) => (
+							<ConnectorInputField
+								authSchemeKey={authScheme.key}
+								disabled={isConnected}
+								input={input}
+								key={`${authScheme.key}.${input.key}`}
+							/>
+						))
+					)}
 
 					{!isConnected && (
 						<ClayButton
