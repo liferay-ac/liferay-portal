@@ -125,8 +125,6 @@ public class SecurityFilterTest {
 			false
 		);
 
-		long groupId = RandomTestUtil.randomLong();
-
 		long userId = RandomTestUtil.randomLong();
 
 		Mockito.when(
@@ -134,11 +132,6 @@ public class SecurityFilterTest {
 		).thenReturn(
 			userId
 		);
-
-		FaroChannel allowedFaroChannel = Mockito.mock(FaroChannel.class);
-		String allowedChannelId = String.valueOf(RandomTestUtil.randomLong());
-		FaroChannel deniedFaroChannel = Mockito.mock(FaroChannel.class);
-		String deniedChannelId = String.valueOf(RandomTestUtil.randomLong());
 
 		try (MockedStatic<FaroChannelLocalServiceUtil>
 				faroChannelLocalServiceUtilMockedStatic = Mockito.mockStatic(
@@ -164,12 +157,21 @@ public class SecurityFilterTest {
 				roleLocalServiceUtilMockedStatic = Mockito.mockStatic(
 					RoleLocalServiceUtil.class)) {
 
+			String allowedChannelId = String.valueOf(
+				RandomTestUtil.randomLong());
+			FaroChannel allowedFaroChannel = Mockito.mock(FaroChannel.class);
+			long groupId = RandomTestUtil.randomLong();
+
 			faroChannelLocalServiceUtilMockedStatic.when(
 				() -> FaroChannelLocalServiceUtil.fetchFaroChannel(
 					allowedChannelId, groupId)
 			).thenReturn(
 				allowedFaroChannel
 			);
+
+			String deniedChannelId = String.valueOf(
+				RandomTestUtil.randomLong());
+			FaroChannel deniedFaroChannel = Mockito.mock(FaroChannel.class);
 
 			faroChannelLocalServiceUtilMockedStatic.when(
 				() -> FaroChannelLocalServiceUtil.fetchFaroChannel(
@@ -228,12 +230,14 @@ public class SecurityFilterTest {
 			);
 
 			_assertNotAborted(
-				_filterWithFaroChannels(null, null, groupId, null));
-			_assertNotAborted(
 				_filterWithFaroChannels(
 					new String[] {allowedChannelId},
 					new String[] {"[\"" + allowedChannelId + "\"]"}, groupId,
 					null));
+			_assertAborted(
+				_filterWithFaroChannels(
+					new String[] {deniedChannelId}, null, groupId, null),
+				Response.Status.FORBIDDEN);
 			_assertAborted(
 				_filterWithFaroChannels(
 					new String[] {String.valueOf(RandomTestUtil.randomLong())},
@@ -241,21 +245,19 @@ public class SecurityFilterTest {
 				Response.Status.NOT_FOUND);
 			_assertAborted(
 				_filterWithFaroChannels(
-					new String[] {deniedChannelId}, null, groupId, null),
-				Response.Status.FORBIDDEN);
-			_assertAborted(
-				_filterWithFaroChannels(
 					null, new String[] {"[\"" + deniedChannelId + "\"]"},
 					groupId, null),
-				Response.Status.FORBIDDEN);
-			_assertAborted(
-				_filterWithFaroChannels(null, null, groupId, deniedChannelId),
 				Response.Status.FORBIDDEN);
 			_assertAborted(
 				_filterWithFaroChannels(
 					null, new String[] {RandomTestUtil.randomString()}, groupId,
 					null),
 				Response.Status.BAD_REQUEST);
+			_assertAborted(
+				_filterWithFaroChannels(null, null, groupId, deniedChannelId),
+				Response.Status.FORBIDDEN);
+			_assertNotAborted(
+				_filterWithFaroChannels(null, null, groupId, null));
 		}
 	}
 
@@ -422,22 +424,8 @@ public class SecurityFilterTest {
 
 		pathParameters.putSingle("groupId", String.valueOf(groupId));
 
-		UriInfo uriInfo = Mockito.mock(UriInfo.class);
-
-		Mockito.when(
-			uriInfo.getPathParameters()
-		).thenReturn(
-			pathParameters
-		);
-
 		ContainerRequestContext containerRequestContext = Mockito.mock(
 			ContainerRequestContext.class);
-
-		Mockito.when(
-			containerRequestContext.getUriInfo()
-		).thenReturn(
-			uriInfo
-		);
 
 		Mockito.when(
 			_httpServletRequest.getParameterValues("channelId")
@@ -449,6 +437,20 @@ public class SecurityFilterTest {
 			_httpServletRequest.getParameterValues("channelIds")
 		).thenReturn(
 			channelIdsParameterValues
+		);
+
+		UriInfo uriInfo = Mockito.mock(UriInfo.class);
+
+		Mockito.when(
+			containerRequestContext.getUriInfo()
+		).thenReturn(
+			uriInfo
+		);
+
+		Mockito.when(
+			uriInfo.getPathParameters()
+		).thenReturn(
+			pathParameters
 		);
 
 		_securityFilter.filter(containerRequestContext);

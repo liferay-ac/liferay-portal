@@ -10,6 +10,9 @@ import com.liferay.osb.faro.model.FaroProject;
 import com.liferay.osb.faro.service.FaroChannelLocalService;
 import com.liferay.osb.faro.util.FaroPermissionChecker;
 import com.liferay.osb.faro.web.internal.util.FaroProjectThreadLocal;
+import com.liferay.portal.json.JSONFactoryImpl;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONUtil;
 import com.liferay.portal.kernel.test.util.RandomTestUtil;
 
 import jakarta.servlet.ReadListener;
@@ -43,6 +46,10 @@ public class GraphQLAsahServletTest {
 	public void setUp() throws Exception {
 		MockitoAnnotations.openMocks(this);
 
+		JSONFactoryUtil jsonFactoryUtil = new JSONFactoryUtil();
+
+		jsonFactoryUtil.setJSONFactory(new JSONFactoryImpl());
+
 		ReflectionTestUtils.setField(
 			_graphQLAsahServlet, "_faroChannelLocalService",
 			_faroChannelLocalService);
@@ -64,7 +71,6 @@ public class GraphQLAsahServletTest {
 	@Test
 	public void testDoPost() throws Exception {
 		String channelId = String.valueOf(RandomTestUtil.randomLong());
-
 		FaroChannel faroChannel = Mockito.mock(FaroChannel.class);
 
 		Mockito.when(
@@ -85,11 +91,17 @@ public class GraphQLAsahServletTest {
 			);
 
 			_post(
-				"{\"query\": \"query q($p: String) { page(channelId: $p) { " +
-					"id } }\", \"variables\": {\"p\": \"" + channelId + "\"}}");
+				JSONUtil.put(
+					"query",
+					"query q($p: String) { page(channelId: $p) { id } }"
+				).put(
+					"variables", JSONUtil.put("p", channelId)
+				).toString());
 			_post(
-				"{\"query\": \"query { page(channelId: " + channelId +
-					") { id } }\"}");
+				JSONUtil.put(
+					"query",
+					"query { page(channelId: " + channelId + ") { id } }"
+				).toString());
 		}
 
 		Mockito.verify(

@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -34,12 +35,12 @@ public class GraphQLUtil {
 	public static Set<String> getChannelIds(
 		String query, Map<String, Object> variablesMap) {
 
+		Set<String> channelIds = new HashSet<>();
+
 		List<Argument> arguments = new ArrayList<>();
 		Map<String, List<Value<?>>> defaultValuesMap = new HashMap<>();
 
 		_collect(arguments, defaultValuesMap, Parser.parse(query));
-
-		Set<String> channelIds = new HashSet<>();
 
 		for (Argument argument : arguments) {
 			_addChannelIds(
@@ -120,7 +121,7 @@ public class GraphQLUtil {
 		if (node instanceof Argument) {
 			Argument argument = (Argument)node;
 
-			if (_CHANNEL_ID.equals(argument.getName())) {
+			if (Objects.equals(argument.getName(), "channelId")) {
 				arguments.add(argument);
 			}
 		}
@@ -129,7 +130,8 @@ public class GraphQLUtil {
 
 			if (variableDefinition.getDefaultValue() != null) {
 				List<Value<?>> defaultValues = defaultValuesMap.computeIfAbsent(
-					variableDefinition.getName(), key -> new ArrayList<>());
+					variableDefinition.getName(),
+					variableName -> new ArrayList<>());
 
 				defaultValues.add(variableDefinition.getDefaultValue());
 			}
@@ -139,7 +141,5 @@ public class GraphQLUtil {
 			_collect(arguments, defaultValuesMap, childNode);
 		}
 	}
-
-	private static final String _CHANNEL_ID = "channelId";
 
 }
