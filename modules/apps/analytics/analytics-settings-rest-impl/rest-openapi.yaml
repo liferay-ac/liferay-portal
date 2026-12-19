@@ -113,6 +113,15 @@ components:
                         -   Enabled
                         -   Failed
                     type: string
+        SDKConfiguration:
+            properties:
+                sdkVersion:
+                    type: string
+                sdkVersions:
+                    items:
+                        type: string
+                    readOnly: true
+                    type: array
         Site:
             properties:
                 channelName:
@@ -590,6 +599,37 @@ paths:
                         application/xml: {}
             tags:
                 -   RecommendationConfiguration
+    "/sdk/configuration":
+        get:
+            operationId: getSdkConfiguration
+            responses:
+                200:
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/SDKConfiguration"
+                        application/xml:
+                            schema:
+                                $ref: "#/components/schemas/SDKConfiguration"
+            tags:
+                -   SDKConfiguration
+        put:
+            operationId: putSdkConfiguration
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: "#/components/schemas/SDKConfiguration"
+                    application/xml:
+                        schema:
+                            $ref: "#/components/schemas/SDKConfiguration"
+            responses:
+                204:
+                    content:
+                        application/json: {}
+                        application/xml: {}
+            tags:
+                -   SDKConfiguration
     "/sites":
         get:
             operationId: getSitesPage
