@@ -69,6 +69,7 @@ export const ConnectorCreatePage: React.FC<IConnectorCreatePageProps> = ({
 		try {
 			await createConnectorDataSource({
 				authScheme: authScheme.key,
+				channelsConfiguration: {enableAllChannels: true},
 				inputs: values.inputs[authScheme.key],
 				name: values.name,
 				providerType,
