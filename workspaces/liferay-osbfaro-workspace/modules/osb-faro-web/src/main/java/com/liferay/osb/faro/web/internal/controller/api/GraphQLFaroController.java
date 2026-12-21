@@ -180,7 +180,7 @@ public class GraphQLFaroController extends BaseFaroController {
 				}
 			}
 
-			if (FaroPermissionChecker.isGroupMember(faroProject.getGroupId()) ||
+			if (FaroPermissionChecker.isGroupAdmin(faroProject.getGroupId()) ||
 				!query.contains("mutation")) {
 
 				return true;
@@ -214,7 +214,11 @@ public class GraphQLFaroController extends BaseFaroController {
 		"(channelId):(( )|\\r|\\n|\\t)*(\\\"(\\d+)\\\")");
 	private static final List<String> _restrictedGraphQLMethodNames =
 		Arrays.asList(
-			"createJob", "deleteJobs", "preference", "runJob", "updateJob");
+			"blockCustomEventDefinitions", "createJob", "dataControlTasks",
+			"deleteJobs", "hideBlockedEventDefinitions", "hideEventDefinitions",
+			"preference", "runJob", "timeZone", "unblockCustomEventDefinitions",
+			"unhideBlockedEventDefinitions", "unhideEventDefinitions",
+			"updateJob");
 
 	@Reference
 	private FaroChannelLocalService _faroChannelLocalService;
