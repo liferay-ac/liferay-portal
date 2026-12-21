@@ -132,7 +132,7 @@ export const ConnectorCreatePage: React.FC<IConnectorCreatePageProps> = ({
 					<ConnectorDataSourceForm
 						authSchemes={connector.authSchemes}
 						errorMessage={errorMessage}
-						isConnected={false}
+						isReadOnly={false}
 						title={title}
 					/>
 				</Form>
