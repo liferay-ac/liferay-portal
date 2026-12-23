@@ -1,4 +1,5 @@
 import Loading from 'shared/components/Loading';
+import Snowfall from 'shared/components/snowfall/Snowfall';
 import React, {Suspense, useEffect, useState} from 'react';
 import TrackingConsentBanner from 'shared/components/TrackingConsentBanner';
 import {FaroEnv} from 'shared/util/constants';
@@ -62,6 +63,8 @@ const AppShell: React.FC<IAppShellProps> = ({children, groupId}) => {
 	return (
 		<>
 			<Suspense fallback={<Loading />}>{children}</Suspense>
+
+			<Snowfall />
 
 			{!!currentUser?.id && FARO_ENV === FaroEnv.Production && (
 				<TrackingConsentBanner onDecision={setTrackingConsent} />
