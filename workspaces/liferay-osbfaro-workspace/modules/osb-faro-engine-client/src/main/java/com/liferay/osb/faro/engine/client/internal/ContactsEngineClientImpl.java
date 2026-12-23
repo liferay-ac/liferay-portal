@@ -3891,7 +3891,7 @@ public class ContactsEngineClientImpl
 		uriVariables.put("requestId", requestId);
 
 		return get(
-			faroProject, Rels.IMPORTED_ACCOUNTS_REQUEST,
+			faroProject, Rels.STARRED_ACCOUNTS_REQUEST,
 			new ParameterizedTypeReference<Map<String, Object>>() {
 			},
 			uriVariables);

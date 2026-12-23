@@ -376,7 +376,7 @@ public class ContactsEngineClientImplTest {
 		_contactsEngineClientImpl.getStarredAccountsRequest(
 			_faroProject, dataSourceId, requestId);
 
-		Assert.assertEquals(Rels.IMPORTED_ACCOUNTS_REQUEST, _type);
+		Assert.assertEquals(Rels.STARRED_ACCOUNTS_REQUEST, _type);
 		Assert.assertEquals(dataSourceId, _uriVariables.get("dataSourceId"));
 		Assert.assertEquals(requestId, _uriVariables.get("requestId"));
 	}
