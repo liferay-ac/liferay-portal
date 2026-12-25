@@ -35,7 +35,8 @@ const SettingsBasePage: React.FC<ISettingsBasePageProps> = ({
 	subTitle,
 }) => {
 	const {groupId = ''} = usePageConfig();
-	const notificationResponse = useNotificationsAPI(groupId);
+	const {isLoadingNotifications, notifications, refetchNotifications} =
+		useNotificationsAPI(groupId);
 
 	return (
 		<div className="settings-root">
@@ -48,8 +49,10 @@ const SettingsBasePage: React.FC<ISettingsBasePageProps> = ({
 					/>
 
 					<NotificationAlertList
-						{...notificationResponse}
 						groupId={groupId}
+						loading={isLoadingNotifications}
+						notifications={notifications}
+						refetch={refetchNotifications}
 					/>
 
 					<MaintenanceAlert />
