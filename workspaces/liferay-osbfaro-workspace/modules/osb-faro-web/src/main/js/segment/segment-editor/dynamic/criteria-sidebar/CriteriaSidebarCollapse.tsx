@@ -3,6 +3,7 @@ import CriteriaSidebarItem from './CriteriaSidebarItem';
 import EmptyState from '@clayui/empty-state';
 import React from 'react';
 import {
+	ACTIVITY_TYPE_KEY,
 	EVENT_KEY,
 	FunctionalOperators,
 	PropertyTypes,
@@ -125,16 +126,19 @@ export const getDefaultValue = (property: Property): any => {
 				},
 			]);
 		case PropertyTypes.Event:
+		case PropertyTypes.IndividualActivity:
 			return createCustomValueMap([
 				{
 					key: 'criterionGroup',
 					value: [
 						{
 							operatorName: RelationalOperators.EQ,
-							propertyName: EVENT_KEY,
+							propertyName:
+								type === PropertyTypes.Event
+									? EVENT_KEY
+									: ACTIVITY_TYPE_KEY,
 							value: name,
 						},
-
 						{
 							operatorName: FunctionalOperators.Contains,
 							propertyName: 'attribute/',

@@ -14,8 +14,13 @@ import {AssetTypes, TimeIntervals} from 'shared/util/constants';
 import {PayloadLayout} from 'shared/util/payloadTables';
 import {RangeSelectors} from 'shared/types';
 import {sub} from 'shared/util/lang';
-import {UserSession, UserSessionEvent} from 'shared/queries/UserSessionQuery';
+import {
+	IndividualActivity,
+	UserSession,
+	UserSessionEvent,
+} from 'shared/queries/UserSessionQuery';
 import {Config} from 'shared/util/config';
+import {formatActivity} from 'shared/util/marketoActivities';
 import {setUriQueryValues} from 'shared/util/url';
 
 export const CHART_ID = 'individualActivity';
@@ -43,6 +48,7 @@ export type SessionEvent = {
 	campaign?: TimelineCampaign;
 	description: string;
 	descriptionUrl?: string;
+	source?: string;
 	subtitle: string | undefined;
 	time: moment.Moment;
 	title: string;
@@ -138,11 +144,11 @@ export interface ActivityHistoryPoint {
 }
 
 interface EventMetricLike {
+	totalActivitiesMetric: {
+		histogram: {metrics?: Array<{key: string; value: number}>};
+	};
 	totalCampaignActivitiesMetric?: {
 		histogram?: {metrics?: Array<{value: number}>};
-	};
-	totalEventsMetric: {
-		histogram: {metrics?: Array<{key: string; value: number}>};
 	};
 	totalSessionsMetric?: {
 		histogram?: {metrics?: Array<{value: number}>};
@@ -157,7 +163,7 @@ interface EventMetricLike {
 export const mapEventMetricToActivityHistory = (
 	eventMetric: EventMetricLike
 ): ActivityHistoryPoint[] =>
-	eventMetric.totalEventsMetric.histogram.metrics?.map(
+	eventMetric.totalActivitiesMetric.histogram.metrics?.map(
 		({key, value}, index) => ({
 			intervalInitDate: moment.utc(key).valueOf(),
 			totalCampaignResponses:
@@ -684,48 +690,72 @@ export const groupSessionsByDay = <
 		});
 };
 
+const formatSession = (
+	config: Config,
+	session: UserSession,
+	context: EventDashboardContext
+): VerticalTimelineSession => {
+	const events = session.events ?? [];
+
+	return {
+		applicationId: events[0]?.applicationId ?? '',
+		attributes: getDisplayableFields(session),
+		becameKnown: session.becameKnown,
+		browserName: session.browserName,
+		device: session.deviceType,
+		endTime: session.completeDate,
+		nestedItems: groupEventsByPage(
+			config,
+			events,
+			session.userAgent,
+			context
+		),
+		noTimestamps: isWebhookUserAgent(session.userAgent),
+		session: true,
+		time: session.createDate,
+		totalEvents: events.length,
+		userAgent: session.userAgent,
+	};
+};
+
 /**
  * Formats individual user sessions for the shared VerticalTimeline, grouping
  * them by day and grouping each session's events by the page they happened on.
  * The individual stream has no per-user level — the individual is the page's
- * subject — so a day holds its sessions directly.
+ * subject — so a day holds its sessions directly, alongside the individual's
+ * activities from external sources, newest first.
  */
 export const formatSessions = (
 	config: Config,
 	sessions: UserSession[] = [],
-	context: EventDashboardContext = {}
-): TimelineDay[] =>
-	groupSessionsByDay(sessions, context.timeZoneId).map(
-		({date, daySessions, header}) => {
-			const items: VerticalTimelineSession[] = [];
-
-			daySessions.forEach((session) => {
-				const events = session.events ?? [];
-
-				items.push({
-					applicationId: events[0]?.applicationId ?? '',
-					attributes: getDisplayableFields(session),
-					becameKnown: session.becameKnown,
-					browserName: session.browserName,
-					device: session.deviceType,
-					endTime: session.completeDate,
-					nestedItems: groupEventsByPage(
-						config,
-						events,
-						session.userAgent,
-						context
-					),
-					noTimestamps: isWebhookUserAgent(session.userAgent),
-					session: true,
-					time: session.createDate,
-					totalEvents: events.length,
-					userAgent: session.userAgent,
-				});
-			});
-
-			return {date, header, items};
-		}
+	context: EventDashboardContext = {},
+	activities: IndividualActivity[] = []
+): TimelineDay[] => {
+	const datedActivities = activities.filter(
+		(activity): activity is IndividualActivity & {activityDate: string} =>
+			!!activity.activityDate
 	);
+
+	return groupSessionsByDay(
+		[
+			...sessions.map((session) => ({
+				createDate: session.createDate,
+				events: session.events as unknown[] | null,
+				item: formatSession(config, session, context),
+			})),
+			...datedActivities.map((activity) => ({
+				createDate: activity.activityDate,
+				events: [activity] as unknown[],
+				item: formatActivity(activity),
+			})),
+		],
+		context.timeZoneId
+	).map(({date, daySessions, header}) => ({
+		date,
+		header,
+		items: daySessions.map(({item}) => item),
+	}));
+};
 
 /**
  * Helper function get the correct pluralization of count label.

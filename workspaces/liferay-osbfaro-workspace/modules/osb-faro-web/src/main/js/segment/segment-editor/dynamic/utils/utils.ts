@@ -11,6 +11,7 @@ import {
 	ACQUISITION_PARAMETER_PROPERTY_PREFIX,
 	Conjunctions,
 	CustomFunctionOperators,
+	INDIVIDUAL_ACTIVITY_PROPERTY_KEY,
 	isKnown,
 	isUnknown,
 	MAX_NESTED_OR_CRITERIA,
@@ -20,6 +21,7 @@ import {
 	PropertyTypes,
 	SequentialLimitState,
 	SUPPORTED_OPERATORS_MAP,
+	SUPPORTED_PROPERTY_TYPES_MAP,
 } from './constants';
 import {Criteria, Criterion, CriterionGroup, Operator} from './types';
 import {DEFAULT_UTM_PARAMETER_OPTIONS} from './properties/session-properties';
@@ -84,6 +86,22 @@ export const createInterestProperty = (name: string): Property =>
 		name,
 		propertyKey: 'interest',
 		type: PropertyTypes.Interest,
+	});
+
+export const createIndividualActivityProperty = ({
+	id,
+	name,
+}: {
+	id: string;
+	name?: string;
+}): Property =>
+	new Property({
+		entityName: Liferay.Language.get('marketo-activity'),
+		id,
+		label: name || id,
+		name: id,
+		propertyKey: INDIVIDUAL_ACTIVITY_PROPERTY_KEY,
+		type: PropertyTypes.IndividualActivity,
 	});
 
 export const createSearchTermProperty = (name: string): Property =>
@@ -409,6 +427,21 @@ export const findPropertyByCriterion = (
 		);
 
 		return referencedPropertiesIMap.getIn(['event', eventId]);
+	}
+	else if (
+		SUPPORTED_PROPERTY_TYPES_MAP[PropertyTypes.IndividualActivity].includes(
+			operatorName as unknown as CustomFunctionOperators | NotOperators
+		)
+	) {
+		const activityType = propertyName ?? '';
+
+		return (
+			(referencedPropertiesIMap.getIn([
+				INDIVIDUAL_ACTIVITY_PROPERTY_KEY,
+				activityType,
+			]) as Property | undefined) ??
+			createIndividualActivityProperty({id: activityType})
+		);
 	}
 	else if (
 		[

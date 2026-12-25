@@ -1,3 +1,4 @@
+import AutocompleteInput from 'shared/components/AutocompleteInput';
 import DateInput from 'shared/components/DateInput';
 import DateRangeInput, {DateRange} from 'shared/components/DateRangeInput';
 import DurationInput from 'shared/components/DurationInput';
@@ -14,6 +15,7 @@ import {DataTypes} from 'shared/types/DataTypes';
 import {FunctionalOperators} from '../../../utils/constants';
 import {isValid} from '../../../utils/utils';
 import {Icon, Option, Picker} from '@clayui/core';
+import {PaginatedDataSourceFn} from 'shared/hooks/usePaginatedRequest';
 
 interface IValueInputProps {
 	dataType: DataTypes;
@@ -26,6 +28,8 @@ interface IValueInputProps {
 	touched: boolean;
 	valid: boolean;
 	value: string | number | BetweenNumber | DateRange;
+	valuesDataSourceFn?: PaginatedDataSourceFn;
+	valuesDataSourceKey?: string;
 }
 
 const ValueInput: React.FC<IValueInputProps> = ({
@@ -35,10 +39,20 @@ const ValueInput: React.FC<IValueInputProps> = ({
 	touched,
 	valid,
 	value,
+	valuesDataSourceFn,
+	valuesDataSourceKey,
 }) => {
 	const handleAttributeValueBlur = () => {
 		onChange({
 			touched: {attributeValue: true},
+		});
+	};
+
+	const handleStringChange = (value: string) => {
+		onChange({
+			criterion: {value},
+			touched: {attributeValue: true},
+			valid: {attributeValue: validateAttributeValue(value, dataType)},
 		});
 	};
 
@@ -194,27 +208,25 @@ const ValueInput: React.FC<IValueInputProps> = ({
 					})}
 					shrink
 				>
-					<Input
-						data-testid="attribute-value-string-input"
-						onBlur={handleAttributeValueBlur}
-						onChange={(
-							event: React.ChangeEvent<HTMLInputElement>
-						) => {
-							const {value} = event.target;
-
-							onChange({
-								criterion: {value},
-								touched: {attributeValue: true},
-								valid: {
-									attributeValue: validateAttributeValue(
-										value,
-										dataType
-									),
-								},
-							});
-						}}
-						value={value}
-					/>
+					{valuesDataSourceFn ? (
+						<AutocompleteInput
+							aria-invalid={(!valid && touched) || undefined}
+							dataSourceKey={valuesDataSourceKey}
+							onBlur={handleAttributeValueBlur}
+							onChange={handleStringChange}
+							paginatedDataSourceFn={valuesDataSourceFn}
+							value={value as string}
+						/>
+					) : (
+						<Input
+							data-testid="attribute-value-string-input"
+							onBlur={handleAttributeValueBlur}
+							onChange={(
+								event: React.ChangeEvent<HTMLInputElement>
+							) => handleStringChange(event.target.value)}
+							value={value}
+						/>
+					)}
 
 					{requiredFeedback}
 				</Form.GroupItem>

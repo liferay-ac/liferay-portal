@@ -1939,7 +1939,7 @@ export const mockEventMetrics = (variables) => ({
 		data: {
 			eventMetric: {
 				__typename: 'EventMetric',
-				totalEventsMetric: {
+				totalActivitiesMetric: {
 					__typename: 'Metric',
 					histogram: {
 						__typename: 'HistogramMetricBag',
@@ -2272,7 +2272,9 @@ export const mockSessions = (variables) => ({
 		data: {
 			eventsByUserSessions: {
 				__typename: 'EventsByUserSession',
+				individualActivities: [],
 				totalEvents: 14314,
+				totalIndividualActivities: 0,
 				totalPageGroupsMetric: {
 					__typename: 'Metric',
 					value: 42,
@@ -2333,7 +2335,7 @@ export const mockEventsTrend = (variables) => ({
 		data: {
 			eventsByUserSessions: {
 				__typename: 'EventsByUserSession',
-				totalEventsMetric: {
+				totalActivitiesMetric: {
 					__typename: 'Metric',
 					previousValue: 45,
 					trend: {
@@ -2396,7 +2398,7 @@ export const mockAccountEventMetricsReq = ({
 			data: {
 				eventMetric: {
 					__typename: 'EventMetric',
-					totalEventsMetric: {
+					totalActivitiesMetric: {
 						__typename: 'Metric',
 						histogram: {
 							__typename: 'HistogramMetricBag',
@@ -2458,7 +2460,7 @@ export const mockAccountEventsTrendReq = ({
 		data: {
 			eventsByUserSessions: {
 				__typename: 'EventsByUserSession',
-				totalEventsMetric: {
+				totalActivitiesMetric: {
 					__typename: 'Metric',
 					previousValue: 45,
 					trend: {
