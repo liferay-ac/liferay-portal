@@ -13,6 +13,7 @@ import com.liferay.osb.faro.model.FaroProject;
 import com.liferay.osb.faro.rest.dto.v1_0.AccountLifecycleStageTransition;
 import com.liferay.osb.faro.rest.internal.dto.v1_0.converter.FaroDTOConverterContext;
 import com.liferay.osb.faro.rest.internal.dto.v1_0.util.FaroPaginationUtil;
+import com.liferay.osb.faro.rest.internal.helper.AccountLifecycleHelper;
 import com.liferay.osb.faro.rest.resource.v1_0.AccountLifecycleStageTransitionResource;
 import com.liferay.osb.faro.service.FaroProjectLocalService;
 import com.liferay.petra.string.StringBundler;
@@ -40,23 +41,19 @@ public class AccountLifecycleStageTransitionResourceImpl
 	@Override
 	public Page<AccountLifecycleStageTransition>
 			getWorkspaceGroupAccountLifecycleStageTransitionsPage(
-				Long groupId, String accountLifecycleId, String country,
-				String fromLifecycleStage, String industry, String rangeEnd,
-				String rangeKey, String rangeStart, Long segmentId,
-				String toLifecycleStage, Pagination pagination, Sort[] sorts)
+				Long groupId, String accountLifecycleId, String channelId,
+				String country, String fromLifecycleStage, String industry,
+				String rangeEnd, String rangeKey, String rangeStart,
+				Long segmentId, String toLifecycleStage, Pagination pagination,
+				Sort[] sorts)
 		throws Exception {
 
 		FaroProject faroProject =
 			_faroProjectLocalService.getFaroProjectByGroupId(groupId);
 
-		AccountLifecycle accountLifecycle = null;
-
-		if (Validator.isNotNull(fromLifecycleStage) ||
-			Validator.isNotNull(toLifecycleStage)) {
-
-			accountLifecycle = _contactsEngineClient.getAccountLifecycle(
-				faroProject, accountLifecycleId);
-		}
+		AccountLifecycle accountLifecycle =
+			_accountLifecycleHelper.getAccountLifecycle(
+				accountLifecycleId, channelId, faroProject);
 
 		Results
 			<com.liferay.osb.faro.engine.client.model.
@@ -106,6 +103,9 @@ public class AccountLifecycleStageTransitionResourceImpl
 
 		return accountLifecycleStage.getId();
 	}
+
+	@Reference
+	private AccountLifecycleHelper _accountLifecycleHelper;
 
 	@Reference(
 		target = "(component.name=com.liferay.osb.faro.rest.internal.dto.v1_0.converter.AccountLifecycleStageTransitionDTOConverter)"
