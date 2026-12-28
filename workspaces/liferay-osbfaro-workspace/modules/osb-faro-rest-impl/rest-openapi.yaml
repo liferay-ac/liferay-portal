@@ -1458,6 +1458,13 @@ paths:
                         type: string
                 -   in: query
                     description:
+                        "ID of the channel the account lifecycle belongs to."
+                    name: channelId
+                    required: true
+                    schema:
+                        type: string
+                -   in: query
+                    description:
                         "Only include accounts headquartered in this country."
                     name: country
                     schema:
