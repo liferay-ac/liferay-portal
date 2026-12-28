@@ -196,8 +196,8 @@ public class AccountLifecycleHelperTest {
 		_mockAccountLifecycles(
 			accountLifecycle, new AccountLifecycle[] {accountLifecycle}, 0);
 
-		_assertNotFoundException(accountLifecycle.getId(), null);
 		_assertNotFoundException(accountLifecycle.getId(), "");
+		_assertNotFoundException(accountLifecycle.getId(), null);
 	}
 
 	private static final long _CHANNEL_ID = RandomTestUtil.randomLong();
