@@ -8,8 +8,10 @@ package com.liferay.osb.faro.internal.upgrade.registry;
 import com.liferay.osb.faro.internal.upgrade.v24_1_0.GroupUsersUpgradeProcess;
 import com.liferay.osb.faro.internal.upgrade.v24_2_0.GroupFriendlyURLUpgradeProcess;
 import com.liferay.osb.faro.internal.upgrade.v25_2_0.FaroUserUpgradeProcess;
+import com.liferay.osb.faro.internal.upgrade.v25_3_0.FaroChannelGroupUsersUpgradeProcess;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.service.GroupLocalService;
+import com.liferay.portal.kernel.service.UserGroupRoleLocalService;
 import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.upgrade.DummyUpgradeStep;
 import com.liferay.portal.kernel.upgrade.MVCCVersionUpgradeProcess;
@@ -218,10 +220,18 @@ public class FaroServiceUpgradeStepRegistrator
 		registry.register("25.0.0", "25.1.0", new DummyUpgradeStep());
 
 		registry.register("25.1.0", "25.2.0", new FaroUserUpgradeProcess());
+
+		registry.register(
+			"25.2.0", "25.3.0",
+			new FaroChannelGroupUsersUpgradeProcess(
+				_groupLocalService, _userGroupRoleLocalService));
 	}
 
 	@Reference
 	private GroupLocalService _groupLocalService;
+
+	@Reference
+	private UserGroupRoleLocalService _userGroupRoleLocalService;
 
 	@Reference
 	private UserLocalService _userLocalService;
