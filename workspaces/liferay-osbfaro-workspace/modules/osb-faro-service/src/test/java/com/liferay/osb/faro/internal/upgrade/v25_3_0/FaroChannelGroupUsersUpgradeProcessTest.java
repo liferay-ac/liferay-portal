@@ -37,6 +37,12 @@ public class FaroChannelGroupUsersUpgradeProcessTest {
 			_resultSet
 		);
 
+		Mockito.when(
+			_resultSet.next()
+		).thenReturn(
+			true, false
+		);
+
 		long groupId = RandomTestUtil.randomLong();
 
 		Mockito.when(
@@ -51,12 +57,6 @@ public class FaroChannelGroupUsersUpgradeProcessTest {
 			_resultSet.getLong("userId")
 		).thenReturn(
 			userId
-		);
-
-		Mockito.when(
-			_resultSet.next()
-		).thenReturn(
-			true, false
 		);
 
 		FaroChannelGroupUsersUpgradeProcess

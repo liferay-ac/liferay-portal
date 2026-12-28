@@ -29,9 +29,27 @@ public class FaroUserLocalServiceImplTest {
 
 	@Test
 	public void testDeleteFaroUser() throws Exception {
-		long faroChannelGroupId = RandomTestUtil.randomLong();
+		FaroUserLocalServiceImpl faroUserLocalServiceImpl =
+			new FaroUserLocalServiceImpl();
+
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_faroPreferencesLocalService",
+			Mockito.mock(FaroPreferencesLocalService.class));
+
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_groupLocalService", _groupLocalService);
+
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_userGroupRoleLocalService",
+			_userGroupRoleLocalService);
+
+		long faroUserId = RandomTestUtil.randomLong();
+
+		FaroUser faroUser = _mockFaroUser(faroUserId);
 
 		FaroChannel faroChannel = Mockito.mock(FaroChannel.class);
+
+		long faroChannelGroupId = RandomTestUtil.randomLong();
 
 		Mockito.when(
 			faroChannel.getGroupId()
@@ -47,15 +65,9 @@ public class FaroUserLocalServiceImplTest {
 			Arrays.asList(faroChannel)
 		);
 
-		long faroUserId = RandomTestUtil.randomLong();
-
-		FaroUser faroUser = _mockFaroUser(faroUserId);
-
-		Mockito.when(
-			faroUser.getGroupId()
-		).thenReturn(
-			groupId
-		);
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_faroChannelPersistence",
+			_faroChannelPersistence);
 
 		long liveUserId = RandomTestUtil.randomLong();
 
@@ -66,25 +78,17 @@ public class FaroUserLocalServiceImplTest {
 		);
 
 		Mockito.when(
+			faroUser.getGroupId()
+		).thenReturn(
+			groupId
+		);
+
+		Mockito.when(
 			_faroUserPersistence.findByPrimaryKey(faroUserId)
 		).thenReturn(
 			faroUser
 		);
 
-		FaroUserLocalServiceImpl faroUserLocalServiceImpl =
-			new FaroUserLocalServiceImpl();
-
-		ReflectionTestUtil.setFieldValue(
-			faroUserLocalServiceImpl, "_faroChannelPersistence",
-			_faroChannelPersistence);
-		ReflectionTestUtil.setFieldValue(
-			faroUserLocalServiceImpl, "_faroPreferencesLocalService",
-			Mockito.mock(FaroPreferencesLocalService.class));
-		ReflectionTestUtil.setFieldValue(
-			faroUserLocalServiceImpl, "_groupLocalService", _groupLocalService);
-		ReflectionTestUtil.setFieldValue(
-			faroUserLocalServiceImpl, "_userGroupRoleLocalService",
-			_userGroupRoleLocalService);
 		ReflectionTestUtil.setFieldValue(
 			faroUserLocalServiceImpl, "faroUserPersistence",
 			_faroUserPersistence);
