@@ -209,6 +209,18 @@ public class WorkspaceContainerRequestFilterTest {
 				_CHANNEL_ID_SELECT_USERS, _GROUP_ID_WORKSPACE, _USER_ID_MEMBER),
 			Response.Status.FORBIDDEN);
 
+		MultivaluedMap<String, String> queryParameters =
+			new MultivaluedHashMap<>();
+
+		queryParameters.putSingle("channelId", _CHANNEL_ID_SELECT_USERS);
+
+		_assertResponse(
+			"Unable to access the property with channel ID " +
+				_CHANNEL_ID_SELECT_USERS,
+			_filter(
+				null, _GROUP_ID_WORKSPACE, queryParameters, _USER_ID_MEMBER),
+			Response.Status.FORBIDDEN);
+
 		_userGroupRoleLocalServiceUtilMockedStatic.when(
 			() -> UserGroupRoleLocalServiceUtil.getUserGroupRoles(
 				_USER_ID_MEMBER, _GROUP_ID_CHANNEL)
@@ -240,6 +252,13 @@ public class WorkspaceContainerRequestFilterTest {
 	}
 
 	private Response _filter(String channelId, Long groupId, long userId) {
+		return _filter(channelId, groupId, new MultivaluedHashMap<>(), userId);
+	}
+
+	private Response _filter(
+		String channelId, Long groupId,
+		MultivaluedMap<String, String> queryParameters, long userId) {
+
 		User user = Mockito.mock(User.class);
 
 		boolean guestUser = false;
@@ -305,7 +324,7 @@ public class WorkspaceContainerRequestFilterTest {
 		Mockito.when(
 			uriInfo.getQueryParameters()
 		).thenReturn(
-			new MultivaluedHashMap<>()
+			queryParameters
 		);
 
 		ContainerRequestContext containerRequestContext = Mockito.mock(
