@@ -45,10 +45,10 @@ public interface AccountLifecycleStageTransitionResource {
 
 	public Page<AccountLifecycleStageTransition>
 			getWorkspaceGroupAccountLifecycleStageTransitionsPage(
-				Long groupId, String accountLifecycleId, String country,
-				String fromLifecycleStage, String industry, String rangeEnd,
-				String rangeKey, String rangeStart, Long segmentId,
-				String toLifecycleStage, Pagination pagination,
+				Long groupId, String accountLifecycleId, String channelId,
+				String country, String fromLifecycleStage, String industry,
+				String rangeEnd, String rangeKey, String rangeStart,
+				Long segmentId, String toLifecycleStage, Pagination pagination,
 				com.liferay.portal.kernel.search.Sort[] sorts)
 		throws Exception;
 
@@ -140,4 +140,4 @@ public interface AccountLifecycleStageTransitionResource {
 	}
 
 }
-// LIFERAY-REST-BUILDER-HASH:1049593859
+// LIFERAY-REST-BUILDER-HASH:1596627976

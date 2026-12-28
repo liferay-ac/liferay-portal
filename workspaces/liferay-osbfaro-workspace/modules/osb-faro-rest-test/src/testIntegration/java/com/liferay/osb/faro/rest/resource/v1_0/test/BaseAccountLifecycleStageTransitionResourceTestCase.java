@@ -220,6 +220,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 					RandomTestUtil.randomString(),
 					RandomTestUtil.randomString(),
 					RandomTestUtil.randomString(),
+					RandomTestUtil.randomString(),
 					RandomTestUtil.randomString(), null,
 					RandomTestUtil.randomString(), Pagination.of(1, 10), null);
 
@@ -238,7 +239,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						irrelevantGroupId, irrelevantAccountLifecycleId, null,
-						null, null, null, null, null, null, null,
+						null, null, null, null, null, null, null, null,
 						Pagination.of(1, (int)totalCount + 1), null);
 
 			Assert.assertEquals(totalCount + 1, page.getTotalCount());
@@ -266,8 +267,8 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 			accountLifecycleStageTransitionResource.
 				getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 					groupId, accountLifecycleId, null, null, null, null, null,
-					null, null, null, Pagination.of(1, (int)totalCount + 2),
-					null);
+					null, null, null, null,
+					Pagination.of(1, (int)totalCount + 2), null);
 
 		Assert.assertEquals(totalCount + 2, page.getTotalCount());
 
@@ -307,7 +308,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null, null, null);
+						null, null, null, null, null, null, null);
 
 		int totalCount = GetterUtil.getInteger(
 			accountLifecycleStageTransitionsPage.getTotalCount());
@@ -336,7 +337,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(
 							(int)Math.ceil((totalCount + 1.0) / pageSizeLimit),
 							pageSizeLimit),
@@ -352,7 +353,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(
 							(int)Math.ceil((totalCount + 2.0) / pageSizeLimit),
 							pageSizeLimit),
@@ -366,7 +367,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(
 							(int)Math.ceil((totalCount + 3.0) / pageSizeLimit),
 							pageSizeLimit),
@@ -381,7 +382,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(1, totalCount + 2), null);
 
 			List<AccountLifecycleStageTransition>
@@ -396,7 +397,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(2, totalCount + 2), null);
 
 			Assert.assertEquals(totalCount + 3, page2.getTotalCount());
@@ -413,7 +414,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(1, (int)totalCount + 3), null);
 
 			assertContains(
@@ -575,14 +576,14 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 			accountLifecycleStageTransitionResource.
 				getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 					groupId, accountLifecycleId, null, null, null, null, null,
-					null, null, null, null, null);
+					null, null, null, null, null, null);
 
 		for (EntityField entityField : entityFields) {
 			Page<AccountLifecycleStageTransition> ascPage =
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(1, (int)page.getTotalCount() + 1),
 						entityField.getName() + ":asc");
 
@@ -597,7 +598,7 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 				accountLifecycleStageTransitionResource.
 					getWorkspaceGroupAccountLifecycleStageTransitionsPage(
 						groupId, accountLifecycleId, null, null, null, null,
-						null, null, null, null,
+						null, null, null, null, null,
 						Pagination.of(1, (int)page.getTotalCount() + 1),
 						entityField.getName() + ":desc");
 
@@ -1527,4 +1528,4 @@ public abstract class BaseAccountLifecycleStageTransitionResourceTestCase {
 			_accountLifecycleStageTransitionResource;
 
 }
-// LIFERAY-REST-BUILDER-HASH:2001991857
+// LIFERAY-REST-BUILDER-HASH:-889955502

@@ -69,6 +69,11 @@ public abstract class BaseAccountLifecycleStageTransitionResourceImpl
 				name = "accountLifecycleId", required = true
 			),
 			@io.swagger.v3.oas.annotations.Parameter(
+				description = "ID of the channel the account lifecycle belongs to.",
+				in = io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY,
+				name = "channelId", required = true
+			),
+			@io.swagger.v3.oas.annotations.Parameter(
 				description = "Only include accounts headquartered in this country.",
 				in = io.swagger.v3.oas.annotations.enums.ParameterIn.QUERY,
 				name = "country"
@@ -152,6 +157,10 @@ public abstract class BaseAccountLifecycleStageTransitionResourceImpl
 				@jakarta.validation.constraints.NotNull
 				@jakarta.ws.rs.PathParam("accountLifecycleId")
 				String accountLifecycleId,
+				@io.swagger.v3.oas.annotations.Parameter(hidden = true)
+				@jakarta.validation.constraints.NotNull
+				@jakarta.ws.rs.QueryParam("channelId")
+				String channelId,
 				@io.swagger.v3.oas.annotations.Parameter(hidden = true)
 				@jakarta.ws.rs.QueryParam("country")
 				String country,
@@ -637,4 +646,4 @@ public abstract class BaseAccountLifecycleStageTransitionResourceImpl
 			BaseAccountLifecycleStageTransitionResourceImpl.class);
 
 }
-// LIFERAY-REST-BUILDER-HASH:-583262791
+// LIFERAY-REST-BUILDER-HASH:527842183

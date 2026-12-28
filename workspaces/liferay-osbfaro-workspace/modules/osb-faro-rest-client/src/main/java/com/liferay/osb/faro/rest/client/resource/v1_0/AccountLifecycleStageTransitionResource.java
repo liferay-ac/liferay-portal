@@ -36,19 +36,19 @@ public interface AccountLifecycleStageTransitionResource {
 
 	public Page<AccountLifecycleStageTransition>
 			getWorkspaceGroupAccountLifecycleStageTransitionsPage(
-				Long groupId, String accountLifecycleId, String country,
-				String fromLifecycleStage, String industry, String rangeEnd,
-				String rangeKey, String rangeStart, Long segmentId,
-				String toLifecycleStage, Pagination pagination,
+				Long groupId, String accountLifecycleId, String channelId,
+				String country, String fromLifecycleStage, String industry,
+				String rangeEnd, String rangeKey, String rangeStart,
+				Long segmentId, String toLifecycleStage, Pagination pagination,
 				String sortString)
 		throws Exception;
 
 	public HttpInvoker.HttpResponse
 			getWorkspaceGroupAccountLifecycleStageTransitionsPageHttpResponse(
-				Long groupId, String accountLifecycleId, String country,
-				String fromLifecycleStage, String industry, String rangeEnd,
-				String rangeKey, String rangeStart, Long segmentId,
-				String toLifecycleStage, Pagination pagination,
+				Long groupId, String accountLifecycleId, String channelId,
+				String country, String fromLifecycleStage, String industry,
+				String rangeEnd, String rangeKey, String rangeStart,
+				Long segmentId, String toLifecycleStage, Pagination pagination,
 				String sortString)
 		throws Exception;
 
@@ -170,18 +170,19 @@ public interface AccountLifecycleStageTransitionResource {
 
 		public Page<AccountLifecycleStageTransition>
 				getWorkspaceGroupAccountLifecycleStageTransitionsPage(
-					Long groupId, String accountLifecycleId, String country,
-					String fromLifecycleStage, String industry, String rangeEnd,
-					String rangeKey, String rangeStart, Long segmentId,
-					String toLifecycleStage, Pagination pagination,
-					String sortString)
+					Long groupId, String accountLifecycleId, String channelId,
+					String country, String fromLifecycleStage, String industry,
+					String rangeEnd, String rangeKey, String rangeStart,
+					Long segmentId, String toLifecycleStage,
+					Pagination pagination, String sortString)
 			throws Exception {
 
 			HttpInvoker.HttpResponse httpResponse =
 				getWorkspaceGroupAccountLifecycleStageTransitionsPageHttpResponse(
-					groupId, accountLifecycleId, country, fromLifecycleStage,
-					industry, rangeEnd, rangeKey, rangeStart, segmentId,
-					toLifecycleStage, pagination, sortString);
+					groupId, accountLifecycleId, channelId, country,
+					fromLifecycleStage, industry, rangeEnd, rangeKey,
+					rangeStart, segmentId, toLifecycleStage, pagination,
+					sortString);
 
 			String content = httpResponse.getContent();
 
@@ -245,11 +246,11 @@ public interface AccountLifecycleStageTransitionResource {
 
 		public HttpInvoker.HttpResponse
 				getWorkspaceGroupAccountLifecycleStageTransitionsPageHttpResponse(
-					Long groupId, String accountLifecycleId, String country,
-					String fromLifecycleStage, String industry, String rangeEnd,
-					String rangeKey, String rangeStart, Long segmentId,
-					String toLifecycleStage, Pagination pagination,
-					String sortString)
+					Long groupId, String accountLifecycleId, String channelId,
+					String country, String fromLifecycleStage, String industry,
+					String rangeEnd, String rangeKey, String rangeStart,
+					Long segmentId, String toLifecycleStage,
+					Pagination pagination, String sortString)
 			throws Exception {
 
 			HttpInvoker httpInvoker = HttpInvoker.newHttpInvoker();
@@ -274,6 +275,10 @@ public interface AccountLifecycleStageTransitionResource {
 			httpInvoker.timeout(_builder._timeout);
 
 			httpInvoker.httpMethod(HttpInvoker.HttpMethod.GET);
+
+			if (channelId != null) {
+				httpInvoker.parameter("channelId", String.valueOf(channelId));
+			}
 
 			if (country != null) {
 				httpInvoker.parameter("country", String.valueOf(country));
@@ -348,4 +353,4 @@ public interface AccountLifecycleStageTransitionResource {
 	}
 
 }
-// LIFERAY-REST-BUILDER-HASH:2001122982
+// LIFERAY-REST-BUILDER-HASH:-1084226495
