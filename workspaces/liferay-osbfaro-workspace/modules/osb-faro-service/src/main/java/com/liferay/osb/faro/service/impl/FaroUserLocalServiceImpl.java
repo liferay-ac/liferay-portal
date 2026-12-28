@@ -7,10 +7,12 @@ package com.liferay.osb.faro.service.impl;
 
 import com.liferay.mail.kernel.service.MailService;
 import com.liferay.osb.faro.constants.FaroUserConstants;
+import com.liferay.osb.faro.model.FaroChannel;
 import com.liferay.osb.faro.model.FaroProject;
 import com.liferay.osb.faro.model.FaroUser;
 import com.liferay.osb.faro.service.FaroPreferencesLocalService;
 import com.liferay.osb.faro.service.base.FaroUserLocalServiceBaseImpl;
+import com.liferay.osb.faro.service.persistence.FaroChannelPersistence;
 import com.liferay.osb.faro.service.persistence.FaroProjectPersistence;
 import com.liferay.osb.faro.util.EmailUtil;
 import com.liferay.osb.faro.util.FaroEmailSender;
@@ -166,6 +168,17 @@ public class FaroUserLocalServiceImpl extends FaroUserLocalServiceBaseImpl {
 				faroUser.getLiveUserId(), faroUser.getGroupId());
 			_userGroupRoleLocalService.deleteUserGroupRoles(
 				faroUser.getLiveUserId(), new long[] {faroUser.getGroupId()});
+
+			for (FaroChannel faroChannel :
+					_faroChannelPersistence.findByWorkspaceGroupId(
+						faroUser.getGroupId())) {
+
+				_groupLocalService.deleteUserGroup(
+					faroUser.getLiveUserId(), faroChannel.getGroupId());
+				_userGroupRoleLocalService.deleteUserGroupRoles(
+					faroUser.getLiveUserId(),
+					new long[] {faroChannel.getGroupId()});
+			}
 		}
 
 		return super.deleteFaroUser(faroUserId);
@@ -629,6 +642,9 @@ public class FaroUserLocalServiceImpl extends FaroUserLocalServiceBaseImpl {
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		FaroUserLocalServiceImpl.class);
+
+	@Reference
+	private FaroChannelPersistence _faroChannelPersistence;
 
 	@Reference
 	private FaroPreferencesLocalService _faroPreferencesLocalService;
