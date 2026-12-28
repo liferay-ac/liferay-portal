@@ -5,9 +5,14 @@
 
 package com.liferay.osb.faro.service.impl;
 
+import com.liferay.osb.faro.model.FaroChannel;
 import com.liferay.osb.faro.model.FaroUser;
+import com.liferay.osb.faro.service.FaroPreferencesLocalService;
+import com.liferay.osb.faro.service.persistence.FaroChannelPersistence;
 import com.liferay.osb.faro.service.persistence.FaroUserPersistence;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.service.GroupLocalService;
+import com.liferay.portal.kernel.service.UserGroupRoleLocalService;
 import com.liferay.portal.kernel.test.ReflectionTestUtil;
 import com.liferay.portal.kernel.test.util.RandomTestUtil;
 
@@ -21,6 +26,83 @@ import org.mockito.Mockito;
  * @author Eudaldo Alonso
  */
 public class FaroUserLocalServiceImplTest {
+
+	@Test
+	public void testDeleteFaroUser() throws Exception {
+		long faroChannelGroupId = RandomTestUtil.randomLong();
+
+		FaroChannel faroChannel = Mockito.mock(FaroChannel.class);
+
+		Mockito.when(
+			faroChannel.getGroupId()
+		).thenReturn(
+			faroChannelGroupId
+		);
+
+		long groupId = RandomTestUtil.randomLong();
+
+		Mockito.when(
+			_faroChannelPersistence.findByWorkspaceGroupId(groupId)
+		).thenReturn(
+			Arrays.asList(faroChannel)
+		);
+
+		long faroUserId = RandomTestUtil.randomLong();
+
+		FaroUser faroUser = _mockFaroUser(faroUserId);
+
+		Mockito.when(
+			faroUser.getGroupId()
+		).thenReturn(
+			groupId
+		);
+
+		long liveUserId = RandomTestUtil.randomLong();
+
+		Mockito.when(
+			faroUser.getLiveUserId()
+		).thenReturn(
+			liveUserId
+		);
+
+		Mockito.when(
+			_faroUserPersistence.findByPrimaryKey(faroUserId)
+		).thenReturn(
+			faroUser
+		);
+
+		FaroUserLocalServiceImpl faroUserLocalServiceImpl =
+			new FaroUserLocalServiceImpl();
+
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_faroChannelPersistence",
+			_faroChannelPersistence);
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_faroPreferencesLocalService",
+			Mockito.mock(FaroPreferencesLocalService.class));
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_groupLocalService", _groupLocalService);
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "_userGroupRoleLocalService",
+			_userGroupRoleLocalService);
+		ReflectionTestUtil.setFieldValue(
+			faroUserLocalServiceImpl, "faroUserPersistence",
+			_faroUserPersistence);
+
+		faroUserLocalServiceImpl.deleteFaroUser(faroUserId);
+
+		Mockito.verify(
+			_groupLocalService
+		).deleteUserGroup(
+			liveUserId, faroChannelGroupId
+		);
+
+		Mockito.verify(
+			_userGroupRoleLocalService
+		).deleteUserGroupRoles(
+			liveUserId, new long[] {faroChannelGroupId}
+		);
+	}
 
 	@Test
 	public void testDeleteFaroUsersByLiveUserId() throws Exception {
@@ -84,7 +166,13 @@ public class FaroUserLocalServiceImplTest {
 		return faroUser;
 	}
 
+	private final FaroChannelPersistence _faroChannelPersistence = Mockito.mock(
+		FaroChannelPersistence.class);
 	private final FaroUserPersistence _faroUserPersistence = Mockito.mock(
 		FaroUserPersistence.class);
+	private final GroupLocalService _groupLocalService = Mockito.mock(
+		GroupLocalService.class);
+	private final UserGroupRoleLocalService _userGroupRoleLocalService =
+		Mockito.mock(UserGroupRoleLocalService.class);
 
 }
