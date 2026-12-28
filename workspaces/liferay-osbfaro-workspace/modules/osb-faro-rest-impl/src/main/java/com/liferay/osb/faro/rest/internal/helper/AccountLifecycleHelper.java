@@ -30,6 +30,11 @@ public class AccountLifecycleHelper {
 	public AccountLifecycle getAccountLifecycle(
 		String accountLifecycleId, String channelId, FaroProject faroProject) {
 
+		if (GetterUtil.getLong(channelId) == 0) {
+			throw ProblemUtil.getNotFoundException(
+				_getNotFoundExceptionTitle(accountLifecycleId));
+		}
+
 		try {
 			AccountLifecycle accountLifecycle =
 				_contactsEngineClient.getAccountLifecycle(

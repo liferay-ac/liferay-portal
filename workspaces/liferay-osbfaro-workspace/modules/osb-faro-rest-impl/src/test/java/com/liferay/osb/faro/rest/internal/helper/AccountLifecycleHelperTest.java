@@ -56,6 +56,7 @@ public class AccountLifecycleHelperTest {
 		_testGetAccountLifecycleWithAnotherChannel();
 		_testGetAccountLifecycleWithEngineError();
 		_testGetAccountLifecycleWithNonexistentAccountLifecycle();
+		_testGetAccountLifecycleWithoutChannel();
 	}
 
 	private void _assertNotFoundException(
@@ -186,6 +187,17 @@ public class AccountLifecycleHelperTest {
 
 		_assertNotFoundException(
 			accountLifecycleId2, String.valueOf(_CHANNEL_ID));
+	}
+
+	private void _testGetAccountLifecycleWithoutChannel() {
+		AccountLifecycle accountLifecycle = _mockAccountLifecycle(
+			RandomTestUtil.randomString());
+
+		_mockAccountLifecycles(
+			accountLifecycle, new AccountLifecycle[] {accountLifecycle}, 0);
+
+		_assertNotFoundException(accountLifecycle.getId(), null);
+		_assertNotFoundException(accountLifecycle.getId(), "");
 	}
 
 	private static final long _CHANNEL_ID = RandomTestUtil.randomLong();
