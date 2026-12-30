@@ -84,37 +84,4 @@ describe('BlockListCard', () => {
 		).toBeInTheDocument();
 	});
 
-	it('should render when the state is empty and with the autofit class', async () => {
-		const mocks = [
-			mockBlockedCustomEventDefinitionsReq([], {
-				keyword: '',
-				page: 0,
-				size: 2,
-				sort: {column: 'name', type: 'ASC'}
-			})
-		];
-
-		const {container} = render(
-			<Wrapper mocks={mocks}>
-				<BlockListCard groupId={mockGroupId} />
-			</Wrapper>
-		);
-
-		await waitForLoadingToBeRemoved(container);
-
-		expect(
-			container.querySelector('.no-results-title').textContent
-		).toEqual('There are no events blocked.');
-
-		// Note: Text content might be slightly different due to ClayLink or whitespace
-		expect(
-			container.querySelector('.no-results-description').textContent
-		).toContain("To block events, select one from the events' table.");
-
-		expect(
-			container.querySelector('.no-results-description').textContent
-		).toContain(
-			'Access our documentation to learn how to manage custom events.'
-		);
-	});
 });

@@ -41,9 +41,9 @@ describe('GenerateTokenCard', () => {
 		expect(option1Year).toBeInTheDocument();
 		expect(optionIndefinite).toBeInTheDocument();
 
-		fireEvent.change(selectElement, {target: {value: '2592000'}});
+		fireEvent.change(selectElement, {target: {value: '31557600'}});
 
-		expect(selectElement.value).toBe('2592000');
+		expect(selectElement).toHaveValue('31557600');
 	});
 	it('should render a button to generate the token if there are no tokens', () => {
 		const {getByTestId} = render(<DefaultComponent />);
