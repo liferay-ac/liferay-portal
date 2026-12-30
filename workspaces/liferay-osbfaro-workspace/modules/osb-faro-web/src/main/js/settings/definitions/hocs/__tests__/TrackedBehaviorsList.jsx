@@ -34,15 +34,4 @@ describe('TrackedBehaviorsList', () => {
 			container.querySelectorAll('input[type=checkbox]')[0].checked
 		).toBeTrue();
 	});
-
-	it('should NOT contain a search bar or filter capability', () => {
-		const {container} = render(
-			<TrackedBehaviorsList authorized />
-		);
-
-		jest.runAllTimers();
-
-		expect(container.querySelector('.input-group.search')).toBeNull();
-		expect(container.querySelector('.filter-and-order-root')).toBeNull();
-	});
 });

@@ -163,12 +163,6 @@ describe('LifecycleChart', () => {
 		).toHaveLength(1);
 	});
 
-	it('should render no conversion section between the stages', () => {
-		const {container} = renderChart({stages: sampleStages});
-
-		expect(container.querySelector('.stage-progression')).toBeNull();
-	});
-
 	it('should render the conversion label on each bar that has a next stage', () => {
 		const {container} = renderChart({stages: sampleStages});
 

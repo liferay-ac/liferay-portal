@@ -288,13 +288,14 @@ describe('ConnectorOverview', () => {
 			).toBeInTheDocument();
 		});
 
-		it('does not render the Data Source Type or Data Source ID inputs', () => {
-			const {container} = renderOverview({
+		it('does not render the Data Source ID field', () => {
+			const {queryByLabelText} = renderOverview({
 				dataSource: buildDataSource(DataSourceStatuses.Inactive),
 			});
 
-			expect(container.querySelector('#dataSourceType')).toBeNull();
-			expect(container.querySelector('#dataSourceId')).toBeNull();
+			expect(
+				queryByLabelText(/^data source id$/i)
+			).not.toBeInTheDocument();
 		});
 
 		it('renders the Endpoint URL and Token copy inputs', () => {

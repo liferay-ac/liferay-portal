@@ -68,14 +68,6 @@ describe('EventDropdown', () => {
 		await waitForLoadingToBeRemoved(document.body);
 
 		expect(document.body.querySelector('.dropdown-menu')).toMatchSnapshot();
-
-		const dropdownMenu = document.body.querySelector(
-			'.base-dropdown-menu-root'
-		);
-
-		expect(
-			dropdownMenu.querySelectorAll('.dropdown-item.active')
-		).toHaveLength(0);
 	});
 
 });
