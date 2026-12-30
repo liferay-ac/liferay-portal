@@ -6,9 +6,10 @@ import {DATA_TYPE_ICONS_MAP, DataTypes} from 'shared/types/DataTypes';
 
 type StickerDisplayType = 'primary' | 'success' | 'warning';
 
-export type ConditionStickerType =
+export type ConditionStickerType = (
 	| {dataType: DataTypes; displayType?: StickerDisplayType; symbol?: never}
-	| {dataType?: never; displayType?: StickerDisplayType; symbol: string};
+	| {dataType?: never; displayType?: StickerDisplayType; symbol: string}
+) & {label?: string};
 
 type ConditionStickerProps = ConditionStickerType & {
 	className?: string;
@@ -18,6 +19,7 @@ const ConditionSticker: React.FC<ConditionStickerProps> = ({
 	className,
 	dataType,
 	displayType = 'primary',
+	label,
 	symbol,
 }) => (
 	<ClaySticker
@@ -29,6 +31,8 @@ const ConditionSticker: React.FC<ConditionStickerProps> = ({
 				dataType !== undefined ? DATA_TYPE_ICONS_MAP[dataType] : symbol!
 			}
 		/>
+
+		{label && <span className="sr-only">{label}</span>}
 	</ClaySticker>
 );
 

@@ -1,5 +1,5 @@
 import getCN from 'classnames';
-import HelpBlock from 'shared/components/form/HelpBlock';
+import HelpBlock, {helpBlockId} from 'shared/components/form/HelpBlock';
 import Input from '../Input';
 import Label from './Label';
 import MaskedInput from '../MaskedInput';
@@ -238,6 +238,8 @@ export default class FormInput extends React.Component<IFormInputProps> {
 		const error = this.extractProperty(form.errors, name);
 		const touched = this.extractProperty(form.touched, name);
 
+		const invalid = Boolean(touched && error);
+
 		const classes = getCN(className, {
 			'form-inline-group': inline,
 			'has-error': touched && error,
@@ -271,6 +273,11 @@ export default class FormInput extends React.Component<IFormInputProps> {
 					...field,
 					...omitDefinedProps(otherProps, FormInput.propTypes),
 					...getOptionalProps(optionalProps),
+					'aria-describedby':
+						showHelpBlock && invalid
+							? helpBlockId(name)
+							: undefined,
+					'aria-invalid': invalid || undefined,
 					'aria-required': required || undefined,
 					id: name,
 					onChange: this.handleChange,

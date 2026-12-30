@@ -10,6 +10,8 @@ interface IToggleSwitchProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 const ToggleSwitch: React.FC<IToggleSwitchProps> = ({
+	'aria-label': ariaLabel,
+	'aria-labelledby': ariaLabelledby,
 	checked = false,
 	className,
 	label,
@@ -21,6 +23,8 @@ const ToggleSwitch: React.FC<IToggleSwitchProps> = ({
 		htmlFor={name}
 	>
 		<input
+			aria-label={ariaLabel}
+			aria-labelledby={ariaLabelledby}
 			checked={checked}
 			className="toggle-switch-check"
 			data-testid="toggle-switch-input"

@@ -32,10 +32,12 @@ const IntervalSelector: React.FC<IntervalSelectorIProps> = ({
 	return (
 		<ClayButton.Group
 			{...omitDefinedProps(otherProps, IntervalSelector.propTypes)}
+			aria-label={Liferay.Language.get('interval')}
 			className={classes}
 		>
 			{[day, week, month].map((interval) => (
 				<ClayButton
+					aria-label={INTERVAL_LANG_MAP[interval]}
 					aria-pressed={interval === activeInterval}
 					className={getCN(
 						'button-root interval-option text-uppercase',

@@ -24,10 +24,12 @@ exports[`ActiveIndividualsCard should render 1`] = `
         class="d-flex"
       >
         <div
+          aria-label="Interval"
           class="interval-selector-root mr-3 btn-group"
           role="group"
         >
           <button
+            aria-label="Day"
             aria-pressed="true"
             class="button-root interval-option text-uppercase active btn btn-sm btn-secondary"
             type="button"
@@ -35,6 +37,7 @@ exports[`ActiveIndividualsCard should render 1`] = `
             D
           </button>
           <button
+            aria-label="Week"
             aria-pressed="false"
             class="button-root interval-option text-uppercase btn btn-sm btn-secondary"
             type="button"
@@ -42,6 +45,7 @@ exports[`ActiveIndividualsCard should render 1`] = `
             W
           </button>
           <button
+            aria-label="Month"
             aria-pressed="false"
             class="button-root interval-option text-uppercase btn btn-sm btn-secondary"
             type="button"
@@ -50,18 +54,32 @@ exports[`ActiveIndividualsCard should render 1`] = `
           </button>
         </div>
         <span
-          aria-hidden="true"
+          aria-live="polite"
           class="loading-root loading-animation"
-        />
+          role="status"
+        >
+          <span
+            class="sr-only"
+          >
+            Loading
+          </span>
+        </span>
       </div>
     </div>
     <div
       class="card-body justify-content-center"
     >
       <span
-        aria-hidden="true"
+        aria-live="polite"
         class="loading-root center loading-animation"
-      />
+        role="status"
+      >
+        <span
+          class="sr-only"
+        >
+          Loading
+        </span>
+      </span>
     </div>
   </div>
 </div>

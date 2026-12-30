@@ -53,6 +53,7 @@ exports[`Recommendations should render 1`] = `
               class="search-toolbar-root"
             >
               <nav
+                aria-label="Management Toolbar"
                 class="navbar navbar-root management-bar management-bar-light navbar-expand"
               >
                 <div
@@ -71,6 +72,7 @@ exports[`Recommendations should render 1`] = `
                       >
                         <label>
                           <input
+                            aria-label="Select All"
                             class="custom-control-input"
                             data-testid="select-all-checkbox"
                             type="checkbox"
@@ -151,6 +153,7 @@ exports[`Recommendations should render 1`] = `
                     <tr>
                       <th />
                       <th
+                        aria-sort="descending"
                         class="table-head-title table-cell-expand"
                       >
                         <button
@@ -371,6 +374,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -436,6 +440,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -501,6 +506,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -566,6 +572,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -631,6 +638,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -696,6 +704,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -761,6 +770,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -826,6 +836,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -891,6 +902,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -956,6 +968,7 @@ exports[`Recommendations should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"

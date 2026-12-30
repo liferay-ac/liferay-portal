@@ -62,6 +62,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
               class="search-toolbar-root"
             >
               <nav
+                aria-label="Management Toolbar"
                 class="navbar navbar-root management-bar management-bar-light navbar-expand"
               >
                 <div
@@ -80,6 +81,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                       >
                         <label>
                           <input
+                            aria-label="Select All"
                             class="custom-control-input"
                             data-testid="select-all-checkbox"
                             type="checkbox"
@@ -144,6 +146,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                     <tr>
                       <th />
                       <th
+                        aria-sort="ascending"
                         class="table-head-title"
                       >
                         <button
@@ -184,6 +187,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -207,6 +211,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -230,6 +235,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -253,6 +259,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"
@@ -276,6 +283,7 @@ exports[`SearchableTableModalGraphql should render 1`] = `
                         >
                           <label>
                             <input
+                              aria-label="Select"
                               class="custom-control-input"
                               type="checkbox"
                               value="false"

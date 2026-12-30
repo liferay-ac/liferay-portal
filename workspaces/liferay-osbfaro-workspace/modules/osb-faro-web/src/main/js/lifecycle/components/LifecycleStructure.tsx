@@ -148,10 +148,16 @@ const LifecycleStructure: React.FC<ILifecycleStructureProps> = ({
 									isStageComplete(stage)
 										? {
 												displayType: 'success',
+												label: Liferay.Language.get(
+													'completed'
+												),
 												symbol: 'check-circle',
 											}
 										: {
 												displayType: 'warning',
+												label: Liferay.Language.get(
+													'incomplete'
+												),
 												symbol: 'exclamation-circle',
 											}
 								}

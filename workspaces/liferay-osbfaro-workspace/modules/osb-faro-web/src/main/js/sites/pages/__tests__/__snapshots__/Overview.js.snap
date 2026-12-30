@@ -6,9 +6,7 @@ exports[`Sites Dashboard Overview render 1`] = `
     class="sites-dashboard-overview-root overview-root"
   >
     <div
-      aria-hidden="true"
       class="row"
-      data-aria-hidden="true"
     >
       <div
         class="col-xl-12"
@@ -21,7 +19,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -35,10 +36,14 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <div
+                aria-hidden="true"
+                aria-label="Interval"
                 class="interval-selector-root mr-3 btn-group"
+                data-aria-hidden="true"
                 role="group"
               >
                 <button
+                  aria-label="Day"
                   aria-pressed="true"
                   class="button-root interval-option text-uppercase active btn btn-sm btn-secondary"
                   type="button"
@@ -46,6 +51,7 @@ exports[`Sites Dashboard Overview render 1`] = `
                   D
                 </button>
                 <button
+                  aria-label="Week"
                   aria-pressed="false"
                   class="button-root interval-option text-uppercase btn btn-sm btn-secondary"
                   type="button"
@@ -53,6 +59,7 @@ exports[`Sites Dashboard Overview render 1`] = `
                   W
                 </button>
                 <button
+                  aria-label="Month"
                   aria-pressed="false"
                   class="button-root interval-option text-uppercase btn btn-sm btn-secondary"
                   type="button"
@@ -61,30 +68,49 @@ exports[`Sites Dashboard Overview render 1`] = `
                 </button>
               </div>
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="card-body analytics-metrics"
           >
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root spacer loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root center loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
         </div>
       </div>
     </div>
     <div
-      aria-hidden="true"
       class="row"
-      data-aria-hidden="true"
     >
       <div
         class="col-xl-6"
@@ -97,7 +123,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -111,16 +140,25 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="card-body w-100 d-flex flex-column flex-grow-1 no-padding"
           >
             <ul
+              aria-hidden="true"
               class="nav nav-tabs mb-3"
+              data-aria-hidden="true"
               role="tablist"
             >
               <li
@@ -170,12 +208,21 @@ exports[`Sites Dashboard Overview render 1`] = `
               </li>
             </ul>
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root spacer loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
           <div
+            aria-hidden="true"
             class="card-footer d-flex"
+            data-aria-hidden="true"
           >
             <a
               aria-label="View All Pages"
@@ -198,7 +245,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -212,16 +262,25 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="card-body w-100 d-flex flex-column flex-grow-1 no-padding"
           >
             <ul
+              aria-hidden="true"
               class="nav nav-tabs mb-3"
+              data-aria-hidden="true"
               role="tablist"
             >
               <li
@@ -271,17 +330,22 @@ exports[`Sites Dashboard Overview render 1`] = `
               </li>
             </ul>
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root center loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
         </div>
       </div>
     </div>
     <div
-      aria-hidden="true"
       class="row"
-      data-aria-hidden="true"
     >
       <div
         class="col-xl-4"
@@ -294,7 +358,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -308,18 +375,32 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="card-body"
           >
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root center loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
         </div>
       </div>
@@ -334,7 +415,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -348,21 +432,37 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="flex-grow-1 mx-4 table-root"
           >
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root spacer loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
           <div
+            aria-hidden="true"
             class="card-footer d-flex"
+            data-aria-hidden="true"
           >
             <a
               aria-label="View All Search Terms"
@@ -385,7 +485,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -399,21 +502,37 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="flex-grow-1 mx-4 table-root"
           >
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root spacer loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
           <div
+            aria-hidden="true"
             class="card-footer d-flex"
+            data-aria-hidden="true"
           >
             <a
               aria-label="View All Interests"
@@ -427,9 +546,7 @@ exports[`Sites Dashboard Overview render 1`] = `
       </div>
     </div>
     <div
-      aria-hidden="true"
       class="row"
-      data-aria-hidden="true"
     >
       <div
         class="col-xl-6"
@@ -442,7 +559,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -456,18 +576,32 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="card-body"
           >
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root center loading-animation"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
         </div>
       </div>
@@ -482,7 +616,10 @@ exports[`Sites Dashboard Overview render 1`] = `
           <div
             class="card-header align-items-center d-flex justify-content-between"
           >
-            <div>
+            <div
+              aria-hidden="true"
+              data-aria-hidden="true"
+            >
               <div
                 class="card-title"
               >
@@ -496,16 +633,25 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="d-flex"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
           <div
             class="card-body w-100 d-flex flex-column flex-grow-1 no-padding"
           >
             <ul
+              aria-hidden="true"
               class="nav nav-tabs mb-3"
+              data-aria-hidden="true"
               role="tablist"
             >
               <li
@@ -543,9 +689,16 @@ exports[`Sites Dashboard Overview render 1`] = `
               class="px-4 pb-4"
             >
               <span
-                aria-hidden="true"
+                aria-live="polite"
                 class="loading-root center loading-animation"
-              />
+                role="status"
+              >
+                <span
+                  class="sr-only"
+                >
+                  Loading
+                </span>
+              </span>
             </div>
           </div>
         </div>
@@ -622,10 +775,16 @@ exports[`Sites Dashboard Overview render 1`] = `
               </div>
             </div>
             <span
-              aria-hidden="true"
+              aria-live="polite"
               class="loading-root center loading-animation"
-              data-aria-hidden="true"
-            />
+              role="status"
+            >
+              <span
+                class="sr-only"
+              >
+                Loading
+              </span>
+            </span>
           </div>
         </div>
       </div>

@@ -48,7 +48,10 @@ const EditEmailReportsModal: React.FC<IEditEmailReportsModalProps> = ({
 								className="align-items-center d-flex"
 							>
 								<div>
-									<div className="font-weight-semibold mb-2">
+									<div
+										className="font-weight-semibold mb-2"
+										id="enable-email-reports-label"
+									>
 										{Liferay.Language.get(
 											'enable-email-reports'
 										)}
@@ -62,7 +65,10 @@ const EditEmailReportsModal: React.FC<IEditEmailReportsModalProps> = ({
 								</div>
 								<div>
 									<Form.GroupItem className="ml-3">
-										<Form.ToggleSwitch name="enabled" />
+										<Form.ToggleSwitch
+											aria-labelledby="enable-email-reports-label"
+											name="enabled"
+										/>
 									</Form.GroupItem>
 								</div>
 							</Form.Group>

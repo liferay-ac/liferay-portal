@@ -265,6 +265,7 @@ export default class DatePicker extends React.Component {
 					</ClayButton>
 
 					<ClayButton
+						aria-label={Liferay.Language.get('current-month')}
 						className='button-root current-day-btn'
 						disabled={this.isCurrentDisabled()}
 						displayType='secondary'

@@ -60,6 +60,7 @@ const DateInput: React.FC<IDateInputProps> = ({
 	displayFormat,
 	format = DEFAULT_DATE_FORMAT,
 	groupId,
+	id,
 	limitEndDate = true,
 	maxRange = 365,
 	onBlur = noop,
@@ -138,6 +139,7 @@ const DateInput: React.FC<IDateInputProps> = ({
 							<Input
 								autoComplete="off"
 								data-testid="date-range-input"
+								id={id}
 								inset="after"
 								onClick={() => setActive(true)}
 								placeholder={sub(

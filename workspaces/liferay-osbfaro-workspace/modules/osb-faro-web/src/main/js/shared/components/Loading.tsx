@@ -19,6 +19,17 @@ export interface ILoadingProps extends React.HTMLAttributes<HTMLElement> {
 	spacer?: boolean;
 }
 
+// Clay always renders the indicator aria-hidden, which would silence the status.
+
+const statusProps = () => ({
+	'aria-hidden': undefined,
+	'aria-live': 'polite' as const,
+	children: (
+		<span className="sr-only">{Liferay.Language.get('loading')}</span>
+	),
+	role: 'status',
+});
+
 const Loading: React.FC<ILoadingProps> = ({
 	align,
 	center = true,
@@ -29,6 +40,7 @@ const Loading: React.FC<ILoadingProps> = ({
 	if (align) {
 		return (
 			<ClayLoadingIndicator
+				{...statusProps()}
 				className={getCN(
 					className,
 					'loading-root',
@@ -43,6 +55,7 @@ const Loading: React.FC<ILoadingProps> = ({
 		return (
 			<div className={getCN(className, 'loading-root', {overlay})}>
 				<ClayLoadingIndicator
+					{...statusProps()}
 					className={getCN('loading-root', {
 						center,
 					})}
@@ -54,6 +67,7 @@ const Loading: React.FC<ILoadingProps> = ({
 	if (spacer) {
 		return (
 			<ClayLoadingIndicator
+				{...statusProps()}
 				className={getCN(className, 'loading-root', {
 					spacer,
 				})}
@@ -63,6 +77,7 @@ const Loading: React.FC<ILoadingProps> = ({
 
 	return (
 		<ClayLoadingIndicator
+			{...statusProps()}
 			className={getCN(className, 'loading-root', {
 				center,
 			})}
