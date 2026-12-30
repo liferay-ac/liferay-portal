@@ -1,6 +1,6 @@
 import * as API from 'shared/api';
 import React from 'react';
-import {act, renderHook, waitFor} from '@testing-library/react';
+import {act, renderHook, waitFor} from 'test/render';
 import {useCampaignUtmParameters} from '../useCampaignUtmParameters';
 import {WorkspacePage} from 'test/mock-page-context';
 

@@ -1,18 +1,12 @@
 import * as API from 'shared/api';
 import * as data from 'test/data';
 import mockStore from 'test/mock-store';
-import React from 'react';
 import {fromJS} from 'immutable';
-import {Provider} from 'react-redux';
-import {renderHook, waitFor} from '@testing-library/react';
+import {renderHook, waitFor} from 'test/render';
 import {useProjectState} from 'shared/hooks/useProjectState';
 
-const renderUseProjectState = (groupId, store = mockStore()) =>
-	renderHook(() => useProjectState({groupId}), {
-		wrapper: ({children}) => (
-			<Provider store={store}>{children}</Provider>
-		),
-	});
+const renderUseProjectState = (groupId, store) =>
+	renderHook(() => useProjectState({groupId}), {store});
 
 describe('useProjectState', () => {
 	it('fetches the project and returns it once loaded', async () => {

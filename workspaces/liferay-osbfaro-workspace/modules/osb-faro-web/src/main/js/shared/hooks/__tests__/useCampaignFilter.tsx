@@ -1,5 +1,5 @@
 import React from 'react';
-import {renderHook} from '@testing-library/react';
+import {renderHook} from 'test/render';
 import {useCampaignFilter} from '../useCampaignFilter';
 import {WorkspacePage} from 'test/mock-page-context';
 

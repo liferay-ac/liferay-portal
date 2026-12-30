@@ -1,12 +1,10 @@
 import mockStore from 'test/mock-store';
 import React from 'react';
 import SitesDashboardQuery from 'shared/queries/SitesDashboardQuery';
-import {InMemoryCache, useQuery} from '@apollo/client';
 import {mockDataSourcesReq} from 'test/graphql-data';
-import {MockedProvider} from '@apollo/client/testing';
 import {OnboardingContext} from 'shared/context/onboarding';
-import {Provider} from 'react-redux';
-import {renderHook, waitFor} from '@testing-library/react';
+import {renderHook, waitFor} from 'test/render';
+import {useQuery} from '@apollo/client';
 import {useOnboardingModal} from 'shared/hooks/useOnboardingModal';
 import {mockCurrentUser, WorkspacePage} from 'test/mock-page-context';
 import {UserRoleNames} from 'shared/util/constants';
@@ -35,20 +33,16 @@ const renderUseOnboardingModal = ({
 			};
 		},
 		{
+			addTypename: false,
+			apolloMocks: mocks,
+			store,
 			wrapper: ({children}) => (
 				<WorkspacePage>
-				<Provider store={store}>
 					<OnboardingContext.Provider
 						value={{onboardingTriggered, setOnboardingTriggered}}
 					>
-						<MockedProvider
-							cache={new InMemoryCache({addTypename: false})}
-							mocks={mocks}
-						>
-							{children}
-						</MockedProvider>
+						{children}
 					</OnboardingContext.Provider>
-				</Provider>
 				</WorkspacePage>
 			),
 		}
