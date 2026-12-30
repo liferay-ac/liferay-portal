@@ -1,6 +1,6 @@
 import Label from '../Label';
 import React from 'react';
-import {render} from '@testing-library/react';
+import {render, screen} from '@testing-library/react';
 
 describe('Label', () => {
 	it('should render', () => {
@@ -16,8 +16,8 @@ describe('Label', () => {
 	});
 
 	it('should render with a popover component', () => {
-		const {container} = render(<Label info='foo bar baz' />);
+		render(<Label popover={{content: 'foo bar baz', title: 'Help'}} />);
 
-		expect(container.querySelector('.info-popover-root')).toBeTruthy;
+		expect(screen.getByRole('button', {name: 'Help'})).toBeInTheDocument();
 	});
 });

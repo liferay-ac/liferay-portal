@@ -18,7 +18,7 @@ describe('Alert', () => {
 
 		const {container} = render(<Alert onClose={spy} />);
 
-		expect(spy).not.toBeCalled;
+		expect(spy).not.toBeCalled();
 
 		fireEvent.click(container.querySelector('.close'));
 
@@ -28,11 +28,6 @@ describe('Alert', () => {
 	it('should render with stripe', () => {
 		const {container} = render(<Alert stripe />);
 		expect(container.querySelector('.container')).toBeTruthy();
-	});
-
-	it('should render as dismissable', () => {
-		const {container} = render(<Alert onClose={jest.fn()} />);
-		expect(container.querySelector('.close')).toBeTruthy();
 	});
 
 	it('should render with a title', () => {
