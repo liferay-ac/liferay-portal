@@ -1,6 +1,6 @@
 import CustomStringInput from '../CustomStringInput';
 import React from 'react';
-import {fireEvent, render} from '@testing-library/react';
+import {fireEvent, render, screen} from '@testing-library/react';
 import {
 	createCustomValueMap,
 	setPropertyValue
@@ -75,9 +75,9 @@ describe('CustomStringInput', () => {
 	});
 
 	it('should render as a regular input if autocomplete is false', () => {
-		const {container} = render(<DefaultComponent autocomplete={false} />);
+		render(<DefaultComponent autocomplete={false} />);
 
-		expect(container.querySelector('.base-select-input-root')).toBeNull();
+		expect(screen.getByRole('textbox')).toBeInTheDocument();
 	});
 
 	describe('when the property is a Channel (fixed options, is/is not only)', () => {

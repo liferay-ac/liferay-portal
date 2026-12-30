@@ -37,7 +37,7 @@ const eventAnalysis = [
 	{
 		__typename: 'EventAnalysis',
 		dateModified: '2022-01-11T19:49:28.589Z',
-		id: '1',
+		id: '2',
 		name: 'My second event analysis',
 		userName: 'Test Test'
 	}

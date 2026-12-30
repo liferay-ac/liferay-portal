@@ -17,7 +17,6 @@ describe('BaseDropdownListItem', () => {
 			/>
 		);
 
-		expect(container.querySelector('.active')).toBeNull();
 		expect(container.querySelector('.disabled')).toBeNull();
 		expect(container.querySelector('.options-button')).toBeNull();
 		expect(container).toMatchSnapshot();

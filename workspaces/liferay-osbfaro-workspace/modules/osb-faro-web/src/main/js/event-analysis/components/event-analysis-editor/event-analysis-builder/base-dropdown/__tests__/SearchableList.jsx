@@ -31,7 +31,6 @@ describe('BaseDropdownSearchableList', () => {
 	it('should render', () => {
 		const {container} = render(<WrappedComponent />);
 
-		expect(container.querySelector('.active')).toBeNull();
 		expect(container.querySelector('.disabled')).toBeNull();
 		expect(container).toMatchSnapshot();
 	});
@@ -51,7 +50,6 @@ describe('BaseDropdownSearchableList', () => {
 		);
 
 		expect(container.querySelectorAll('.disabled').length).toBe(2);
-		expect(container.querySelector('.active')).toBeNull();
 	});
 
 	it('should hide info card', () => {

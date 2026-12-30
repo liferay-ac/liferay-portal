@@ -92,17 +92,13 @@ describe('DropdownRangeKey', () => {
 
 		const previousMonthButton = getByTestId('previous-month');
 
-		// Expect to disable prev button when month is 14
-
 		for (let month = 1; month < 14; month++) {
 			expect(previousMonthButton).not.toBeDisabled();
 
-			if (month === 14) {
-				expect(previousMonthButton).toBeDisabled();
-			}
-
 			fireEvent.click(previousMonthButton);
 		}
+
+		expect(previousMonthButton).toBeDisabled();
 
 		expect(
 			getByText(
@@ -124,17 +120,13 @@ describe('DropdownRangeKey', () => {
 
 		const previousMonthButton = getByTestId('previous-month');
 
-		// Expect to disable prev button when month is 8
-
 		for (let month = 1; month < 8; month++) {
 			expect(previousMonthButton).not.toBeDisabled();
 
-			if (month === 8) {
-				expect(previousMonthButton).toBeDisabled();
-			}
-
 			fireEvent.click(previousMonthButton);
 		}
+
+		expect(previousMonthButton).toBeDisabled();
 		expect(
 			getByText(
 				"Dates prior to 7 months cannot be selected due to your workspace's data retention period."

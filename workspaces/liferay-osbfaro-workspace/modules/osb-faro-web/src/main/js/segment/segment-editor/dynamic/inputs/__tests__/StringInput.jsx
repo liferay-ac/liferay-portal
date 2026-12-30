@@ -1,7 +1,7 @@
 import * as API from 'shared/api';
 import React from 'react';
 import StringInput from '../StringInput';
-import {render, waitFor} from '@testing-library/react';
+import {render, screen, waitFor} from '@testing-library/react';
 import {
 	focusAutocompleteInput,
 	mockListGeometry,
@@ -41,7 +41,7 @@ describe('StringInput', () => {
 	});
 
 	it('should render w/o value input when value is null', () => {
-		const {queryByTestId} = render(
+		render(
 			<StringInput
 				displayValue='Name'
 				operatorRenderer={() => <div>{'operator'}</div>}
@@ -52,7 +52,7 @@ describe('StringInput', () => {
 			/>
 		);
 
-		expect(queryByTestId('value-input')).toBeNull();
+		expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
 	});
 
 	it('should render w/ has-error when touched and not valid', () => {

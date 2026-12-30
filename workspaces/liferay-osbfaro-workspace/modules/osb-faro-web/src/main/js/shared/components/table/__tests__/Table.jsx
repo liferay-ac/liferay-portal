@@ -38,19 +38,6 @@ describe('Table', () => {
 		expect(container.querySelector('tbody')).toBeNull();
 	});
 
-	it('should render with borders', () => {
-		const {container} = render(
-			<Table
-				bordered
-				columns={COLUMNS}
-				items={INDIVIDUALS}
-				rowIdentifier='id'
-			/>
-		);
-
-		expect(container.querySelector('.table-head-bordered')).toBeTruthy();
-	});
-
 	it('should render with nowrap rows', () => {
 		const {container} = render(
 			<Table

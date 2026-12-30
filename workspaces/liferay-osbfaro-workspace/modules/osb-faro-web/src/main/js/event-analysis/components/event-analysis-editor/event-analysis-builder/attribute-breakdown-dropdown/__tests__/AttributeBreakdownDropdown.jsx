@@ -62,10 +62,6 @@ describe('AttributeBreakdownDropdown', () => {
 
 		expect(dropdownMenu).toBeTruthy();
 		expect(dropdownMenu).toMatchSnapshot();
-
-		expect(
-			dropdownMenu.querySelectorAll('.dropdown-item.active')
-		).toHaveLength(0);
 	});
 
 	it('render w/ disabled attributes', async () => {

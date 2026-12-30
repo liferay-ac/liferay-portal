@@ -241,9 +241,9 @@ exports[`List rendering should match the snapshot 1`] = `
         style="top: 0px;"
       >
         <div
-          aria-labelledby="clay-id-92"
+          aria-labelledby="clay-id-86"
           class="sidebar base-page-sidebar sidebar-light"
-          id="clay-id-91"
+          id="clay-id-85"
           inert=""
           style="width: 512px;"
           tabindex="-1"
@@ -284,7 +284,7 @@ exports[`List rendering should match the snapshot 1`] = `
                       </span>
                       <span
                         class="component-title flex-grow-1 text-truncate"
-                        id="clay-id-92"
+                        id="clay-id-86"
                       >
                         <h4
                           class="text-7 font-weight-semi-bold"

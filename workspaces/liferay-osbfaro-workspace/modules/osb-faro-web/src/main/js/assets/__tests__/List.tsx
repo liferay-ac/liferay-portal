@@ -448,12 +448,6 @@ describe('List', () => {
 	});
 
 	describe('rendering', () => {
-		it('should render without crashing', async () => {
-			const {container} = await renderList();
-
-			expect(container).toBeInTheDocument();
-		});
-
 		it('should render the page title "Assets"', async () => {
 			await renderList();
 
