@@ -11,13 +11,18 @@ export enum IntegrationType {
 
 export type ConfiguredEntities = Record<string, boolean>;
 
+export type SyncedEntityCounts = Record<string, number>;
+
 export type DataSourcePage =
 	| ComponentType<any>
 	| LazyExoticComponent<ComponentType<any>>;
 
 export interface DataSourceDescriptor {
 	EditPage?: DataSourcePage;
-	getConfiguredEntities?: (dataSource: DataSource) => ConfiguredEntities;
+	getConfiguredEntities?: (
+		dataSource: DataSource,
+		syncedCounts?: SyncedEntityCounts
+	) => ConfiguredEntities;
 	hasLegacyConfiguration?: (dataSource: DataSource) => boolean;
 	integrationType: IntegrationType;
 	label: string;

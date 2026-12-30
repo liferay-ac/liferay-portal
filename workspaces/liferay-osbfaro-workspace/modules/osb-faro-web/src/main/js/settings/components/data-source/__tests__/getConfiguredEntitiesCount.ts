@@ -12,20 +12,25 @@ const createDataSource = (props: Record<string, unknown>) =>
 describe('getConfiguredEntitiesCount', () => {
 	describe('connectors with a single entity', () => {
 		it.each([
-			[DataSourceTypes.Demandbase],
-			[DataSourceTypes.Hubspot],
-			[DataSourceTypes.MarketoEventStream],
-		])('returns 1 for an active %s data source', (providerType) => {
-			expect(
-				getConfiguredEntitiesCount(
-					createDataSource({
-						providerType,
-						state: DataSourceStates.CredentialsValid,
-						status: DataSourceStatuses.Active,
-					})
-				)
-			).toBe(1);
-		});
+			[DataSourceTypes.Demandbase, {accounts: 5}, 1],
+			[DataSourceTypes.Hubspot, {events: 0}, 0],
+			[DataSourceTypes.MarketoEventStream, {events: 5}, 1],
+			[DataSourceTypes.ImportedAccounts, undefined, 1],
+		])(
+			'counts the entities of an active %s data source with synced counts %p as %i',
+			(providerType, syncedCounts, expected) => {
+				expect(
+					getConfiguredEntitiesCount(
+						createDataSource({
+							providerType,
+							state: DataSourceStates.CredentialsValid,
+							status: DataSourceStatuses.Active,
+						}),
+						syncedCounts
+					)
+				).toBe(expected);
+			}
+		);
 
 		it.each([
 			[DataSourceTypes.Demandbase, DataSourceStatuses.Inactive],

@@ -84,9 +84,13 @@ function getConnectorDescriptor(config: ConnectorConfig): DataSourceDescriptor {
 
 	if (!descriptor) {
 		descriptor = {
-			getConfiguredEntities: () =>
+			getConfiguredEntities: (_, syncedCounts = {}) =>
 				Object.fromEntries(
-					config.entities.map(({entity}) => [entity, true])
+					config.entities.map(({entity}) => [
+						entity,
+						Boolean(config.showActiveEntityStatus) ||
+							(syncedCounts[entity] ?? 0) > 0,
+					])
 				),
 			integrationType: config.integrationType,
 			label: config.displayName,
