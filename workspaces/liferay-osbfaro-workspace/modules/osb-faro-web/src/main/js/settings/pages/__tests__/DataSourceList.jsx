@@ -4,6 +4,7 @@ jest.mock('settings/data-sources/connectors/queries/fetchConnectors', () => ({
 
 jest.mock('shared/api/connector', () => ({
 	...jest.requireActual('shared/api/connector'),
+	fetchConnectorEntityCount: jest.fn(() => Promise.resolve(0)),
 	fetchEnabledProviderTypes: jest.fn(() => Promise.resolve([])),
 }));
 
@@ -20,7 +21,10 @@ import mockStore, {mockStoreData} from 'test/mock-store';
 import React from 'react';
 import {DataSourceStates, DataSourceTypes} from 'shared/util/constants';
 import {fetchConnectors} from 'settings/data-sources/connectors/queries/fetchConnectors';
-import {fetchEnabledProviderTypes} from 'shared/api/connector';
+import {
+	fetchConnectorEntityCount,
+	fetchEnabledProviderTypes,
+} from 'shared/api/connector';
 import {fireEvent, render, screen} from '@testing-library/react';
 import {Provider} from 'react-redux';
 import {TimeZone} from 'shared/util/records';
@@ -209,6 +213,29 @@ describe('DataSourceList exports', () => {
 
 			expect(container.textContent).toBe('2');
 		});
+
+		it.each([
+			['1', () => Promise.resolve(3)],
+			['–', () => Promise.reject(new Error('Request failed'))],
+		])(
+			'renders %s for a webhook data source based on its synced items',
+			async (expected, fetchCount) => {
+				fetchConnectorEntityCount.mockImplementationOnce(fetchCount);
+
+				const {findByText} = render(
+					<ConfiguredEntitiesRenderer
+						data={{
+							id: '1',
+							providerType: DataSourceTypes.Hubspot,
+							state: DataSourceStates.CredentialsValid,
+							status: 'ACTIVE'
+						}}
+					/>
+				);
+
+				expect(await findByText(expected)).toBeInTheDocument();
+			}
+		);
 
 		it('renders an empty cell when there is no count', () => {
 			const {container} = render(
