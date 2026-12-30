@@ -5,6 +5,7 @@ import ClayButton from '@clayui/button';
 import ClayIcon from 'shared/components/Icon';
 import ClayLabel, {LabelDisplayType} from '@clayui/label';
 import ClayLink from '@clayui/link';
+import ClayLoadingIndicator from '@clayui/loading-indicator';
 import EmbeddedAlertList from 'shared/components/EmbeddedAlertList';
 import ListComponent from 'shared/hoc/ListComponent';
 import NoResultsDisplay, {
@@ -21,8 +22,14 @@ import {
 	PROVIDER_TYPE,
 } from 'shared/util/pagination';
 import {DataSource} from 'shared/util/records';
-import {DataSourceStates, DataSourceTypes, Sizes} from 'shared/util/constants';
+import {
+	DataSourceStates,
+	DataSourceTypes,
+	NO_DATA_VALUE,
+	Sizes,
+} from 'shared/util/constants';
 import {fetchEnabledProviderTypes} from 'shared/api/connector';
+import {fetchSyncedEntityCounts} from 'settings/components/data-source/fetchSyncedEntityCounts';
 import {formatDateToTimeZone, getCustomDateFormat} from 'shared/util/date';
 import {fromJS} from 'immutable';
 import {get} from 'lodash';
@@ -33,7 +40,10 @@ import {
 	listStandaloneDescriptors,
 } from 'settings/components/data-source/getDataSourceDescriptor';
 import {getDataSourceTypeLabel} from 'settings/components/data-source/getDataSourceTypeLabel';
-import {listAvailableConnectors} from 'settings/components/3rd-party-connector/registry';
+import {
+	getConnectorConfig,
+	listAvailableConnectors,
+} from 'settings/components/3rd-party-connector/registry';
 import {sub} from 'shared/util/lang';
 import {useQueryPagination} from 'shared/hooks/useQueryPagination';
 import {useRequest} from 'shared/hooks/useRequest';
@@ -84,12 +94,49 @@ export const StatusRenderer: React.FC<ICellProps> = ({data}) => {
 	);
 };
 
-export const ConfiguredEntitiesRenderer: React.FC<ICellProps> = ({data}) => {
-	const configuredEntitiesCount = getConfiguredEntitiesCount(
-		new DataSource(fromJS(data))
-	);
+export const ConfiguredEntitiesRenderer: React.FC<
+	ICellProps & {groupId?: string}
+> = ({data, groupId = ''}) => {
+	const dataSource = new DataSource(fromJS(data));
 
-	return <td>{configuredEntitiesCount}</td>;
+	const connectorConfig = getConnectorConfig(dataSource.providerType);
+
+	const requiresSyncedCounts =
+		!!connectorConfig &&
+		!connectorConfig.showActiveEntityStatus &&
+		getDataSourceStatusDisplay(dataSource).active;
+
+	const {
+		data: syncedCounts,
+		error,
+		loading,
+	} = useRequest({
+		dataSourceFn: fetchSyncedEntityCounts,
+		skipRequest: !requiresSyncedCounts,
+		variables: {
+			groupId,
+			id: dataSource.id!,
+			providerType: dataSource.providerType,
+		},
+	});
+
+	if (requiresSyncedCounts && loading) {
+		return (
+			<td>
+				<ClayLoadingIndicator size="sm" />
+			</td>
+		);
+	}
+
+	if (requiresSyncedCounts && error) {
+		return <td>{NO_DATA_VALUE}</td>;
+	}
+
+	return (
+		<td>
+			{getConfiguredEntitiesCount(dataSource, syncedCounts ?? undefined)}
+		</td>
+	);
 };
 
 const dateFormatter = (date: string, timeZoneId: string): string =>
@@ -427,6 +474,7 @@ const DataSourceList: React.FC<IDataSourceListProps> = ({className}) => {
 						},
 						{
 							cellRenderer: ConfiguredEntitiesRenderer,
+							cellRendererProps: {groupId},
 							label: Liferay.Language.get('configured-entities'),
 							sortable: false,
 						},
